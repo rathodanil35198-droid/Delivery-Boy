@@ -146,6 +146,7 @@
     .tag-money { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
     .tag-nomoney { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
     .master-info-note { background: #e3f2fd; border: 1px solid #90caf9; color: #0d47a1; padding: 7px 9px; border-radius: 7px; font-size: 0.74rem; margin-bottom: 8px; font-weight: 600; }
+    .tag-master-sent { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #66bb6a; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-top: 3px; }
 
     .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); text-align: center; padding: 20px; overflow-y: auto; justify-content: center; align-items: center; }
     .modal-content-box { background: #fff; max-width: 380px; margin: auto; padding: 22px; border-radius: 14px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
@@ -206,7 +207,7 @@
       <div style="margin-bottom: 12px; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #ffe0b2;">
         <label style="font-size:0.82rem; color:#e65100; font-weight:bold; margin-bottom:5px;">ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ ಹಾಕಿ ಲಾಗಿನ್ ಮಾಡಿ:</label>
         <div style="display:flex; gap:8px;">
-          <input type="tel" inputmode="numeric" id="existingIdInput" placeholder="ಉದಾ: 8010" style="width:100%; padding:12px; font-size:1.3rem; font-weight:bold; text-align:center; border:2px solid #e65100; border-radius:8px; letter-spacing: 3px; background:#fff; color:#000;">
+          <input type="tel" inputmode="numeric" id="existingIdInput" placeholder="ಉದಾ: 8062" style="width:100%; padding:12px; font-size:1.3rem; font-weight:bold; text-align:center; border:2px solid #e65100; border-radius:8px; letter-spacing: 3px; background:#fff; color:#000;">
           <button type="button" class="btn btn-warning" style="padding:10px 16px; font-size:0.9rem; font-weight:bold;" onclick="loginWithExistingId()">ಲಾಗಿನ್</button>
         </div>
       </div>
@@ -304,7 +305,7 @@
       <!-- ಹೊಸ ಟಾಸ್ಕ್‌ಗಳು -->
       <div id="tabTasks" style="background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
         <h2>📦 ಹೊಸ ಡೆಲಿವರಿ / ಎಕ್ಸ್ಚೇಂಜ್ ಟಾಸ್ಕ್</h2>
-        <div class="master-info-note">🔒 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ ನಿಮಗೆ ಅಸೈನ್ ಮಾಡಿದ ಆರ್ಡರ್‌ಗಳು ಮಾತ್ರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>
+        <div class="master-info-note">🚚 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ನಿಮ್ಮ ID ಗೆ ಕಳುಹಿಸಲಾದ ಡೆಲಿವರಿ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>
         <div id="dboyTasksList" style="margin-top:8px;"></div>
       </div>
 
@@ -343,39 +344,51 @@
     let returnChargeRate = 30;
     let dboyCommissionPercent = 0;
 
-    // ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಅಸೈನ್ ಮಾಡಿದೆಯೇ ಎಂದು ಚೆಕ್ ಮಾಡುವ ಫಂಕ್ಷನ್
-    function isMasterConfirmedForMe(orderObj, boyObj) {
+    // ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನ ಯಾವುದೇ ಫೀಲ್ಡ್‌ನಲ್ಲಿ ಈ ಡೆಲಿವರಿ ಬಾಯ್ ID ಇದ್ದರೆ ಆರ್ಡರ್ ತೋರಿಸುತ್ತದೆ
+    function isOrderSentToMeByMaster(orderObj, boyObj) {
       if (!boyObj || !boyObj.id) return false;
-      const myId = String(boyObj.id);
+      const myId = String(boyObj.id).trim();
+      const myPhone = String(boyObj.phone || '').trim();
+      const myName = String(boyObj.name || '').trim().toLowerCase();
 
-      const isConfirmedByMaster = Boolean(
-        orderObj.masterConfirmed === true ||
-        orderObj.isMasterConfirmed === true ||
-        orderObj.masterApproved === true ||
-        orderObj.assignedByMaster === true ||
-        orderObj.masterAssigned === true ||
-        orderObj.status === 'MASTER_CONFIRMED' ||
-        orderObj.status === 'ASSIGNED_TO_DBOY' ||
-        orderObj.status === 'OUT_FOR_DELIVERY'
-      );
+      const possibleIds = [
+        orderObj.masterAssignedDboyId,
+        orderObj.assignedDboyId,
+        orderObj.localDeliveryBoyId,
+        orderObj.dboyId,
+        orderObj.deliveryBoyId,
+        orderObj.assignedDeliveryBoyId,
+        orderObj.localDboyId
+      ].map(v => String(v || '').trim()).filter(Boolean);
 
-      const assignedToThisBoy =
-        String(orderObj.masterAssignedDboyId || '') === myId ||
-        String(orderObj.assignedDboyId || '') === myId ||
-        String(orderObj.deliveryBoyId || '') === myId ||
-        (Array.isArray(orderObj.targetDeliveryBoyIds) && orderObj.targetDeliveryBoyIds.map(String).includes(myId));
+      if (possibleIds.includes(myId)) return true;
+      if (myPhone && possibleIds.includes(myPhone)) return true;
 
-      return isConfirmedByMaster && assignedToThisBoy;
+      if (Array.isArray(orderObj.targetDeliveryBoyIds) && orderObj.targetDeliveryBoyIds.map(v => String(v).trim()).includes(myId)) {
+        return true;
+      }
+
+      const assignedName = String(
+        orderObj.assignedDboyName || orderObj.localDeliveryBoyName || orderObj.deliveryBoyName || ''
+      ).trim().toLowerCase();
+
+      if (myName && assignedName && (assignedName === myName || assignedName.includes(myName))) {
+        return true;
+      }
+
+      return false;
     }
 
-    function isMasterReturnAssignedForMe(orderObj, boyObj) {
+    function isReturnSentToMeByMaster(orderObj, boyObj) {
       if (!boyObj || !boyObj.id) return false;
-      const myId = String(boyObj.id);
-      return (
-        String(orderObj.returnDboyId || '') === myId ||
-        String(orderObj.masterReturnDboyId || '') === myId ||
-        (orderObj.masterReturnConfirmed === true && isMasterConfirmedForMe(orderObj, boyObj))
-      );
+      const myId = String(boyObj.id).trim();
+      const returnIds = [
+        orderObj.returnDboyId,
+        orderObj.masterReturnDboyId,
+        orderObj.returnDeliveryBoyId
+      ].map(v => String(v || '').trim()).filter(Boolean);
+
+      return returnIds.includes(myId) || isOrderSentToMeByMaster(orderObj, boyObj);
     }
 
     function isExchangeOrder(o) {
@@ -714,8 +727,8 @@
           const o = { docId: docSnap.id, ...docSnap.data() };
           if (o.status === 'CANCELLED_BY_CUSTOMER' || o.isCancelled) return;
 
-          const masterAssignedToMe = isMasterConfirmedForMe(o, dboy);
-          const masterReturnToMe = isMasterReturnAssignedForMe(o, dboy);
+          const sentToMe = isOrderSentToMeByMaster(o, dboy);
+          const returnSentToMe = isReturnSentToMeByMaster(o, dboy);
 
           const isActiveReturn = (
             o.isReturned || o.isReturnRequested || o.isExchange ||
@@ -727,12 +740,11 @@
           const isCompletedReturn = (o.status === 'RETURN_COMPLETED');
 
           if (isActiveReturn) {
-            // ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ರಿಟರ್ನ್ ಅಸೈನ್ ಆದಾಗ ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ
-            if (masterReturnToMe) {
+            if (returnSentToMe) {
               returnTasks.push(o);
             }
           } else if (isCompletedDelivery || isCompletedReturn) {
-            if (masterAssignedToMe || masterReturnToMe) {
+            if (sentToMe || returnSentToMe) {
               const ordMs = getOrderTimeMs(o);
               if (!sessionLoginMs || !ordMs || ordMs >= sessionLoginMs - 86400000) {
                 history.push(o);
@@ -747,8 +759,7 @@
               }
             }
           } else {
-            // ಅಂಗಡಿ ಪ್ಯಾಕಿಂಗ್ ಆದರೂ ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ ಅಸೈನ್ ಮಾಡುವವರೆಗೂ ಇಲ್ಲಿ ಬರುವುದಿಲ್ಲ
-            if (masterAssignedToMe) {
+            if (sentToMe) {
               tasks.push(o);
             }
           }
@@ -777,7 +788,7 @@
     function renderTasks(tasks) {
       const listDiv = document.getElementById('dboyTasksList');
       if (tasks.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777;">ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಅಸೈನ್ ಆದ ಹೊಸ ಟಾಸ್ಕ್‌ಗಳಿಲ್ಲ.</p>';
+        listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777;">ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಕಳುಹಿಸಲಾದ ಹೊಸ ಡೆಲಿವರಿ ಟಾಸ್ಕ್‌ಗಳಿಲ್ಲ.</p>';
         return;
       }
 
@@ -851,10 +862,11 @@
         return `
           <div class="order-item">
             <div style="display:flex; gap:8px; align-items:center;">
-              <img src="${o.productPhoto}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;">
+              <img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;">
               <div>
-                <b style="font-size:0.86rem;">${o.productName}</b> <span style="font-size:0.72rem; color:#666;">(${o.orderId || ''})</span><br>
-                <span style="color:#2e7d32; font-weight:bold;">${exchangeItem ? '🔁 ಎಕ್ಸ್ಚೇಂಜ್' : `₹${totalAmt}`}</span>
+                <b style="font-size:0.86rem;">${o.productName || 'ಆರ್ಡರ್'}</b> <span style="font-size:0.72rem; color:#666;">(${o.orderId || ''})</span><br>
+                <span style="color:#2e7d32; font-weight:bold;">${exchangeItem ? '🔁 ಎಕ್ಸ್ಚೇಂಜ್' : `₹${totalAmt}`}</span><br>
+                <span class="tag-master-sent">✔ ಮಾಸ್ಟರ್ ಡೆಲಿವರಿ ಕಳುಹಿಸಿದ್ದಾರೆ</span>
               </div>
             </div>
             ${exchangeNote}
@@ -978,9 +990,9 @@
         return `
           <div class="order-item" style="border-left-color: ${exchangeItem ? '#0288d1' : 'var(--danger)'};">
             <div style="display:flex; gap:8px; align-items:center;">
-              <img src="${o.productPhoto}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;">
+              <img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;">
               <div>
-                <b style="font-size:0.86rem;">${o.productName}</b> <span style="font-size:0.72rem; color:#666;">(${o.orderId || ''})</span><br>
+                <b style="font-size:0.86rem;">${o.productName || 'ಆರ್ಡರ್'}</b> <span style="font-size:0.72rem; color:#666;">(${o.orderId || ''})</span><br>
                 <span style="font-size:0.74rem; color:#555;">${exchangeItem ? '🔁 ಎಕ್ಸ್ಚೇಂಜ್' : '↩️ ರಿಟರ್ನ್'} • ಚಾರ್ಜ್: ₹${returnChargeRate}</span>
               </div>
             </div>
@@ -1004,7 +1016,7 @@
         const totalAmt = Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
         return `
           <div class="order-item" style="border-left-color: ${isReturn ? 'var(--danger)' : 'var(--success)'};">
-            <b>${o.productName}</b> - ${exchangeItem ? 'ಎಕ್ಸ್ಚೇಂಜ್' : `₹${totalAmt}`}<br>
+            <b>${o.productName || 'ಆರ್ಡರ್'}</b> - ${exchangeItem ? 'ಎಕ್ಸ್ಚೇಂಜ್' : `₹${totalAmt}`}<br>
             <span style="font-size:0.74rem; color:#555;">${o.customer?.name || ''} • ${o.customer?.village || ''}</span><br>
             <span style="font-size:0.74rem; color:${isReturn ? 'var(--danger)' : 'var(--success)'}; font-weight:bold;">
               ${isReturn ? `↩️ ರಿಟರ್ನ್ ಪೂರ್ಣ (+₹${chargeEarned})` : `✔ ಡೆಲಿವರಿ ಆಗಿದೆ (+₹${chargeEarned})`}
@@ -1070,7 +1082,6 @@
       } catch (e) { alert("ದೋಷ: " + e.message); }
     }
 
-    // ಡೆಲಿವರಿ ತಲುಪಿದ ಮೇಲೆ ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ಗೆ ಆಟೋ 'ಡೆಲಿವರಿ ಆಗಿದೆ' ಅಪ್‌ಡೇಟ್
     async function verifyDeliveryOtp(docId, correctOtp) {
       const inputVal = document.getElementById(`deliveryOtp_${docId}`).value.trim();
       if (!inputVal || (correctOtp && inputVal !== String(correctOtp))) {
@@ -1112,7 +1123,6 @@
       } catch (e) { alert("ದೋಷ: " + e.message); }
     }
 
-    // ರಿಟರ್ನ್ ಪಿಕ್ ಅಪ್ ಆದಾಗ ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ಗೆ ರಿಟರ್ನ್ + ಕಾಪಿ ಮಾಹಿತಿ
     async function verifyReturnCustomerPickup(docId, correctOtp) {
       const inputVal = document.getElementById(`retPickupOtp_${docId}`).value.trim();
       if (!inputVal || (correctOtp && correctOtp !== "undefined" && inputVal !== String(correctOtp))) {
@@ -1163,7 +1173,6 @@
       } catch (e) { alert("ದೋಷ: " + e.message); }
     }
 
-    // ರಿಟರ್ನ್ ಕಂಪ್ಲೀಟ್ ಆದಾಗ ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ಗೆ 'ಡೆಲಿವರಿ ರಿಟರ್ನ್ ಆಗಿದೆ' + ಕಾಪಿ ಸಿದ್ಧ
     async function confirmShopReturnReceived(docId) {
       try {
         const snap = await window.getDoc(window.doc(window.db, "orders", docId));
