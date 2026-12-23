@@ -142,6 +142,7 @@
 
     .rate-banner { background: #e8f5e9; border: 1px solid #81c784; border-radius: 8px; padding: 7px 10px; margin-bottom: 10px; font-size: 0.74rem; color: #1b5e20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; font-weight: 700; }
     .cod-alert-banner { background: #ffebee; border: 1.5px solid #e53935; border-radius: 8px; padding: 9px; margin-bottom: 10px; font-size: 0.78rem; color: #b71c1c; font-weight: bold; text-align: center; display: none; }
+    .permission-lock-banner { background: #fff3e0; border: 2px solid #ef6c00; border-radius: 10px; padding: 14px; margin-bottom: 10px; text-align: center; color: #bf360c; font-weight: 700; }
 
     .stats-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
     .stat-box { background: #fff3e0; padding: 7px 4px; border-radius: 8px; text-align: center; border: 1px solid #ffe0b2; cursor: pointer; }
@@ -152,8 +153,16 @@
     .tab-bar button { flex: 1; min-width: 70px; font-size: 0.7rem; padding: 8px 3px; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; }
 
     .order-item { border-left: 5px solid var(--primary); background: #f9f9f9; padding: 10px; margin-bottom: 10px; border-radius: 8px; font-size: 0.8rem; border: 1px solid #e0e0e0; border-left-width: 5px; }
-    .team-card { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .team-card { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .team-card.selected-boy { border: 2px solid #1565c0; background: #bbdefb; }
+    .team-docs-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .team-mini-doc { width: 54px; text-align: center; }
+    .team-mini-doc img { width: 54px; height: 42px; object-fit: cover; border-radius: 5px; border: 1px solid #64b5f6; cursor: pointer; display: block; background: #fff; }
+    .team-mini-doc span { font-size: 0.58rem; font-weight: 700; color: #37474f; }
+
     .paid-ok-badge { background: #1b5e20; color: #fff; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; display: inline-block; }
+    .hub-ok-btn { background: #2e7d32; color: #fff; border: none; padding: 7px 11px; border-radius: 6px; font-size: 0.76rem; font-weight: 800; cursor: pointer; width: 100%; margin-top: 6px; }
+    .live-action-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
 
     .compact-box { padding: 7px 9px; border-radius: 7px; margin-top: 6px; font-size: 0.77rem; line-height: 1.35; }
     .shop-box { background: #fff8e1; border: 1px solid #ffcc80; }
@@ -166,9 +175,7 @@
     .tag-return { display: inline-block; background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; padding: 4px 7px; border-radius: 5px; font-size: 0.74rem; font-weight: 800; margin-top: 5px; }
     .tag-money { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
     .tag-nomoney { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
-    .master-info-note { background: #e3f2fd; border: 1px solid #90caf9; color: #0d47a1; padding: 7px 9px; border-radius: 7px; font-size: 0.74rem; margin-bottom: 8px; font-weight: 600; }
-    .tag-master-sent { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #66bb6a; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-top: 3px; }
-    .tag-transit { display: inline-block; background: #fff8e1; color: #e65100; border: 1px solid #ffa000; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-top: 3px; }
+    .master-info-note { background: #e3f2fd; border: 1px solid #90caf9; color: #0d47a1; padding: 7px 9px; border-radius: 7px; font-size: 0.74rem; margin-bottom: 8px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
     .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); text-align: center; padding: 16px; overflow-y: auto; justify-content: center; align-items: center; }
     .modal-content-box { background: #fff; max-width: 380px; width: 100%; margin: auto; padding: 18px; border-radius: 14px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
@@ -192,6 +199,18 @@
       <div style="font-size:3rem; margin-bottom:10px;">⚠️</div>
       <h3 style="color:#d32f2f; margin-bottom:8px;" data-i18n="serverDownTitle">ಸರ್ವರ್ ತಾತ್ಕಾಲಿಕವಾಗಿ ಬಂದ್ ಆಗಿದೆ</h3>
       <p style="font-size:0.85rem; color:#666; line-height:1.4;" id="serverDownMsg" data-i18n="serverDownMsg">ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಸಿಸ್ಟಮ್ ಆಫ್ ಮಾಡಲಾಗಿದೆ ಅಥವಾ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ.</p>
+    </div>
+  </div>
+
+  <!-- ಫೋಟೋ / PDF ವೀಕ್ಷಣೆ ಮೋಡಲ್ -->
+  <div id="docPreviewModal" class="modal" onclick="closeDocModal()">
+    <div class="modal-content-box" onclick="event.stopPropagation()">
+      <h3 id="docModalTitle" style="font-size:0.95rem; margin-bottom:8px;">ದಾಖಲೆ ವೀಕ್ಷಣೆ</h3>
+      <img id="docModalImg" src="" style="width:100%; max-height:60vh; object-fit:contain; border-radius:8px; border:1px solid #ccc; margin-bottom:10px;">
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-success" onclick="downloadDocPdf()">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
+        <button class="btn btn-danger" onclick="closeDocModal()">ಮುಚ್ಚಿ</button>
+      </div>
     </div>
   </div>
 
@@ -237,7 +256,7 @@
       <div style="margin-bottom: 12px; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #ffe0b2;">
         <label style="font-size:0.82rem; color:#e65100; font-weight:bold; margin-bottom:5px;" data-i18n="enter4DigitId">ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ ಹಾಕಿ ಲಾಗಿನ್ ಮಾಡಿ:</label>
         <div style="display:flex; gap:8px;">
-          <input type="tel" inputmode="numeric" id="existingIdInput" placeholder="9393" style="width:100%; padding:12px; font-size:1.3rem; font-weight:bold; text-align:center; border:2px solid #e65100; border-radius:8px; letter-spacing: 3px; background:#fff; color:#000;">
+          <input type="tel" inputmode="numeric" maxlength="4" id="existingIdInput" placeholder="9393" style="width:100%; padding:12px; font-size:1.3rem; font-weight:bold; text-align:center; border:2px solid #e65100; border-radius:8px; letter-spacing: 3px; background:#fff; color:#000;">
           <button type="button" class="btn btn-warning" style="padding:10px 16px; font-size:0.9rem; font-weight:bold; width:auto;" onclick="loginWithExistingId()" data-i18n="loginBtn">ಲಾಗಿನ್</button>
         </div>
       </div>
@@ -257,6 +276,7 @@
         <div class="form-group"><label data-i18n="nameLabel">ಹೆಸರು:</label><input type="text" id="dboyName" required></div>
         <div class="form-group"><label data-i18n="fatherLabel">ತಂದೆಯ ಹೆಸರು:</label><input type="text" id="dboyFatherName" required></div>
         <div class="form-group"><label data-i18n="phoneLabel">ಮೊಬೈಲ್ ನಂಬರ್:</label><input type="tel" id="dboyPhone" required></div>
+        <div class="form-group"><label>WhatsApp ನಂಬರ್:</label><input type="tel" id="dboyWhatsapp" placeholder="8105010768"></div>
 
         <div style="display:flex; gap:8px;">
           <div class="form-group" style="flex:1;"><label data-i18n="districtLabel">ಜಿಲ್ಲೆ:</label><input type="text" id="district" value="ಯಾದಗಿರಿ" required></div>
@@ -281,91 +301,105 @@
 
     <!-- ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ -->
     <div id="dashboardSection" style="display:none;">
-      <div class="id-card">
-        <img id="displayDboyPhoto" src="logo.png" alt="Partner" onerror="this.src='https://via.placeholder.com/64?text=NOS'">
-        <div class="id-card-details">
-          <h3><span id="displayDboyName">ಹೆಸರು</span> <span id="displayRoleBadge" class="role-badge">ಹಬ್</span></h3>
-          <p><span data-i18n="phoneShort">ಫೋನ್</span>: <span id="displayDboyPhone"></span></p>
-          <p><span data-i18n="locShort">ಸ್ಥಳ</span>: <span id="displayLocation"></span></p>
-          <div class="id-number">ID: <span id="displayId">0000</span></div>
-          <div id="hubPaymentStatusBadge" style="margin-top:5px;"></div>
+      <div id="permissionLockBanner" class="permission-lock-banner" style="display:none;">
+        ⚠️ ನಿಮಗೆ ಇನ್ನೂ ಪರ್ಮಿಷನ್ (Membership Permission) ನೀಡಿಲ್ಲ — ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಆನ್ ಮಾಡಿದ ನಂತರವೇ ಎಲ್ಲಾ ಸೇವೆಗಳು ಸಕ್ರಿಯವಾಗುತ್ತವೆ.
+      </div>
+
+      <div id="hubActiveContent">
+        <div class="id-card">
+          <img id="displayDboyPhoto" src="logo.png" alt="Partner" onerror="this.src='https://via.placeholder.com/64?text=NOS'">
+          <div class="id-card-details">
+            <h3><span id="displayDboyName">ಹೆಸರು</span> <span id="displayRoleBadge" class="role-badge">ಹಬ್</span></h3>
+            <p><span data-i18n="phoneShort">ಫೋನ್</span>: <span id="displayDboyPhone"></span> <span id="displayWhatsappTag"></span></p>
+            <p><span data-i18n="locShort">ಸ್ಥಳ</span>: <span id="displayLocation"></span></p>
+            <div class="id-number">ID: <span id="displayId">0000</span></div>
+            <div id="hubPaymentStatusBadge" style="margin-top:5px;"></div>
+          </div>
         </div>
-      </div>
 
-      <div class="rate-banner" id="commissionRateBanner">
-        <span>💰 ಡೆಲಿವರಿ: ₹-- | ರಿಟರ್ನ್: ₹--</span>
-        <span>ಮಾಸ್ಟರ್ ದರ</span>
-      </div>
+        <div class="rate-banner" id="commissionRateBanner">
+          <span>💰 ಡೆಲಿವರಿ: ₹-- | ರಿಟರ್ನ್: ₹--</span>
+          <span>ಮಾಸ್ಟರ್ ದರ</span>
+        </div>
 
-      <div class="cod-alert-banner" id="codLimitAlert" data-i18n="codAlert">
-        ⚠️ COD ಮಿತಿ ಮೀರಿದೆ! ಮೊದಲು ಮಾಸ್ಟರ್ QR ಗೆ ಹಣ ಜಮಾ ಮಾಡಿ ಸೆಟ್ಲ್‌ಮೆಂಟ್ ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿ.
-      </div>
+        <div class="cod-alert-banner" id="codLimitAlert" data-i18n="codAlert">
+          ⚠️ COD ಮಿತಿ ಮೀರಿದೆ! ಮೊದಲು ಮಾಸ್ಟರ್ QR ಗೆ ಹಣ ಜಮಾ ಮಾಡಿ ಸೆಟ್ಲ್‌ಮೆಂಟ್ ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿ.
+        </div>
 
-      <div style="background:#f3e5f5; border:1px solid #ce93d8; border-radius:8px; padding:7px 10px; margin-bottom:10px; font-size:0.75rem; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span><b data-i18n="myQrLabel">📱 ನಿಮ್ಮ QR:</b> <span id="qrUploadStatusText">...</span></span>
-        <label style="margin:0; background:#7b1fa2; color:#fff; padding:4px 8px; border-radius:5px; font-size:0.7rem; cursor:pointer;">
-          <span data-i18n="uploadQrBtn">📷 QR ಹಾಕಿ</span>
-          <input type="file" accept="image/*" id="dashboardQrFileInput" style="display:none;" onchange="updateDboyQrPhoto(this)">
-        </label>
-      </div>
+        <div style="background:#f3e5f5; border:1px solid #ce93d8; border-radius:8px; padding:7px 10px; margin-bottom:10px; font-size:0.75rem; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span><b data-i18n="myQrLabel">📱 ನಿಮ್ಮ QR:</b> <span id="qrUploadStatusText">...</span></span>
+          <label style="margin:0; background:#7b1fa2; color:#fff; padding:4px 8px; border-radius:5px; font-size:0.7rem; cursor:pointer;">
+            <span data-i18n="uploadQrBtn">📷 QR ಹಾಕಿ</span>
+            <input type="file" accept="image/*" id="dashboardQrFileInput" style="display:none;" onchange="updateDboyQrPhoto(this)">
+          </label>
+        </div>
 
-      <div class="stats-container">
-        <div class="stat-box" onclick="showTab('tasks')"><h4 data-i18n="statOrders">ಆರ್ಡರ್</h4><p id="statTodayCount">0</p></div>
-        <div class="stat-box" onclick="showTab('returns')"><h4 data-i18n="statReturns">ರಿಟರ್ನ್</h4><p id="statReturnCount" style="color:var(--danger);">0</p></div>
-        <div class="stat-box" onclick="openPaymentModal()"><h4 data-i18n="statCommission">ಕಮಿಷನ್</h4><p id="statPendingPayment" style="color:#2e7d32;">₹0</p></div>
-        <div class="stat-box" onclick="openPaymentModal()" style="background:#ffebee; border-color:#ef9a9a;"><h4 style="color:#c62828;" data-i18n="statCod">COD</h4><p id="statCodInHand" style="color:#b71c1c;">₹0</p></div>
-      </div>
+        <div class="stats-container">
+          <div class="stat-box" onclick="showTab('tasks')"><h4 data-i18n="statOrders">ಆರ್ಡರ್</h4><p id="statTodayCount">0</p></div>
+          <div class="stat-box" onclick="showTab('returns')"><h4 data-i18n="statReturns">ರಿಟರ್ನ್</h4><p id="statReturnCount" style="color:var(--danger);">0</p></div>
+          <div class="stat-box" onclick="openPaymentModal()"><h4 data-i18n="statCommission">ಕಮಿಷನ್</h4><p id="statPendingPayment" style="color:#2e7d32;">₹0</p></div>
+          <div class="stat-box" onclick="openPaymentModal()" style="background:#ffebee; border-color:#ef9a9a;"><h4 style="color:#c62828;" data-i18n="statCod">COD</h4><p id="statCodInHand" style="color:#b71c1c;">₹0</p></div>
+        </div>
 
-      <div class="tab-bar">
-        <button style="background:#fb8c00;" onclick="showTab('tasks')">📦 <span data-i18n="tabOrders">ಆರ್ಡರ್</span> (<span id="taskCount">0</span>)</button>
-        <button style="background:#e53935;" onclick="showTab('returns')">🔄 <span data-i18n="tabReturns">ರಿಟರ್ನ್</span> (<span id="returnTaskCount">0</span>)</button>
-        <button style="background:#1565c0;" id="teamTabBtn" onclick="showTab('team')">👥 <span data-i18n="tabTeam">ಟೀಮ್</span> (<span id="teamCount">0</span>)</button>
-        <button style="background:#4caf50;" onclick="showTab('history')">📜 <span data-i18n="tabHistory">ಹಿಸ್ಟರಿ</span></button>
-      </div>
+        <div class="tab-bar">
+          <button style="background:#fb8c00;" onclick="showTab('tasks')">📦 <span data-i18n="tabOrders">ಆರ್ಡರ್</span> (<span id="taskCount">0</span>)</button>
+          <button style="background:#e53935;" onclick="showTab('returns')">🔄 <span data-i18n="tabReturns">ರಿಟರ್ನ್</span> (<span id="returnTaskCount">0</span>)</button>
+          <button style="background:#1565c0;" id="teamTabBtn" onclick="showTab('team')">👥 <span data-i18n="tabTeam">ಟೀಮ್</span> (<span id="teamCount">0</span>)</button>
+          <button style="background:#4caf50;" onclick="showTab('history')">📜 <span data-i18n="tabHistory">ಹಿಸ್ಟರಿ</span></button>
+        </div>
 
-      <div id="tabTasks" style="background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
-        <h2 data-i18n="ordersHeading">📦 ಡೆಲಿವರಿ / ಟ್ರಾನ್ಸಿಟ್ ಆರ್ಡರ್‌ಗಳು</h2>
-        <div class="master-info-note" data-i18n="masterNote">🚚 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ನಿಮ್ಮ ID ಅಥವಾ ತಾಲೂಕಿಗೆ ಕಳುಹಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>
-        <div id="dboyTasksList" style="margin-top:8px;"></div>
-      </div>
-
-      <div id="tabReturns" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
-        <h2 data-i18n="returnsHeading">🔄 ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಆರ್ಡರ್</h2>
-        <div id="dboyReturnTasksList" style="margin-top:8px;"></div>
-      </div>
-
-      <div id="tabTeam" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
-        <h2 data-i18n="teamHeading">👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್ & ಹೊಸ ಡೆಲಿವರಿ ಬಾಯ್</h2>
-        <form onsubmit="addTeamDeliveryBoy(event)" style="background:#f1f8e9; border:1px solid #aed581; padding:10px; border-radius:8px; margin-bottom:10px;">
-          <label style="color:#2e7d32; margin-bottom:6px;" data-i18n="addBoyHeading">➕ ಹೊಸ ಡೆಲಿವರಿ ಬಾಯ್ ಸೇರಿಸಿ:</label>
-          <div class="form-group"><input type="text" id="newBoyName" required data-i18n-ph="boyNamePh" placeholder="ಡೆಲಿವರಿ ಬಾಯ್ ಹೆಸರು"></div>
-          <div style="display:flex; gap:6px;">
-            <div class="form-group" style="flex:1;"><input type="tel" id="newBoyPhone" required data-i18n-ph="phonePh" placeholder="ಮೊಬೈಲ್ ನಂಬರ್"></div>
-            <div class="form-group" style="flex:1;"><input type="text" id="newBoyFather" required data-i18n-ph="fatherPh" placeholder="ತಂದೆಯ ಹೆಸರು"></div>
+        <div id="tabTasks" style="background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
+          <h2 data-i18n="ordersHeading">📦 ಡೆಲಿವರಿ / ಟ್ರಾನ್ಸಿಟ್ ಆರ್ಡರ್‌ಗಳು</h2>
+          <div class="master-info-note">
+            <span data-i18n="masterNote">🚚 ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಕಳುಹಿಸಿದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</span>
+            <b id="hubBoysEnglishCount" style="color:#1565c0;">Delivery Boys in Hub: 0</b>
           </div>
-          <div style="display:flex; gap:6px;">
-            <div class="form-group" style="flex:1;"><input type="text" id="newBoyDistrict" required data-i18n-ph="distPh" placeholder="ಜಿಲ್ಲೆ"></div>
-            <div class="form-group" style="flex:1;"><input type="text" id="newBoyTaluk" required data-i18n-ph="talukPh" placeholder="ತಾಲೂಕು"></div>
+          <div id="selectedBoyFilterBar" style="display:none; background:#e3f2fd; border:1px solid #64b5f6; padding:6px 9px; border-radius:6px; margin-bottom:8px; font-size:0.76rem; justify-content:space-between; align-items:center;">
+            <span id="selectedBoyFilterLabel"></span>
+            <button class="btn btn-info" style="width:auto; padding:3px 8px; font-size:0.7rem;" onclick="clearSelectedBoyFilter()">All</button>
           </div>
-          <div style="display:flex; gap:6px;">
-            <div class="form-group" style="flex:1;"><input type="text" id="newBoyVillage" required data-i18n-ph="villagePh" placeholder="ಊರು"></div>
-            <div class="form-group" style="flex:1;"><input type="text" id="newBoyUpi" required data-i18n-ph="upiPh" placeholder="UPI ID"></div>
-          </div>
-          <div class="form-group">
-            <label data-i18n="boyCommissionLabel">ಕಮಿಷನ್ / ಡೆಲಿವರಿ ದರ (₹ - ಮಾಸ್ಟರ್ ದರಕ್ಕೆ ತಕ್ಕಂತೆ):</label>
-            <input type="number" id="newBoyRate" required placeholder="50">
-          </div>
-          <div class="form-group"><label data-i18n="aadhaarFrontLabel">ಆಧಾರ್ ಮುಂಭಾಗ (Front):</label><input type="file" accept="image/*" id="newBoyAadhaarFront"></div>
-          <div class="form-group"><label data-i18n="aadhaarBackLabel">ಬ್ಯಾಂಕ್ / ಆಧಾರ್ ಹಿಂಭಾಗ (Back):</label><input type="file" accept="image/*" id="newBoyBankAadhaarBack"></div>
-          <div class="form-group"><label data-i18n="dlLabel">DL Photo:</label><input type="file" accept="image/*" id="newBoyDlPhoto"></div>
-          <button type="submit" class="btn btn-success" style="padding:9px;" data-i18n="addBoyBtn">+ ಬಾಯ್ ಸೇರಿಸಿ (4-ಡಿಜಿಟ್ ID)</button>
-        </form>
-        <div id="talukTeamList" style="margin-top:8px;"></div>
-      </div>
+          <div id="dboyTasksList" style="margin-top:8px;"></div>
+        </div>
 
-      <div id="tabHistory" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
-        <h2 data-i18n="historyHeading">📜 ಹಿಸ್ಟರಿ & ಟ್ರಾನ್ಸಾಕ್ಷನ್</h2>
-        <div id="dboyHistoryList" style="margin-top:8px;"></div>
+        <div id="tabReturns" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
+          <h2 data-i18n="returnsHeading">🔄 ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಆರ್ಡರ್</h2>
+          <div id="dboyReturnTasksList" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="tabTeam" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
+          <h2 data-i18n="teamHeading">👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್ & ಹೊಸ ಡೆಲಿವರಿ ಬಾಯ್</h2>
+          <form onsubmit="addTeamDeliveryBoy(event)" style="background:#f1f8e9; border:1px solid #aed581; padding:10px; border-radius:8px; margin-bottom:10px;">
+            <label style="color:#2e7d32; margin-bottom:6px;" data-i18n="addBoyHeading">➕ ಹೊಸ ಡೆಲಿವರಿ ಬಾಯ್ ಸೇರಿಸಿ:</label>
+            <div class="form-group"><input type="text" id="newBoyName" required data-i18n-ph="boyNamePh" placeholder="ಡೆಲಿವರಿ ಬಾಯ್ ಹೆಸರು"></div>
+            <div style="display:flex; gap:6px;">
+              <div class="form-group" style="flex:1;"><input type="tel" id="newBoyPhone" required data-i18n-ph="phonePh" placeholder="ಮೊಬೈಲ್ ನಂಬರ್"></div>
+              <div class="form-group" style="flex:1;"><input type="text" id="newBoyFather" required data-i18n-ph="fatherPh" placeholder="ತಂದೆಯ ಹೆಸರು"></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <div class="form-group" style="flex:1;"><input type="text" id="newBoyDistrict" required data-i18n-ph="distPh" placeholder="ಜಿಲ್ಲೆ"></div>
+              <div class="form-group" style="flex:1;"><input type="text" id="newBoyTaluk" required data-i18n-ph="talukPh" placeholder="ತಾಲೂಕು"></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <div class="form-group" style="flex:1;"><input type="text" id="newBoyVillage" required data-i18n-ph="villagePh" placeholder="ಊರು / ರೂಟ್"></div>
+              <div class="form-group" style="flex:1;"><input type="text" id="newBoyUpi" required data-i18n-ph="upiPh" placeholder="UPI ID"></div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="boyCommissionLabel">ಕಮಿಷನ್ / ಡೆಲಿವರಿ ದರ (₹ - ಮಾಸ್ಟರ್ ದರಕ್ಕೆ ತಕ್ಕಂತೆ):</label>
+              <input type="number" id="newBoyRate" required placeholder="50">
+            </div>
+            <div class="form-group"><label>Selfie / Photo:</label><input type="file" accept="image/*" id="newBoyPhoto"></div>
+            <div class="form-group"><label data-i18n="aadhaarFrontLabel">ಆಧಾರ್ ಮುಂಭಾಗ (Front):</label><input type="file" accept="image/*" id="newBoyAadhaarFront"></div>
+            <div class="form-group"><label data-i18n="aadhaarBackLabel">ಬ್ಯಾಂಕ್ / ಆಧಾರ್ ಹಿಂಭಾಗ (Back):</label><input type="file" accept="image/*" id="newBoyBankAadhaarBack"></div>
+            <div class="form-group"><label data-i18n="dlLabel">DL Photo:</label><input type="file" accept="image/*" id="newBoyDlPhoto"></div>
+            <button type="submit" class="btn btn-success" style="padding:9px;" data-i18n="addBoyBtn">+ ಬಾಯ್ ಸೇರಿಸಿ (4-ಡಿಜಿಟ್ ID)</button>
+          </form>
+          <div id="talukTeamList" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="tabHistory" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
+          <h2 data-i18n="historyHeading">📜 ಹಿಸ್ಟರಿ & ಟ್ರಾನ್ಸಾಕ್ಷನ್</h2>
+          <div id="dboyHistoryList" style="margin-top:8px;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -376,7 +410,7 @@
       <h3 style="color:var(--primary); margin-bottom:10px;" data-i18n="payModalTitle">💰 ಕಮಿಷನ್ & COD ಸೆಟ್ಲ್‌ಮೆಂಟ್</h3>
       <div style="background:#f9f9f9; border:1px solid #e0e0e0; border-radius:8px; padding:10px; text-align:left; margin-bottom:10px;">
         <div class="ledger-row"><span data-i18n="modalComm">ಕಮಿಷನ್:</span><b id="modalCommissionEarned" style="color:var(--success);">₹0</b></div>
-        <div class="ledger-row"><span data-i18n="modalCod">COD:</span><b id="modalCodCollected" style="color:#d32f2f;">₹0</b></div>
+        <div class="ledger-row"><span data-i18n="modalCod">COD (ಕಮಿಷನ್ ಕಟ್ ಇಲ್ಲದೆ):</span><b id="modalCodCollected" style="color:#d32f2f;">₹0</b></div>
         <div class="ledger-row" style="border-bottom:none; font-size:0.9rem;"><span data-i18n="modalDue">ಬಾಕಿ:</span><b id="modalNetPayToMaster" style="color:var(--primary);">₹0</b></div>
       </div>
       <p style="font-size:0.75rem; color:#555; margin-bottom:8px;" id="paymentBreakdownText"></p>
@@ -414,11 +448,11 @@
         teamHeading: "👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್ & ಹೊಸ ಡೆಲಿವರಿ ಬಾಯ್",
         addBoyHeading: "➕ ಹೊಸ ಡೆಲಿವರಿ ಬಾಯ್ ಸೇರಿಸಿ:",
         boyNamePh: "ಡೆಲಿವರಿ ಬಾಯ್ ಹೆಸರು", phonePh: "ಮೊಬೈಲ್ ನಂಬರ್", fatherPh: "ತಂದೆಯ ಹೆಸರು",
-        distPh: "ಜಿಲ್ಲೆ", talukPh: "ತಾಲೂಕು", villagePh: "ಊರು", upiPh: "UPI ID",
+        distPh: "ಜಿಲ್ಲೆ", talukPh: "ತಾಲೂಕು", villagePh: "ಊರು / ರೂಟ್", upiPh: "UPI ID",
         boyCommissionLabel: "ಕಮಿಷನ್ / ಡೆಲಿವರಿ ದರ (₹ - ಮಾಸ್ಟರ್ ದರಕ್ಕೆ ತಕ್ಕಂತೆ):",
         addBoyBtn: "+ ಬಾಯ್ ಸೇರಿಸಿ (4-ಡಿಜಿಟ್ ID)", historyHeading: "📜 ಹಿಸ್ಟರಿ & ಟ್ರಾನ್ಸಾಕ್ಷನ್",
-        paymentSettleBtn: "Payment Settle", paymentOkText: "✅ ಪೇಮೆಂಟ್ ಓಕೆ",
-        payModalTitle: "💰 ಕಮಿಷನ್ & COD ಸೆಟ್ಲ್‌ಮೆಂಟ್", modalComm: "ಕಮಿಷನ್:", modalCod: "COD:",
+        paymentSettleBtn: "Payment Settle", paymentOkText: "✅ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್",
+        payModalTitle: "💰 ಕಮಿಷನ್ & COD ಸೆಟ್ಲ್‌ಮೆಂಟ್", modalComm: "ಕಮಿಷನ್:", modalCod: "COD (ಕಮಿಷನ್ ಕಟ್ ಇಲ್ಲದೆ):",
         modalDue: "ಬಾಕಿ:", companyQrTitle: "📲 ಕಂಪನಿ QR / UPI:", settleReqBtn: "💸 ಪೇಮೆಂಟ್ ಸೆಟ್ಲ್ ರಿಕ್ವೆಸ್ಟ್",
         closeBtn: "ಮುಚ್ಚಿ", codAlert: "⚠️ COD ಮಿತಿ ಮೀರಿದೆ! ಮೊದಲು ಸೆಟ್ಲ್‌ಮೆಂಟ್ ರಿಕ್ವೆಸ್ಟ್ ಕಳಿಸಿ.",
         serverDownTitle: "ಸರ್ವರ್ ಬಂದ್ ಆಗಿದೆ", serverDownMsg: "ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಸಿಸ್ಟಮ್ ಆಫ್ ಮಾಡಲಾಗಿದೆ."
@@ -445,11 +479,11 @@
         teamHeading: "👥 Taluk Hub Team & Add Delivery Boy",
         addBoyHeading: "➕ Add New Delivery Boy:",
         boyNamePh: "Delivery Boy Name", phonePh: "Mobile Number", fatherPh: "Father Name",
-        distPh: "District", talukPh: "Taluk", villagePh: "Village", upiPh: "UPI ID",
+        distPh: "District", talukPh: "Taluk", villagePh: "Village / Route", upiPh: "UPI ID",
         boyCommissionLabel: "Commission / Delivery Rate (₹ - per Master rate):",
         addBoyBtn: "+ Add Boy (4-Digit ID)", historyHeading: "📜 History & Transactions",
-        paymentSettleBtn: "Payment Settle", paymentOkText: "✅ Payment OK",
-        payModalTitle: "💰 Commission & COD Settlement", modalComm: "Commission:", modalCod: "COD:",
+        paymentSettleBtn: "Payment Settle", paymentOkText: "✅ Payment Successful",
+        payModalTitle: "💰 Commission & COD Settlement", modalComm: "Commission:", modalCod: "COD (No Commission Cut):",
         modalDue: "Net Due:", companyQrTitle: "📲 Company QR / UPI:", settleReqBtn: "💸 Payment Settle Request",
         closeBtn: "Close", codAlert: "⚠️ COD limit exceeded! Please submit settlement request.",
         serverDownTitle: "Server Offline", serverDownMsg: "Disabled by Master Panel."
@@ -476,11 +510,11 @@
         teamHeading: "👥 तालुका हब टीम और नया डिलीवरी बॉय",
         addBoyHeading: "➕ नया डिलीवरी बॉय जोड़ें:",
         boyNamePh: "डिलीवरी बॉय का नाम", phonePh: "मोबाइल नंबर", fatherPh: "पिता का नाम",
-        distPh: "जिला", talukPh: "तालुका", villagePh: "गाँव", upiPh: "UPI ID",
+        distPh: "जिला", talukPh: "तालुका", villagePh: "गाँव / रूट", upiPh: "UPI ID",
         boyCommissionLabel: "कमीशन / डिलीवरी दर (₹ - मास्टर दर के अनुसार):",
         addBoyBtn: "+ बॉय जोड़ें (4-अंकीय ID)", historyHeading: "📜 हिस्ट्री और लेनदेन",
-        paymentSettleBtn: "Payment Settle", paymentOkText: "✅ पेमेंट ओके",
-        payModalTitle: "💰 कमीशन और COD सेटलमेंट", modalComm: "कमीशन:", modalCod: "COD:",
+        paymentSettleBtn: "Payment Settle", paymentOkText: "✅ पेमेंट सक्सेसफुल",
+        payModalTitle: "💰 कमीशन और COD सेटलमेंट", modalComm: "कमीशन:", modalCod: "COD (कमीशन कटौती नहीं):",
         modalDue: "बकाया:", companyQrTitle: "📲 कंपनी QR / UPI:", settleReqBtn: "💸 पेमेंट सेटल रिक्वेस्ट",
         closeBtn: "बंद करें", codAlert: "⚠️ COD सीमा समाप्त! पहले सेटलमेंट रिक्वेस्ट भेजें।",
         serverDownTitle: "सर्वर बंद है", serverDownMsg: "मास्टर पैनल से बंद किया गया है।"
@@ -523,14 +557,31 @@
     let talukTeamMembers = [];
     let paidBoyIds = new Set();
     let hubPaymentOk = false;
+    let selectedBoyFilterId = "";
+    let latestOrdersSnapshot = [];
+    let currentDocModalSrc = "", currentDocModalTitle = "Document";
 
     function normTaluk(v) { return String(v || '').trim().toLowerCase(); }
 
+    function isHubPermissionActive(obj) {
+      if (!obj) return true;
+      if (typeof obj.permissionApproved === 'boolean') return obj.permissionApproved;
+      if (typeof obj.isActive === 'boolean') return obj.isActive;
+      if (typeof obj.hubEnabled === 'boolean') return obj.hubEnabled;
+      return String(obj.status || 'ACTIVE').toUpperCase() !== 'DISABLED';
+    }
+
     function isOrderSentToMeByMaster(orderObj, boyObj) {
       if (!boyObj || !boyObj.id) return false;
+      const sentByMaster = Boolean(
+        orderObj.masterDispatchedToLocal || orderObj.sentToLocalDeliveryBoy ||
+        orderObj.assignedToLocalDelivery || orderObj.localDeliveryDispatched ||
+        orderObj.masterAssignedDboyId || orderObj.assignedDboyId || orderObj.deliveryBoyId
+      );
+      if (!sentByMaster) return false;
+
       const myId = String(boyObj.id).trim();
       const myPhone = String(boyObj.phone || '').trim();
-      const myName = String(boyObj.name || '').trim().toLowerCase();
       const myTaluk = normTaluk(boyObj.taluk || boyObj.assignedTaluk);
 
       const possibleIds = [
@@ -544,12 +595,9 @@
       if (Array.isArray(orderObj.targetDeliveryBoyIds) && orderObj.targetDeliveryBoyIds.map(v => String(v).trim()).includes(myId)) return true;
 
       if (boyObj.role === 'TALUK_FRANCHISE' && myTaluk) {
-        const destTaluk = normTaluk(orderObj.destTaluk || orderObj.customer?.taluk);
+        const destTaluk = normTaluk(orderObj.assignedTaluk || orderObj.shopTaluk || orderObj.destTaluk || orderObj.customer?.taluk);
         if (destTaluk && destTaluk === myTaluk) return true;
       }
-
-      const assignedName = String(orderObj.assignedDboyName || orderObj.localDeliveryBoyName || orderObj.deliveryBoyName || '').trim().toLowerCase();
-      if (myName && assignedName && (assignedName === myName || assignedName.includes(myName))) return true;
       return false;
     }
 
@@ -570,6 +618,23 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => alert("✅ " + text)).catch(() => prompt("Copy:", text));
       } else { prompt("Copy:", text); }
+    }
+
+    function openDocModal(src, title) {
+      if (!src) return;
+      currentDocModalSrc = src;
+      currentDocModalTitle = title || 'Document';
+      document.getElementById('docModalTitle').innerText = currentDocModalTitle;
+      document.getElementById('docModalImg').src = src;
+      document.getElementById('docPreviewModal').style.display = 'flex';
+    }
+    function closeDocModal() { document.getElementById('docPreviewModal').style.display = 'none'; }
+    function downloadDocPdf() {
+      if (!currentDocModalSrc) return;
+      const w = window.open('', '_blank');
+      if (!w) return alert("Popup blocked");
+      w.document.write(`<html><head><title>${currentDocModalTitle}</title></head><body style="margin:0;display:flex;justify-content:center;align-items:center;"><img src="${currentDocModalSrc}" style="max-width:100%;max-height:100vh;" onload="window.print();"></body></html>`);
+      w.document.close();
     }
 
     window.addEventListener('load', () => {
@@ -656,6 +721,12 @@
       });
     }
 
+    function applyPermissionGate() {
+      const allowed = isHubPermissionActive(dboy);
+      document.getElementById('permissionLockBanner').style.display = allowed ? 'none' : 'block';
+      document.getElementById('hubActiveContent').style.display = allowed ? 'block' : 'none';
+    }
+
     async function verifyDboyExistsInFirebase() {
       if (!dboy || !dboy.id) return;
       try {
@@ -665,21 +736,20 @@
           document.getElementById('serverDownOverlay').style.display = 'flex';
           return;
         }
-        const q = window.query(window.collection(window.db, "delivery_boys"), window.where("id", "==", String(dboy.id)));
-        const snap = await window.getDocs(q);
-        if (snap.empty) {
-          localStorage.removeItem('my_dboy_session');
-          document.getElementById('serverDownOverlay').style.display = 'flex';
-        } else {
-          snap.forEach(docSnap => { dboy = { ...dboy, ...docSnap.data(), loginTime: dboy.loginTime || Date.now() }; });
+        window.onSnapshot(window.doc(window.db, "delivery_boys", String(dboy.id)), (docSnap) => {
+          if (!docSnap.exists()) return;
+          dboy = { ...dboy, ...docSnap.data(), loginTime: dboy.loginTime || Date.now() };
           localStorage.setItem('my_dboy_session', JSON.stringify(dboy));
           renderIDCard();
-          document.getElementById('loginSection').style.display = 'none';
-          document.getElementById('dashboardSection').style.display = 'block';
-          startRealtimeTasks();
-          startTalukTeamListener();
-          startSettlementStatusListener();
-        }
+          applyPermissionGate();
+        });
+        renderIDCard();
+        applyPermissionGate();
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('dashboardSection').style.display = 'block';
+        startRealtimeTasks();
+        startTalukTeamListener();
+        startSettlementStatusListener();
       } catch (e) { console.log(e); }
     }
 
@@ -721,12 +791,14 @@
       const distVal = document.getElementById('district').value.trim();
       const talukVal = document.getElementById('taluk').value.trim();
       const roleVal = document.getElementById('dboyRole').value;
+      const waVal = document.getElementById('dboyWhatsapp').value.trim() || document.getElementById('dboyPhone').value.trim();
 
       dboy = {
         id: fourDigitId, role: roleVal,
         name: document.getElementById('dboyName').value.trim(),
         fatherName: document.getElementById('dboyFatherName').value.trim(),
         phone: document.getElementById('dboyPhone').value.trim(),
+        whatsappNumber: waVal,
         district: distVal, taluk: talukVal, assignedDistrict: distVal, assignedTaluk: talukVal,
         village: document.getElementById('village').value.trim(),
         pincode: document.getElementById('pincode').value.trim(),
@@ -734,6 +806,7 @@
         photo: photoBase64 || 'logo.png', selfiePhoto: photoBase64 || 'logo.png',
         aadhaarFront: frontBase64 || '', bankAadhaarBack: backBase64 || '', dlPhoto: dlBase64 || '',
         qrPhoto: qrBase64 || '', qrCodePhoto: qrBase64 || '',
+        permissionApproved: true, isActive: true,
         isOnline: true, loginTime: Date.now(), createdAt: window.serverTimestamp()
       };
 
@@ -749,6 +822,7 @@
       e.preventDefault();
       if (!dboy || !dboy.id) return;
       const fourDigitId = Math.floor(1000 + Math.random() * 9000).toString();
+      const photoBase64 = await convertFileToBase64(document.getElementById('newBoyPhoto').files[0]);
       const frontBase64 = await convertFileToBase64(document.getElementById('newBoyAadhaarFront').files[0]);
       const backBase64 = await convertFileToBase64(document.getElementById('newBoyBankAadhaarBack').files[0]);
       const dlBase64 = await convertFileToBase64(document.getElementById('newBoyDlPhoto').files[0]);
@@ -764,9 +838,11 @@
         district: distVal, taluk: talukVal, assignedTaluk: talukVal,
         village: document.getElementById('newBoyVillage').value.trim(),
         upiId: document.getElementById('newBoyUpi').value.trim(),
+        photo: photoBase64 || 'logo.png', selfiePhoto: photoBase64 || '',
         aadhaarFront: frontBase64 || '', bankAadhaarBack: backBase64 || '', dlPhoto: dlBase64 || '',
         customRate: Number(document.getElementById('newBoyRate').value || deliveryChargeRate || 0),
-        paymentStatus: 'PENDING',
+        commissionRate: Number(document.getElementById('newBoyRate').value || deliveryChargeRate || 0),
+        paymentStatus: 'PENDING', permissionApproved: true,
         isOnline: true, createdAt: window.serverTimestamp()
       };
       await window.setDoc(window.doc(window.db, "delivery_boys", fourDigitId), newBoy);
@@ -774,6 +850,22 @@
       const rateEl = document.getElementById('newBoyRate');
       if (rateEl) { delete rateEl.dataset.touched; updateRateBanner(); }
       alert(`✅ ID: ${fourDigitId}`);
+    }
+
+    async function deleteTeamBoyFull(boyId, boyName) {
+      if (!confirm(`"${boyName}" ID (${boyId}) ಸಂಪೂರ್ಣ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?`)) return;
+      await window.setDoc(window.doc(window.db, "deleted_dboys", String(boyId)), { deletedAtMs: Date.now(), deletedByHub: dboy.id }).catch(() => {});
+      await window.deleteDoc(window.doc(window.db, "delivery_boys", String(boyId))).catch(() => {});
+      if (selectedBoyFilterId === String(boyId)) selectedBoyFilterId = "";
+      alert("✅ ID ಸಂಪೂರ್ಣ ಡಿಲೀಟ್ ಆಗಿದೆ!");
+    }
+
+    async function saveBoyRateSetting(boyId) {
+      const val = Math.max(0, Number(document.getElementById(`boy_rate_${boyId}`)?.value || 0));
+      await window.updateDoc(window.doc(window.db, "delivery_boys", String(boyId)), {
+        customRate: val, commissionRate: val, updatedAt: window.serverTimestamp()
+      });
+      alert(`✅ ID ${boyId} ದರ ₹${val} ಸೇವ್ ಆಗಿದೆ!`);
     }
 
     document.addEventListener('input', (ev) => {
@@ -793,7 +885,7 @@
 
     async function loginWithExistingId() {
       const idVal = document.getElementById('existingIdInput').value.trim();
-      if (!idVal) return;
+      if (!/^\d{4}$/.test(idVal)) { alert("4-ಡಿಜಿಟ್ ID ಹಾಕಿ"); return; }
       const deletedDoc = await window.getDoc(window.doc(window.db, "deleted_dboys", idVal));
       if (deletedDoc.exists()) { alert("Deleted ID"); return; }
       const q = window.query(window.collection(window.db, "delivery_boys"), window.where("id", "==", String(idVal)));
@@ -803,6 +895,7 @@
           dboy = { ...docSnap.data(), loginTime: Date.now() };
           localStorage.setItem('my_dboy_session', JSON.stringify(dboy));
           renderIDCard();
+          applyPermissionGate();
           document.getElementById('loginSection').style.display = 'none';
           document.getElementById('dashboardSection').style.display = 'block';
           startRealtimeTasks();
@@ -815,6 +908,7 @@
     function closeSuccessModal() {
       document.getElementById('successModal').style.display = 'none';
       renderIDCard();
+      applyPermissionGate();
       document.getElementById('loginSection').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
       startRealtimeTasks();
@@ -825,6 +919,8 @@
     function renderIDCard() {
       document.getElementById('displayDboyName').innerText = dboy.name;
       document.getElementById('displayDboyPhone').innerText = dboy.phone;
+      const waEl = document.getElementById('displayWhatsappTag');
+      if (waEl) waEl.innerText = dboy.whatsappNumber ? `• WA: ${dboy.whatsappNumber}` : '';
       document.getElementById('displayLocation').innerText = `${dboy.village || ''}, ${dboy.taluk}, ${dboy.district}`;
       document.getElementById('displayId').innerText = dboy.id;
       document.getElementById('displayRoleBadge').innerText = dboy.role === 'TALUK_FRANCHISE' ? '🏢 Hub Leader' : '🚚 Delivery Boy';
@@ -891,10 +987,15 @@
         talukTeamMembers = [];
         snap.forEach(docSnap => {
           const b = docSnap.data();
-          if (normTaluk(b.taluk) === myTaluk) talukTeamMembers.push(b);
+          if (b.role === 'DELIVERY_BOY' && (String(b.hubLeaderId) === String(dboy.id) || normTaluk(b.taluk) === myTaluk)) {
+            talukTeamMembers.push(b);
+          }
         });
         document.getElementById('teamCount').innerText = talukTeamMembers.length;
+        const engCountEl = document.getElementById('hubBoysEnglishCount');
+        if (engCountEl) engCountEl.innerText = `Delivery Boys in Hub: ${talukTeamMembers.length}`;
         renderTalukTeam();
+        renderTasksFiltered();
       });
 
       window.onSnapshot(window.collection(window.db, "hub_boy_payouts"), (snap) => {
@@ -909,6 +1010,27 @@
       });
     }
 
+    function selectBoyAndOpenOrders(boyId, boyName) {
+      selectedBoyFilterId = String(boyId);
+      const bar = document.getElementById('selectedBoyFilterBar');
+      const lbl = document.getElementById('selectedBoyFilterLabel');
+      if (bar && lbl) {
+        bar.style.display = 'flex';
+        lbl.innerText = `🛵 ${boyName} (ID: ${boyId}) — ಮಾತ್ರ ಆರ್ಡರ್‌ಗಳು`;
+      }
+      renderTalukTeam();
+      renderTasksFiltered();
+      showTab('tasks');
+    }
+
+    function clearSelectedBoyFilter() {
+      selectedBoyFilterId = "";
+      const bar = document.getElementById('selectedBoyFilterBar');
+      if (bar) bar.style.display = 'none';
+      renderTalukTeam();
+      renderTasksFiltered();
+    }
+
     function renderTalukTeam() {
       const container = document.getElementById('talukTeamList');
       if (!container) return;
@@ -918,35 +1040,45 @@
       }
       container.innerHTML = talukTeamMembers.map(b => {
         const isPaidOk = paidBoyIds.has(String(b.id)) || b.paymentStatus === 'PAID_OK';
-        const rateVal = b.customRate !== undefined ? b.customRate : (deliveryChargeRate ?? '—');
+        const rateVal = b.customRate !== undefined ? b.customRate : (deliveryChargeRate ?? 0);
+        const boyOrders = latestOrdersSnapshot.filter(o => String(o.assignedDboyId) === String(b.id));
+        const boyDelCount = boyOrders.filter(o => o.status === 'DELIVERED' || o.status === 'STEP_4').length;
+        const boyRetCount = boyOrders.filter(o => o.isReturned || o.status === 'RETURN_COMPLETED').length;
+        const isSelected = selectedBoyFilterId === String(b.id);
+
+        const docs = [
+          { src: b.photo || b.selfiePhoto, label: 'ಫೋಟೋ' },
+          { src: b.aadhaarFront, label: 'Front' },
+          { src: b.bankAadhaarBack, label: 'Back' },
+          { src: b.dlPhoto, label: 'DL' }
+        ].filter(d => d.src && d.src.length > 20);
+
         const actionBtn = isPaidOk
           ? `<span class="paid-ok-badge">${t('paymentOkText')}</span>`
           : `<button type="button" onclick="settleBoyPayment('${b.id}', '${(b.name || '').replace(/'/g, '')}', ${Number(rateVal) || 0})" style="background:#2e7d32; color:#fff; border:none; padding:6px 10px; border-radius:6px; font-size:0.72rem; font-weight:bold; cursor:pointer;">${t('paymentSettleBtn')}</button>`;
+
         return `
-          <div class="team-card">
-            <div>
-              <b style="font-size:0.86rem;">${b.name}</b> <span style="font-size:0.7rem; background:#e65100; color:#fff; padding:1px 6px; border-radius:4px;">ID: ${b.id}</span><br>
-              <span style="font-size:0.73rem; color:#444;">${b.fatherName || ''} • ${b.village || b.taluk} • UPI: ${b.upiId || '-'} • ₹${rateVal}</span>
+          <div class="team-card ${isSelected ? 'selected-boy' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <div style="cursor:pointer;" onclick="selectBoyAndOpenOrders('${b.id}','${(b.name || '').replace(/'/g, '')}')">
+                <b style="font-size:0.86rem;">${b.name}</b> <span style="font-size:0.7rem; background:#e65100; color:#fff; padding:1px 6px; border-radius:4px;">ID: ${b.id}</span><br>
+                <span style="font-size:0.73rem; color:#263238;">📍 ಊರು/ರೂಟ್: <b>${b.village || b.taluk}</b> • UPI: ${b.upiId || '-'}</span><br>
+                <span style="font-size:0.72rem; color:#0d47a1; font-weight:700;">✔ Delivered: ${boyDelCount} | 🔄 Return: ${boyRetCount}</span>
+              </div>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <a href="tel:${b.phone}" class="btn-call" style="flex:none; padding:6px 8px;">📞</a>
+                ${actionBtn}
+                <button type="button" class="btn btn-danger" style="width:auto; padding:6px 8px; font-size:0.72rem;" onclick="deleteTeamBoyFull('${b.id}','${(b.name || '').replace(/'/g, '')}')">🗑️</button>
+              </div>
             </div>
-            <div style="display:flex; gap:4px; align-items:center;">
-              <a href="tel:${b.phone}" class="btn-call" style="flex:none; padding:6px 8px;">📞</a>
-              ${actionBtn}
+            <div style="display:flex; gap:5px; align-items:center; margin-top:6px;">
+              <input type="number" id="boy_rate_${b.id}" value="${rateVal}" style="width:85px; padding:4px 6px; font-size:0.78rem;">
+              <button type="button" class="btn btn-info" style="width:auto; padding:5px 9px; font-size:0.72rem;" onclick="saveBoyRateSetting('${b.id}')">💾 ಸೇವ್</button>
             </div>
+            ${docs.length ? `<div class="team-docs-row">${docs.map(d => `<div class="team-mini-doc"><img src="${d.src}" onclick="openDocModal('${d.src.replace(/'/g, '')}','${b.name} - ${d.label}')"><span>${d.label}</span></div>`).join('')}</div>` : ''}
           </div>
         `;
       }).join('');
-    }
-
-    async function settleBoyPayment(boyId, boyName, amount) {
-      await window.addDoc(window.collection(window.db, "hub_boy_payouts"), {
-        hubLeaderId: dboy.id, taluk: dboy.taluk, boyId: String(boyId), boyName,
-        amount: Number(amount || 0), status: 'PAID_OK', paidAtMs: Date.now()
-      });
-      await window.updateDoc(window.doc(window.db, "delivery_boys", String(boyId)), {
-        paymentStatus: 'PAID_OK', lastPaidAtMs: Date.now()
-      }).catch(() => {});
-      paidBoyIds.add(String(boyId));
-      renderTalukTeam();
     }
 
     function getOrderTimeMs(o) {
@@ -967,9 +1099,11 @@
         let tasks = [], returnTasks = [], history = [];
         let totalEarnings = 0, codInHand = 0, delCount = 0, retCount = 0;
         const sessionLoginMs = Number(dboy.loginTime || 0);
+        latestOrdersSnapshot = [];
 
         snapshot.forEach(docSnap => {
           const o = { docId: docSnap.id, ...docSnap.data() };
+          latestOrdersSnapshot.push(o);
           if (o.status === 'CANCELLED_BY_CUSTOMER' || o.isCancelled) return;
 
           const sentToMe = isOrderSentToMeByMaster(o, dboy);
@@ -1007,8 +1141,8 @@
 
         currentTotalEarnings = totalEarnings;
         currentCodInHand = codInHand;
-        currentNetToMaster = Math.max(0, codInHand - totalEarnings);
-        currentPaymentBreakdown = `(${delCount}) + (${retCount})`;
+        currentNetToMaster = codInHand;
+        currentPaymentBreakdown = `Delivered: ${delCount} | Return: ${retCount} (COD ನಲ್ಲಿ ಕಮಿಷನ್ ಕಟ್ ಆಗಿಲ್ಲ)`;
 
         document.getElementById('taskCount').innerText = tasks.length;
         document.getElementById('returnTaskCount').innerText = returnTasks.length;
@@ -1023,14 +1157,29 @@
         renderTasks(tasks);
         renderReturnTasks(returnTasks);
         renderHistory(history);
+        renderTalukTeam();
       });
+    }
+
+    function renderTasksFiltered() {
+      const tasks = latestOrdersSnapshot.filter(o => {
+        if (o.status === 'CANCELLED_BY_CUSTOMER' || o.isCancelled) return false;
+        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || o.status === 'RETURN_REQUESTED' || o.status === 'RETURNED' || o.status === 'EXCHANGE_REQUESTED' || o.status === 'AWAITING_SHOP_RETURN_APPROVAL') && o.status !== 'RETURN_COMPLETED';
+        const isDone = o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'RETURN_COMPLETED';
+        if (isActiveReturn || isDone) return false;
+        if (!isOrderSentToMeByMaster(o, dboy)) return false;
+        if (selectedBoyFilterId && String(o.assignedDboyId) !== String(selectedBoyFilterId)) return false;
+        return true;
+      }).sort((a, b) => getOrderTimeMs(b) - getOrderTimeMs(a));
+      renderTasks(tasks);
     }
 
     function renderTasks(tasks) {
       const listDiv = document.getElementById('dboyTasksList');
-      if (tasks.length === 0) { listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
+      const filtered = selectedBoyFilterId ? tasks.filter(o => String(o.assignedDboyId) === String(selectedBoyFilterId)) : tasks;
+      if (filtered.length === 0) { listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
 
-      listDiv.innerHTML = tasks.map(o => {
+      listDiv.innerHTML = filtered.map(o => {
         const custName = o.customer?.name || '';
         const custPhone = o.customer?.phone || '';
         const custAddr = `${o.customer?.village || ''} ${o.customer?.taluk || ''} ${o.customer?.district || ''} ${o.customer?.pincode || ''}`.trim();
@@ -1046,6 +1195,17 @@
         const moneyTag = exchangeItem ? `<span class="tag-nomoney">₹0</span>`
           : (!isOnlinePaid ? `<span class="tag-money">COD: ₹${totalAmt}</span>` : `<span class="tag-nomoney">PAID</span>`);
 
+        const hubOkBtnHtml = o.hubReceivedBy
+          ? `<div class="paid-ok-badge" style="margin-top:6px;">✔ ಹಬ್‌ಗೆ ಬಂದಿದೆ (OK)</div>`
+          : `<button type="button" class="hub-ok-btn" onclick="markReceivedAtHub('${o.docId}')">✔ ಈ ಆರ್ಡರ್ ನಮ್ಮ ಹಬ್ಬಿಗೆ ಬಂದಿದೆ (OK)</button>`;
+
+        const liveActionHtml = `
+          <div class="live-action-row">
+            <button type="button" class="btn btn-info" style="flex:1; padding:7px; font-size:0.74rem;" onclick="sendOutForDeliveryLive('${o.docId}')">🛵 ಡೆಲಿವರಿ ಕಳಿಸಿ</button>
+            <button type="button" class="btn btn-warning" style="flex:1; padding:7px; font-size:0.74rem;" onclick="markTomorrowLive('${o.docId}')">📅 ನಾಳೆ</button>
+            <button type="button" class="btn btn-danger" style="flex:1; padding:7px; font-size:0.74rem;" onclick="markReturnFromHubLive('${o.docId}')">🔄 ರಿಟರ್ನ್</button>
+          </div>`;
+
         let assignHtml = '';
         if (dboy.role === 'TALUK_FRANCHISE' && talukTeamMembers.length > 0) {
           const opts = talukTeamMembers.map(m => `<option value="${m.id}" ${o.assignedDboyId === m.id ? 'selected' : ''}>${m.name} (${m.id})</option>`).join('');
@@ -1054,30 +1214,63 @@
 
         let stepHtml = '';
         if (o.legStage === 'IN_TRANSIT_TO_TALUK') {
-          stepHtml = `<div class="compact-box transit-box"><b>🚌 In Transit</b><button onclick="markReceivedAtHub('${o.docId}')" class="btn btn-info" style="margin-top:6px; padding:8px; font-size:0.8rem;">📥 Hub Receive</button></div>`;
+          stepHtml = `<div class="compact-box transit-box"><b>🚌 In Transit</b>${hubOkBtnHtml}</div>`;
         } else if (!o.isPickedUp && o.legStage !== 'RECEIVED_AT_HUB') {
-          stepHtml = `<div class="compact-box shop-box"><b>1️⃣ ${shopName}</b> (${shopAddr}) • 📱 ${shopPhone}<div style="display:flex; gap:6px; margin-top:5px;"><a href="tel:${shopPhone}" class="btn-shop-call">📞</a><a href="${shopMapsUrl}" target="_blank" style="flex:1; background:#e65100; color:#fff; text-align:center; padding:6px; border-radius:6px; text-decoration:none; font-size:0.75rem; font-weight:bold;">📍 Map</a></div><div class="otp-row"><input type="tel" inputmode="numeric" maxlength="4" id="pickupOtp_${o.docId}" placeholder="OTP" class="otp-input"><button onclick="verifyPickupOtp('${o.docId}', '${o.pickupOtp || ''}')" class="btn-pickup">Pickup OTP</button></div></div>`;
+          stepHtml = `<div class="compact-box shop-box"><b>1️⃣ ${shopName}</b> (${shopAddr}) • 📱 ${shopPhone}<div style="display:flex; gap:6px; margin-top:5px;"><a href="tel:${shopPhone}" class="btn-shop-call">📞</a><a href="${shopMapsUrl}" target="_blank" style="flex:1; background:#e65100; color:#fff; text-align:center; padding:6px; border-radius:6px; text-decoration:none; font-size:0.75rem; font-weight:bold;">📍 Map</a></div><div class="otp-row"><input type="tel" inputmode="numeric" maxlength="4" id="pickupOtp_${o.docId}" placeholder="OTP" class="otp-input"><button onclick="verifyPickupOtp('${o.docId}', '${o.pickupOtp || ''}')" class="btn-pickup">Pickup OTP</button></div>${hubOkBtnHtml}${liveActionHtml}</div>`;
         } else {
-          stepHtml = `<div class="compact-box cust-box"><b>2️⃣ ${custName}</b> (${custPhone})<br><span>📍 ${custAddr}</span><br>${moneyTag}<div style="display:flex; gap:6px; margin-top:6px;"><a href="tel:${custPhone}" class="btn-call">📞</a><a href="${mapsUrl}" target="_blank" style="flex:1; background:#1976d2; color:#fff; text-align:center; padding:6px; border-radius:6px; text-decoration:none; font-size:0.75rem; font-weight:bold;">🗺️ Map</a></div><div class="otp-row"><input type="tel" inputmode="numeric" maxlength="4" id="deliveryOtp_${o.docId}" placeholder="OTP" class="otp-input"><button onclick="verifyDeliveryOtp('${o.docId}', '${o.deliveryOtp || ''}')" class="btn-deliver">Delivery OTP</button></div><div style="margin-top:8px; padding-top:6px; border-top:1px dashed #ef9a9a;"><div class="otp-row"><input type="tel" inputmode="numeric" maxlength="4" id="cancelOtpInput_${o.docId}" placeholder="OTP" class="otp-input"><button type="button" onclick="confirmCancelOrderWithOtp('${o.docId}', '${o.orderId || ''}')" style="background:#c62828; color:#fff; border:none; padding:8px 10px; border-radius:6px; font-size:0.75rem; font-weight:bold;">OK</button></div><button type="button" onclick="sendCancelOtpToCustomer('${o.docId}', '${custPhone}')" class="btn-cancel-order">🚫 Cancel OTP</button></div></div>`;
+          stepHtml = `<div class="compact-box cust-box"><b>2️⃣ ${custName}</b> (${custPhone})<br><span>📍 ${custAddr}</span><br>${moneyTag}<div style="display:flex; gap:6px; margin-top:6px;"><a href="tel:${custPhone}" class="btn-call">📞</a><a href="${mapsUrl}" target="_blank" style="flex:1; background:#1976d2; color:#fff; text-align:center; padding:6px; border-radius:6px; text-decoration:none; font-size:0.75rem; font-weight:bold;">🗺️ Map</a></div><div class="otp-row"><input type="tel" inputmode="numeric" maxlength="4" id="deliveryOtp_${o.docId}" placeholder="OTP" class="otp-input"><button onclick="verifyDeliveryOtp('${o.docId}', '${o.deliveryOtp || ''}')" class="btn-deliver">Delivery OTP</button></div>${hubOkBtnHtml}${liveActionHtml}<div style="margin-top:8px; padding-top:6px; border-top:1px dashed #ef9a9a;"><div class="otp-row"><input type="tel" inputmode="numeric" maxlength="4" id="cancelOtpInput_${o.docId}" placeholder="OTP" class="otp-input"><button type="button" onclick="confirmCancelOrderWithOtp('${o.docId}', '${o.orderId || ''}')" style="background:#c62828; color:#fff; border:none; padding:8px 10px; border-radius:6px; font-size:0.75rem; font-weight:bold;">OK</button></div><button type="button" onclick="sendCancelOtpToCustomer('${o.docId}', '${custPhone}')" class="btn-cancel-order">🚫 Cancel OTP</button></div></div>`;
         }
 
-        return `<div class="order-item"><div style="display:flex; gap:8px; align-items:center;"><img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;"><div><b>${o.productName || ''}</b> <span style="font-size:0.72rem;">(${o.orderId || ''})</span><br><span style="color:#2e7d32; font-weight:bold;">${exchangeItem ? '🔁' : `₹${totalAmt}`}</span></div></div>${assignHtml}${stepHtml}</div>`;
+        return `<div class="order-item"><div style="display:flex; gap:8px; align-items:center;"><img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;" onclick="openDocModal('${(o.productPhoto || 'logo.png').replace(/'/g, '')}','${(o.productName || 'Order').replace(/'/g, '')}')"><div><b>${o.productName || ''}</b> <span style="font-size:0.72rem;">(${o.orderId || ''})</span><br><span style="color:#2e7d32; font-weight:bold;">${exchangeItem ? '🔁' : `₹${totalAmt}`}</span></div></div>${assignHtml}${stepHtml}</div>`;
       }).join('');
+    }
+
+    async function sendOutForDeliveryLive(docId) {
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        deliveryBoySent: true, outForDelivery: true, localBoyDispatched: true,
+        localBoyName: dboy.name, localDeliveryStatus: 'ಡೆಲಿವರಿ ಬಾಯ್ ಕಳಿಸಿದ್ದಾರೆ',
+        updatedAt: window.serverTimestamp()
+      });
+      alert("🛵 ಡೆಲಿವರಿ ಕಳುಹಿಸಲಾಗಿದೆ (Live)");
+    }
+
+    async function markTomorrowLive(docId) {
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'TOMORROW', deliveryTomorrow: true, rescheduledTomorrow: true,
+        localDeliveryStatus: 'ನಾಳೆಗೆ ಮುಂದೂಡಲಾಗಿದೆ',
+        deliveryBoyReason: 'ಗ್ರಾಹಕರು ಇರಲಿಲ್ಲ — ನಾಳೆ ಡೆಲಿವರಿ',
+        updatedAt: window.serverTimestamp()
+      });
+      alert("📅 ನಾಳೆ ಎಂದು ಲೈವ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
+    }
+
+    async function markReturnFromHubLive(docId) {
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'RETURN_REQUESTED', isReturned: true, isReturnRequested: true,
+        returnDboyId: dboy.id, localDeliveryStatus: 'ರಿಟರ್ನ್ ಆಗಿದೆ',
+        updatedAt: window.serverTimestamp()
+      });
+      alert("🔄 ರಿಟರ್ನ್ ಟ್ಯಾಬ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ!");
     }
 
     async function assignOrderToBoy(docId) {
       const boyId = document.getElementById(`assignSel_${docId}`)?.value;
       if (!boyId) return;
       const member = talukTeamMembers.find(m => m.id === boyId);
-      await window.updateDoc(window.doc(window.db, "orders", docId), { assignedDboyId: boyId, assignedDboyName: member ? member.name : '' });
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        assignedDboyId: boyId, assignedDboyName: member ? member.name : '',
+        localBoyName: member ? member.name : '', deliveryBoySent: true
+      });
       alert("✅ " + boyId);
     }
 
     async function markReceivedAtHub(docId) {
       await window.updateDoc(window.doc(window.db, "orders", docId), {
-        legStage: 'RECEIVED_AT_HUB', isPickedUp: true, masterPanelStatus: 'HUB_RECEIVED', hubReceivedBy: dboy.id, hubReceivedAtMs: Date.now()
+        legStage: 'RECEIVED_AT_HUB', isPickedUp: true, masterPanelStatus: 'HUB_RECEIVED',
+        localDeliveryStatus: 'ಹಬ್‌ಗೆ ವಸ್ತು ಬಂದಿದೆ (OK)',
+        hubReceivedBy: dboy.id, hubReceivedAtMs: Date.now()
       });
-      alert("✅ Hub Received");
+      alert("✅ Hub Received OK");
     }
 
     function renderReturnTasks(returnTasks) {
@@ -1146,7 +1339,7 @@
       const v = document.getElementById(`deliveryOtp_${docId}`).value.trim();
       if (!v || (correctOtp && v !== String(correctOtp))) { alert("Invalid OTP"); return; }
       await window.updateDoc(window.doc(window.db, "orders", docId), {
-        status: 'DELIVERED', isDelivered: true, masterPanelStatus: 'DELIVERED_AUTO',
+        status: 'DELIVERED', isDelivered: true, deliverySuccess: true, masterPanelStatus: 'DELIVERED_AUTO',
         deliveredByDboyId: dboy.id, deliveredByDboyName: dboy.name, deliveredAt: window.serverTimestamp(), deliveredAtMs: Date.now()
       });
     }
