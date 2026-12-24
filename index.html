@@ -76,7 +76,6 @@
     .btn-pickup { background: #2874f0; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .btn-deliver { background: #388e3c; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .btn-cancel-order { background: #d32f2f; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 6px; }
-    .btn-copy-return { background: #6a1b9a; color: #fff; border: none; padding: 6px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: bold; cursor: pointer; margin-top: 6px; }
     .id-card { background: linear-gradient(135deg, #e65100, #ef6c00); color: white; border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; }
     .id-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; }
     .id-number { font-size: 0.86rem; font-weight: bold; background: #fff; color: #e65100; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
@@ -91,29 +90,28 @@
     .tab-bar { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
     .tab-bar button { flex: 1; min-width: 70px; font-size: 0.7rem; padding: 8px 3px; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; }
     .order-item { border-left: 5px solid var(--primary); background: #f9f9f9; padding: 10px; margin-bottom: 10px; border-radius: 8px; font-size: 0.8rem; border: 1px solid #e0e0e0; border-left-width: 5px; }
+    .order-item.highlighted-scan { border-color: #6a1b9a; box-shadow: 0 0 0 3px rgba(106,27,154,0.28); }
     .team-card { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .team-card.selected-boy { border: 2px solid #1565c0; background: #bbdefb; }
-    .team-docs-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .team-mini-doc { width: 54px; text-align: center; }
-    .team-mini-doc img { width: 54px; height: 42px; object-fit: cover; border-radius: 5px; border: 1px solid #64b5f6; cursor: pointer; display: block; background: #fff; }
     .paid-ok-badge { background: #1b5e20; color: #fff; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; display: inline-block; }
     .compact-box { padding: 8px 9px; border-radius: 7px; margin-top: 6px; font-size: 0.77rem; line-height: 1.38; }
     .shop-box { background: #fff8e1; border: 1px solid #ffcc80; }
     .cust-box { background: #e8f5e9; border: 1px solid #81c784; }
     .relay-panel { background: #f3e5f5; border: 1.5px solid #ba68c8; border-radius: 7px; padding: 8px; margin-top: 7px; }
-    .relay-log-box { background: #fff; border: 1px solid #ce93d8; border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 0.72rem; }
-    .relay-log-item { padding: 2px 0; border-bottom: 1px dashed #e1bee7; }
-    .relay-log-item:last-child { border-bottom: none; }
+    .live-tracker-box { background: #e8eaf6; border: 1.5px solid #5c6bc0; border-radius: 8px; padding: 9px; margin-bottom: 10px; font-size: 0.74rem; }
+    .route-pill { display: inline-block; background: #fff; border: 1px solid #7986cb; color: #1a237e; padding: 2px 6px; border-radius: 999px; font-size: 0.68rem; margin: 2px 2px 0 0; font-weight: 700; }
     .otp-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
     .otp-input { flex: 1; min-width: 90px; padding: 8px; font-size: 1rem; border: 1.5px solid #90a4ae; border-radius: 6px; text-align: center; font-weight: bold; letter-spacing: 2px; background: #fff; }
     .tag-money { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
     .tag-nomoney { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
     .hub-match-card { background: #fff; border: 1px solid #ce93d8; border-radius: 6px; padding: 6px 8px; margin-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .pickup-photo-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1.5px solid #6a1b9a; margin-top: 6px; cursor: pointer; }
+    .qr-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #bdbdbd; border-radius: 6px; padding: 4px 7px; margin-top: 5px; font-size: 0.7rem; }
     .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); text-align: center; padding: 16px; justify-content: center; align-items: center; }
     .modal-content-box { background: #fff; max-width: 380px; width: 100%; margin: auto; padding: 18px; border-radius: 14px; }
     .ledger-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 0; border-bottom: 1px dashed #ccc; }
     #serverDownOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; text-align: center; color: white; }
+    video#scannerVideo { width: 100%; max-height: 260px; border-radius: 10px; background: #000; object-fit: cover; }
   </style>
 </head>
 <body>
@@ -139,6 +137,31 @@
       <div style="display:flex; gap:6px;">
         <button class="btn btn-success" onclick="downloadDocPdf()">📄 PDF ಡೌನ್‌ಲೋಡ್</button>
         <button class="btn btn-danger" onclick="closeDocModal()">ಮುಚ್ಚಿ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="qrScannerModal" class="modal">
+    <div class="modal-content-box">
+      <h3 style="color:var(--pickup); margin-bottom:8px;">📷 QR / ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನರ್</h3>
+      <video id="scannerVideo" autoplay playsinline muted></video>
+      <p id="scannerStatusText" style="font-size:0.74rem; color:#555; margin:8px 0;">ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗುತ್ತಿದೆ...</p>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <input type="text" id="manualScanCodeInput" placeholder="ಅಥವಾ Order ID / Code ಹಾಕಿ" style="padding:7px; font-size:0.8rem;">
+        <button class="btn btn-info" style="width:auto; padding:7px 12px;" onclick="submitManualScanCode()">OK</button>
+      </div>
+      <button class="btn btn-danger" onclick="closeQrScanner()">ಮುಚ್ಚಿ</button>
+    </div>
+  </div>
+
+  <div id="qrLabelModal" class="modal" onclick="closeQrLabelModal()">
+    <div class="modal-content-box" onclick="event.stopPropagation()">
+      <h3 style="color:var(--primary); margin-bottom:8px;">🏷️ ಆರ್ಡರ್ QR ಲೇಬಲ್</h3>
+      <img id="qrLabelImg" src="" alt="QR" style="width:180px; height:180px; margin:0 auto 8px; display:block; border:2px solid #333; border-radius:8px;">
+      <p id="qrLabelMeta" style="font-size:0.76rem; font-weight:700; margin-bottom:10px;"></p>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-success" onclick="printQrLabel()">🖨️ ಪ್ರಿಂಟ್</button>
+        <button class="btn btn-danger" onclick="closeQrLabelModal()">ಮುಚ್ಚಿ</button>
       </div>
     </div>
   </div>
@@ -241,6 +264,15 @@
           <label style="margin:0; background:#7b1fa2; color:#fff; padding:4px 8px; border-radius:5px; font-size:0.7rem; cursor:pointer;">
             📷 QR ಹಾಕಿ <input type="file" accept="image/*" style="display:none;" onchange="updateDboyQrPhoto(this)">
           </label>
+        </div>
+
+        <div class="live-tracker-box" id="masterLiveRouteTracker">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b>📡 ಲೈವ್ ರೂಟ್ & ಮಾಸ್ಟರ್ ಫೀಡ್</b>
+            <button type="button" class="btn btn-pickup-purple" style="width:auto; padding:4px 9px; font-size:0.72rem;" onclick="openQrScanner(null)">📷 QR ಸ್ಕ್ಯಾನ್</button>
+          </div>
+          <div id="liveRouteSummaryText" style="color:#1a237e; font-weight:700;">ಲೈವ್ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ...</div>
+          <div id="liveMasterAlertsBox" style="margin-top:5px; font-size:0.71rem; color:#b71c1c;"></div>
         </div>
 
         <div class="stats-container">
@@ -350,6 +382,7 @@
     let allHubsDirectory = [], talukTeamMembers = [], paidBoyIds = new Set(), hubPaymentOk = false;
     let selectedBoyFilterId = "", latestOrdersSnapshot = [], selectedHubByOrder = {};
     let pickupPhotoDrafts = {}, currentDocModalSrc = "", currentDocModalTitle = "Document";
+    let scannerStream = null, scannerRaf = null, activeScanTargetDocId = null, highlightedOrderDocId = "";
 
     function normTaluk(v) {
       let s = String(v || '').normalize('NFC').toLowerCase()
@@ -411,6 +444,98 @@
     function isExchangeOrder(o) {
       const r = String(o.returnReason || o.reason || o.note || '').toLowerCase();
       return Boolean(o.isExchange === true || o.paymentMode === 'EXCHANGE' || o.returnType === 'EXCHANGE' || r.includes('exchange') || r.includes('ಎಕ್ಸ್ಚೇಂಜ್'));
+    }
+
+    function buildQrDataUrl(text) {
+      const payload = encodeURIComponent(String(text || 'NOS-ORDER'));
+      return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${payload}`;
+    }
+
+    function openQrLabelModal(orderId, pin, taluk) {
+      document.getElementById('qrLabelImg').src = buildQrDataUrl(`NOS:${orderId}:${pin || ''}`);
+      document.getElementById('qrLabelMeta').innerText = `Order: ${orderId} • PIN: ${pin || '-'} • ${taluk || ''}`;
+      document.getElementById('qrLabelModal').style.display = 'flex';
+    }
+    function closeQrLabelModal() { document.getElementById('qrLabelModal').style.display = 'none'; }
+    function printQrLabel() {
+      const src = document.getElementById('qrLabelImg').src;
+      const meta = document.getElementById('qrLabelMeta').innerText;
+      const w = window.open('', '_blank');
+      if (!w) return alert("Popup blocked");
+      w.document.write(`<html><body style="text-align:center;font-family:sans-serif;"><img src="${src}" style="width:220px;"><p><b>${meta}</b></p><script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+
+    async function openQrScanner(targetDocId) {
+      activeScanTargetDocId = targetDocId || null;
+      document.getElementById('manualScanCodeInput').value = '';
+      document.getElementById('qrScannerModal').style.display = 'flex';
+      document.getElementById('scannerStatusText').innerText = 'ಕ್ಯಾಮೆರಾ ಸ್ಕ್ಯಾನರ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('scannerStatusText').innerText = 'ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ — ಕೆಳಗೆ Order ID ಹಾಕಿ.';
+        return;
+      }
+      try {
+        scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const video = document.getElementById('scannerVideo');
+        video.srcObject = scannerStream;
+        if ('BarcodeDetector' in window) {
+          const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13'] });
+          const scanLoop = async () => {
+            if (!scannerStream || document.getElementById('qrScannerModal').style.display === 'none') return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length) {
+                handleScannedValue(codes[0].rawValue);
+                return;
+              }
+            } catch (_) {}
+            scannerRaf = requestAnimationFrame(scanLoop);
+          };
+          scannerRaf = requestAnimationFrame(scanLoop);
+        } else {
+          document.getElementById('scannerStatusText').innerText = 'ಬ್ರೌಸರ್ ಸ್ಕ್ಯಾನರ್ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ — Order ID ಹಾಕಿ.';
+        }
+      } catch (_) {
+        document.getElementById('scannerStatusText').innerText = 'ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ಇಲ್ಲ — Order ID ಹಾಕಿ.';
+      }
+    }
+
+    function closeQrScanner() {
+      if (scannerRaf) cancelAnimationFrame(scannerRaf);
+      scannerRaf = null;
+      if (scannerStream) { scannerStream.getTracks().forEach(tr => tr.stop()); scannerStream = null; }
+      document.getElementById('qrScannerModal').style.display = 'none';
+    }
+
+    function submitManualScanCode() {
+      const val = (document.getElementById('manualScanCodeInput').value || '').trim();
+      if (!val) return;
+      handleScannedValue(val);
+    }
+
+    function handleScannedValue(rawVal) {
+      closeQrScanner();
+      const parts = String(rawVal || '').split(':');
+      const code = (parts[0] === 'NOS' && parts[1]) ? parts[1] : String(rawVal || '').trim();
+      const match = latestOrdersSnapshot.find(o => String(o.docId) === code || String(o.orderId) === code);
+      const targetDocId = activeScanTargetDocId || (match ? match.docId : null);
+      if (!match && !targetDocId) return alert(`❌ "${code}" ಆರ್ಡರ್ ಸಿಕ್ಕಿಲ್ಲ.`);
+
+      const docId = match ? match.docId : targetDocId;
+      highlightedOrderDocId = docId;
+      showTab('tasks');
+      renderTasksFiltered();
+
+      const destPin = String(match?.customer?.pincode || match?.pincode || '').trim();
+      const destTaluk = String(match?.customer?.taluk || match?.assignedTaluk || '').trim();
+      const searchInput = document.getElementById(`searchTaluk_${docId}`);
+      if (searchInput) {
+        searchInput.value = /^\d{6}$/.test(destPin) ? destPin : destTaluk;
+        searchTalukHubForOrder(docId);
+      }
+      alert(`✅ ಸ್ಕ್ಯಾನ್ ಯಶಸ್ವಿ: ${match?.orderId || docId}`);
     }
 
     function openDocModal(src, title) {
@@ -495,7 +620,22 @@
       renderIDCard(); applyPermissionGate();
       document.getElementById('loginSection').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
-      startRealtimeTasks(); startTalukTeamListener(); startSettlementStatusListener();
+      startRealtimeTasks(); startTalukTeamListener(); startSettlementStatusListener(); startMasterAlertsListener();
+    }
+
+    function startMasterAlertsListener() {
+      window.onSnapshot(window.collection(window.db, "master_alerts"), (snap) => {
+        const items = [];
+        snap.forEach(docSnap => {
+          const a = docSnap.data();
+          if (String(a.fromHubId) === String(dboy.id) || String(a.targetHubId) === String(dboy.id) || dboy.role === 'TALUK_FRANCHISE') {
+            items.push(a);
+          }
+        });
+        items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        const box = document.getElementById('liveMasterAlertsBox');
+        if (box) box.innerHTML = items.slice(0, 2).map(x => `<div>• ${x.message || ''}</div>`).join('');
+      });
     }
 
     function convertFileToBase64(file) {
@@ -699,12 +839,6 @@
       renderTasksFiltered();
     }
 
-    function getOrderTimeMs(o) {
-      if (typeof o.timestamp === 'number') return o.timestamp;
-      if (o.timestamp && typeof o.timestamp.toMillis === 'function') return o.timestamp.toMillis();
-      return Number(o.createdAtMs || 0);
-    }
-
     function startRealtimeTasks() {
       window.onSnapshot(window.collection(window.db, "orders"), (snap) => {
         let tasks = [], returnTasks = [], history = [];
@@ -755,6 +889,11 @@
         document.getElementById('statCodInHand').innerText = `₹${codInHand}`;
         document.getElementById('codLimitAlert').style.display = (codInHand >= maxCodLimit) ? 'block' : 'none';
 
+        const summaryEl = document.getElementById('liveRouteSummaryText');
+        if (summaryEl) {
+          summaryEl.innerText = `ಸಕ್ರಿಯ: ${tasks.length} • ರಿಟರ್ನ್: ${returnTasks.length} • ಮುಗಿದವು: ${history.length}`;
+        }
+
         renderTasks(tasks);
         renderReturnTasks(returnTasks);
         renderHistory(history);
@@ -781,22 +920,26 @@
       listDiv.innerHTML = filtered.map(o => {
         const isPickupDone = Boolean(o.pickupCompleted || o.pickupOtpVerified || o.isPickedUp);
         const shopName = o.shopName || 'Store';
-        const shopAddr = `${o.shopLocation || o.shopVillage || ''} ${o.shopTaluk || ''} ${o.shopDistrict || ''}`.trim();
+        const shopAddr = `${o.shopLocation || o.shopVillage || ''}`.trim();
         const shopPhone = o.shopPhone || '8105010768';
         const custName = o.customer?.name || '';
         const custPhone = o.customer?.phone || '';
-        const custAddr = `${o.customer?.village || ''} ${o.customer?.taluk || ''} ${o.customer?.district || ''} ${o.customer?.pincode || ''}`.trim();
+        const custPin = o.customer?.pincode || o.pincode || '';
+        const custAddr = `${o.customer?.village || ''} ${custPin}`.trim();
         const totalAmt = Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
         const exchangeItem = isExchangeOrder(o);
         const isOnlinePaid = o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY';
         const pickupDraftImg = pickupPhotoDrafts[o.docId] || o.pickupPhoto || '';
+        const chainPills = Array.isArray(o.hubChain) && o.hubChain.length
+          ? `<div style="margin-top:4px;">${o.hubChain.map(c => `<span class="route-pill">✔ ${c.taluk || c.hubName || ''}</span>`).join('')}</div>` : '';
 
         const shopPickupBox = `
           <div class="compact-box shop-box">
             <b>1️⃣ ಅಂಗಡಿ ವಿವರ & ಪಿಕಪ್:</b> ${shopName} • ${shopAddr} • 📱 ${shopPhone}
             <div style="display:flex; gap:6px; margin-top:5px;">
               <a href="tel:${shopPhone}" class="btn-shop-call">📞 ಕಾಲ್</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shopName + ' ' + shopAddr)}" target="_blank" style="flex:1; background:#e65100; color:#fff; text-align:center; padding:6px; border-radius:6px; text-decoration:none; font-size:0.75rem; font-weight:bold;">📍 Map</a>
+              <button type="button" onclick="openQrScanner('${o.docId}')" style="flex:1; background:#6a1b9a; color:#fff; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:bold;">📷 ಸ್ಕ್ಯಾನ್</button>
+              <button type="button" onclick="openQrLabelModal('${o.orderId || o.docId}','${custPin}','${o.customer?.taluk || ''}')" style="flex:1; background:#37474f; color:#fff; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:bold;">🏷️ QR</button>
             </div>
             ${isPickupDone
               ? `<div class="paid-ok-badge" style="margin-top:6px;">✔ ಪಿಕಪ್ ಆಗಿದೆ (${o.pickedUpDateLabel || ''})</div>
@@ -822,9 +965,9 @@
 
         const relayBox = `
           <div class="relay-panel">
-            <b>🔁 ಮುಂದಿನ ತಾಲೂಕು ಹಬ್ / ಪಿನ್ ಕೋಡ್ ಸರ್ಚ್:</b>
+            <b>🔁 ಮುಂದಿನ ಹಬ್ / ಪಿನ್ ಕೋಡ್ ಸರ್ಚ್:</b>
             <div style="margin-top:6px; display:flex; gap:5px;">
-              <input type="text" id="searchTaluk_${o.docId}" placeholder="ತಾಲೂಕು ಹೆಸರು ಅಥವಾ 6-ಅಂಕಿ ಪಿನ್ ಕೋಡ್" oninput="searchTalukHubForOrder('${o.docId}')" style="flex:1; padding:6px; font-size:0.75rem; border:1.5px solid #6a1b9a; border-radius:6px;">
+              <input type="text" id="searchTaluk_${o.docId}" placeholder="ತಾಲೂಕು ಅಥವಾ 6-ಅಂಕಿ ಪಿನ್ ಕೋಡ್" oninput="searchTalukHubForOrder('${o.docId}')" style="flex:1; padding:6px; font-size:0.75rem; border:1.5px solid #6a1b9a; border-radius:6px;">
               <button type="button" class="btn btn-pickup-purple" style="width:auto; padding:6px 10px; font-size:0.74rem;" onclick="sendToNextTalukHub('${o.docId}')">🏢 ಕಳಿಸಿ</button>
             </div>
             <div id="hubSearchResult_${o.docId}"></div>
@@ -857,13 +1000,14 @@
           </div>`;
 
         return `
-          <div class="order-item">
+          <div class="order-item ${highlightedOrderDocId === o.docId ? 'highlighted-scan' : ''}">
             <div style="display:flex; gap:8px; align-items:center;">
               <img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;" onclick="openDocModal('${(o.productPhoto || 'logo.png').replace(/'/g, '')}','${(o.productName || 'Order').replace(/'/g, '')}')">
               <div>
                 <b>${o.productName || ''}</b> <span style="font-size:0.72rem;">(${o.orderId || ''})</span><br>
                 <span style="color:#2e7d32; font-weight:bold;">${exchangeItem ? '🔁' : `₹${totalAmt}`}</span>
                 ${o.localDeliveryStatus ? `<div style="font-size:0.72rem; color:#0d47a1; font-weight:700;">📡 ${o.localDeliveryStatus}</div>` : ''}
+                ${chainPills}
               </div>
             </div>
             ${shopPickupBox}
@@ -907,7 +1051,7 @@
         const checked = selectedHubByOrder[docId] === hid ? 'checked' : '';
         return `
           <label class="hub-match-card" style="margin:5px 0 0 0; cursor:pointer;">
-            <span><b>${h.name || 'Hub'}</b> • 📱 ${h.phone || '-'}</span>
+            <span><b>${h.taluk || h.name || 'Hub'}</b> • 📱 ${h.phone || '-'}</span>
             <input type="checkbox" ${checked} onchange="selectHubCheckbox('${docId}','${hid}')" style="width:auto;">
           </label>`;
       }).join('');
@@ -937,7 +1081,7 @@
           fromHubId: dboy.id, fromHubName: dboy.name,
           targetHubId: nextHubId, targetHubName: nextHub.name || 'Hub',
           taluk: nextHub.taluk || val,
-          message: `⚠️ ${nextHub.name || 'Hub'} (ID: ${nextHubId}) ಪರ್ಮಿಷನ್ ಬ್ಲಾಕ್ ಆಗಿದೆ — ಆರ್ಡರ್ ಕಳುಹಿಸಲು ಯತ್ನಿಸಲಾಗಿದೆ.`,
+          message: `⚠️ ${nextHub.taluk || val} (ID: ${nextHubId}) ಪರ್ಮಿಷನ್ ಬ್ಲಾಕ್ ಆಗಿದೆ — ಆರ್ಡರ್ ಕಳುಹಿಸಲು ಯತ್ನಿಸಲಾಗಿದೆ.`,
           createdAtMs: Date.now()
         });
         return alert("⚠️ ಈ ಹಬ್‌ಗೆ ಪರ್ಮಿಷನ್ ಬ್ಲಾಕ್ ಆಗಿದೆ! ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ.");
@@ -956,7 +1100,16 @@
         hubChain: chain,
         updatedAt: window.serverTimestamp()
       });
-      alert(`✅ ${nextHub.name || 'Hub'} (${nextHub.taluk}) ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!`);
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId,
+        fromHubId: dboy.id,
+        toHubId: nextHubId,
+        taluk: nextHub.taluk || val,
+        phone: nextHub.phone || '',
+        stage: 'IN_TRANSIT',
+        updatedAtMs: Date.now()
+      }, { merge: true });
+      alert(`✅ ${nextHub.taluk || val} ಹಬ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!`);
     }
 
     async function assignOrderToBoy(docId) {
