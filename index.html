@@ -110,6 +110,8 @@
     .tag-nomoney { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
     .hub-match-card { background: #fff; border: 1px solid #ce93d8; border-radius: 6px; padding: 6px 8px; margin-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .pickup-photo-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1.5px solid #6a1b9a; margin-top: 6px; cursor: pointer; }
+    .bag-qty-box { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #6a1b9a; border-radius: 6px; padding: 2px 6px; }
+    .bag-qty-btn { width: 26px; height: 26px; border: none; border-radius: 5px; background: #6a1b9a; color: #fff; font-weight: 900; font-size: 1rem; cursor: pointer; }
     .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); text-align: center; padding: 16px; justify-content: center; align-items: center; }
     .modal-content-box { background: #fff; max-width: 380px; width: 100%; margin: auto; padding: 18px; border-radius: 14px; }
     .ledger-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 0; border-bottom: 1px dashed #ccc; }
@@ -158,7 +160,7 @@
       <video id="scannerVideo" autoplay playsinline muted></video>
       <p id="scannerStatusText" style="font-size:0.74rem; color:#555; margin:8px 0;" data-i18n="scannerOpening">ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗುತ್ತಿದೆ...</p>
       <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <input type="text" id="manualScanCodeInput" placeholder="Order ID / PIN" style="padding:7px; font-size:0.8rem;">
+        <input type="text" id="manualScanCodeInput" placeholder="Order ID / BAG / PIN" style="padding:7px; font-size:0.8rem;">
         <button class="btn btn-info" style="width:auto; padding:7px 12px;" onclick="submitManualScanCode()" data-i18n="okBtn">ಸರಿ</button>
       </div>
       <button class="btn btn-danger" onclick="closeQrScanner()" data-i18n="closeBtn">ಮುಚ್ಚಿ</button>
@@ -167,9 +169,9 @@
 
   <div id="qrLabelModal" class="modal" onclick="closeQrLabelModal()">
     <div class="modal-content-box" onclick="event.stopPropagation()">
-      <h3 style="color:var(--primary); margin-bottom:8px;" data-i18n="qrLabelTitle">🏷️ ಆರ್ಡರ್ QR ಲೇಬಲ್</h3>
-      <img id="qrLabelImg" src="" alt="QR" style="width:180px; height:180px; margin:0 auto 8px; display:block; border:2px solid #333; border-radius:8px;">
-      <p id="qrLabelMeta" style="font-size:0.76rem; font-weight:700; margin-bottom:10px;"></p>
+      <h3 style="color:var(--primary); margin-bottom:6px;" data-i18n="qrLabelTitle">🏷️ Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್ QR</h3>
+      <img id="qrLabelImg" src="" alt="QR" style="width:170px; height:170px; margin:0 auto 8px; display:block; border:2px solid #333; border-radius:8px;">
+      <div id="qrLabelMeta" style="font-size:0.76rem; font-weight:700; text-align:left; background:#f9f9f9; padding:8px; border-radius:8px; margin-bottom:10px; line-height:1.45;"></div>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-success" onclick="printQrLabel()" data-i18n="printBtn">🖨️ ಪ್ರಿಂಟ್</button>
         <button class="btn btn-danger" onclick="closeQrLabelModal()" data-i18n="closeBtn">ಮುಚ್ಚಿ</button>
@@ -288,6 +290,7 @@
             <button type="button" class="btn btn-pickup-purple" style="width:auto; padding:4px 9px; font-size:0.72rem;" onclick="openQrScanner(null)" data-i18n="scanBtn">📷 ಸ್ಕ್ಯಾನ್</button>
           </div>
           <div id="liveRouteSummaryText" style="color:#1a237e; font-weight:700;"></div>
+          <div id="liveRoutesFeedList" style="margin-top:5px; font-size:0.7rem; color:#263238;"></div>
           <div id="liveMasterAlertsBox" style="margin-top:5px; font-size:0.71rem; color:#b71c1c;"></div>
         </div>
 
@@ -379,7 +382,7 @@
         brandTitle: "🚚 ಪೂಮ್ ಡೆಲಿವರಿ ಪಾರ್ಟ್ನರ್ ಆಪ್", headerTitle: "ಪೂಮ್ ಡೆಲಿವರಿ ಪಾರ್ಟ್ನರ್ ಆಪ್", headerSub: "Poom Delivery Partner App",
         splashSub: "ಲೋಡ್ ಆಗುತ್ತಿದೆ...", installBtn: "📲 ಇನ್‌ಸ್ಟಾಲ್", reloginBtn: "🔄 ಮರು ಲಾಗಿನ್", callBtn: "📞 ಕಾಲ್", shareBtn: "📤 ಶೇರ್",
         loginSuccess: "ಲಾಗಿನ್ ಯಶಸ್ವಿಯಾಗಿದೆ!", okBtn: "ಸರಿ", closeBtn: "ಮುಚ್ಚಿ", printBtn: "🖨️ ಪ್ರಿಂಟ್", pdfBtn: "📄 PDF",
-        docViewTitle: "ದಾಖಲೆ ವೀಕ್ಷಣೆ", scannerTitle: "📷 QR ಸ್ಕ್ಯಾನರ್", scannerOpening: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗುತ್ತಿದೆ...", qrLabelTitle: "🏷️ QR ಲೇಬಲ್",
+        docViewTitle: "ದಾಖಲೆ ವೀಕ್ಷಣೆ", scannerTitle: "📷 QR ಸ್ಕ್ಯಾನರ್", scannerOpening: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗುತ್ತಿದೆ...", qrLabelTitle: "🏷️ Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್ QR",
         loginHeading: "🔑 ಪಾತ್ರ ಆಯ್ಕೆ & 4-ಅಂಕಿ ID ಲಾಗಿನ್", pickManager: "🏢 ಹಬ್ ಮ್ಯಾನೇಜರ್", pickBoy: "🚚 ಡೆಲಿವರಿ ಬಾಯ್",
         loginBtn: "ಲಾಗಿನ್", regHeading: "📝 ಹೊಸ ನೋಂದಣಿ", roleLabel: "ಪಾತ್ರ:", roleManagerOpt: "🏢 ಹಬ್ ಮ್ಯಾನೇಜರ್", roleBoyOpt: "🚚 ಡೆಲಿವರಿ ಬಾಯ್",
         nameLabel: "ಹೆಸರು:", fatherLabel: "ತಂದೆಯ ಹೆಸರು:", phoneLabel: "ಮೊಬೈಲ್:", districtLabel: "ಜಿಲ್ಲೆ:", talukLabel: "ತಾಲೂಕು:",
@@ -392,14 +395,15 @@
         tasksHeading: "📦 ಆರ್ಡರ್‌ಗಳು", masterFeedLabel: "🚚 ಮಾಸ್ಟರ್ ಲೈವ್ ಆರ್ಡರ್‌ಗಳು", returnsHeading: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್",
         teamHeading: "👥 ಟೀಮ್", addBoyBtn: "+ ಬಾಯ್ ಸೇರಿಸಿ", historyHeading: "📜 ಹಿಸ್ಟರಿ", settleTitle: "💰 ಸೆಟ್ಲ್‌ಮೆಂಟ್",
         dueLabel: "ಬಾಕಿ", settleReqBtn: "💸 ಸೆಟ್ಲ್ ರಿಕ್ವೆಸ್ಟ್", notFoundMsg: "ಖಾತೆ ಸಿಕ್ಕಿಲ್ಲ.", enter4Digit: "4-ಅಂಕಿ ID ಹಾಕಿ.",
-        pickupOkMsg: "✅ ಪಿಕಪ್ ಆಗಿದೆ!", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಕಳುಹಿಸಲಾಗಿದೆ!", returnSentMsg: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್ ಕಳುಹಿಸಲಾಗಿದೆ!",
-        confirmRelogin: "ಮರು ಲಾಗಿನ್ ಮಾಡಬೇಕೇ?", confirmDelete: "ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?", noHubMsg: "❌ ಹಬ್ ಸಿಕ್ಕಿಲ್ಲ.", blockedHubMsg: "⚠️ ಈ ಹಬ್ ಬ್ಲಾಕ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್‌ಗೆ ಅಲರ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ."
+        pickupOkMsg: "✅ ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಆಗಿದೆ! / Pickup Done!", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಕಳುಹಿಸಲಾಗಿದೆ!", returnSentMsg: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್ ಕಳುಹಿಸಲಾಗಿದೆ!",
+        confirmRelogin: "ಮರು ಲಾಗಿನ್ ಮಾಡಬೇಕೇ?", confirmDelete: "ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?", noHubMsg: "❌ ಹಬ್ ಸಿಕ್ಕಿಲ್ಲ.", blockedHubMsg: "⚠️ ಈ ಹಬ್ ಬ್ಲಾಕ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್‌ಗೆ ಅಲರ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ.",
+        pickupAlertBanner: "🔔 ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ! / Pickup Available — Please Pickup!"
       },
       en: {
         brandTitle: "🚚 Poom Delivery Partner App", headerTitle: "Poom Delivery Partner App", headerSub: "Poom Delivery Partner App",
         splashSub: "Loading...", installBtn: "📲 Install", reloginBtn: "🔄 Re-login", callBtn: "📞 Call", shareBtn: "📤 Share",
         loginSuccess: "Login Successful!", okBtn: "OK", closeBtn: "Close", printBtn: "🖨️ Print", pdfBtn: "📄 PDF",
-        docViewTitle: "Document View", scannerTitle: "📷 QR Scanner", scannerOpening: "Opening camera...", qrLabelTitle: "🏷️ QR Label",
+        docViewTitle: "Document View", scannerTitle: "📷 QR Scanner", scannerOpening: "Opening camera...", qrLabelTitle: "🏷️ Poonam Shopping App QR",
         loginHeading: "🔑 Role & 4-Digit ID Login", pickManager: "🏢 Hub Manager", pickBoy: "🚚 Delivery Boy",
         loginBtn: "Login", regHeading: "📝 New Registration", roleLabel: "Role:", roleManagerOpt: "🏢 Hub Manager", roleBoyOpt: "🚚 Delivery Boy",
         nameLabel: "Name:", fatherLabel: "Father Name:", phoneLabel: "Phone:", districtLabel: "District:", talukLabel: "Taluk:",
@@ -413,13 +417,14 @@
         teamHeading: "👥 Team", addBoyBtn: "+ Add Boy", historyHeading: "📜 History", settleTitle: "💰 Settlement",
         dueLabel: "Due", settleReqBtn: "💸 Request Settle", notFoundMsg: "Not found.", enter4Digit: "Enter 4-digit ID.",
         pickupOkMsg: "✅ Pickup confirmed!", invalidOtpMsg: "❌ Invalid OTP!", sentOkMsg: "✅ Sent!", returnSentMsg: "🔄 Return pickup sent!",
-        confirmRelogin: "Re-login now?", confirmDelete: "Delete?", noHubMsg: "❌ No hub found.", blockedHubMsg: "⚠️ Hub blocked — alert sent to Master."
+        confirmRelogin: "Re-login now?", confirmDelete: "Delete?", noHubMsg: "❌ No hub found.", blockedHubMsg: "⚠️ Hub blocked — alert sent to Master.",
+        pickupAlertBanner: "🔔 Pickup Available — Please Pickup! / ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ!"
       },
       hi: {
         brandTitle: "🚚 पूम डिलीवरी पार्टनर ऐप", headerTitle: "पूम डिलीवरी पार्टनर ऐप", headerSub: "Poom Delivery Partner App",
         splashSub: "लोड हो रहा है...", installBtn: "📲 इंस्टॉल", reloginBtn: "🔄 री-लॉगिन", callBtn: "📞 कॉल", shareBtn: "📤 शेयर",
         loginSuccess: "लॉगिन सफल!", okBtn: "ठीक है", closeBtn: "बंद करें", printBtn: "🖨️ प्रिंट", pdfBtn: "📄 PDF",
-        docViewTitle: "दस्तावेज़", scannerTitle: "📷 QR स्कैनर", scannerOpening: "कैमरा खुल रहा है...", qrLabelTitle: "🏷️ QR लेबल",
+        docViewTitle: "दस्तावेज़", scannerTitle: "📷 QR स्कैनर", scannerOpening: "कैमरा खुल रहा है...", qrLabelTitle: "🏷️ Poonam Shopping App QR",
         loginHeading: "🔑 भूमिका और 4-अंक ID लॉगिन", pickManager: "🏢 हब मैनेजर", pickBoy: "🚚 डिलीवरी बॉय",
         loginBtn: "लॉगिन", regHeading: "📝 नया पंजीकरण", roleLabel: "भूमिका:", roleManagerOpt: "🏢 हब मैनेजर", roleBoyOpt: "🚚 डिलीवरी बॉय",
         nameLabel: "नाम:", fatherLabel: "पिता का नाम:", phoneLabel: "फ़ोन:", districtLabel: "ज़िला:", talukLabel: "तालुका:",
@@ -433,7 +438,8 @@
         teamHeading: "👥 टीम", addBoyBtn: "+ बॉय जोड़ें", historyHeading: "📜 हिस्ट्री", settleTitle: "💰 सेटलमेंट",
         dueLabel: "बकाया", settleReqBtn: "💸 सेटल अनुरोध", notFoundMsg: "नहीं मिला।", enter4Digit: "4-अंक ID डालें।",
         pickupOkMsg: "✅ पिकअप सफल!", invalidOtpMsg: "❌ गलत OTP!", sentOkMsg: "✅ भेजा गया!", returnSentMsg: "🔄 रिटर्न पिकअप भेजा गया!",
-        confirmRelogin: "री-लॉगिन करें?", confirmDelete: "हटाएं?", noHubMsg: "❌ हब नहीं मिला।", blockedHubMsg: "⚠️ हब ब्लॉक है — मास्टर को अलर्ट भेजा गया।"
+        confirmRelogin: "री-लॉगिन करें?", confirmDelete: "हटाएं?", noHubMsg: "❌ हब नहीं मिला।", blockedHubMsg: "⚠️ हब ब्लॉक है — मास्टर को अलर्ट भेजा गया।",
+        pickupAlertBanner: "🔔 पिकअप उपलब्ध — कृपया पिकअप करें! / ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ!"
       }
     };
 
@@ -497,20 +503,21 @@
     let companyUpiId = "8105010768@ybl", companyQrUrl = "";
     let allHubsDirectory = [], talukTeamMembers = [], paidBoyIds = new Set(), hubPaymentOk = false;
     let selectedBoyFilterId = "", latestOrdersSnapshot = [], selectedHubByOrder = {};
+    let bagItemCounts = {}, lastBagMetaByOrder = {};
     let pickupPhotoDrafts = {}, currentDocModalSrc = "", currentDocModalTitle = "Document";
     let scannerStream = null, scannerRaf = null, activeScanTargetDocId = null, highlightedOrderDocId = "";
 
-    function normTaluk(v) {
-      let s = String(v || '').normalize('NFC').toLowerCase()
-        .replace(/\(.*?\)/g, '').replace(/taluk|taluka|district|dist|ತಾಲೂಕು|ಜಿಲ್ಲೆ/gi, '')
-        .replace(/[\u0CBE\u0CC1\u0CCD]/g, '').trim();
-      const map = {
-        'shahapur': 'ಶಹಾಪುರ', 'shahapura': 'ಶಹಾಪುರ', 'ಶಹಾಪುರ': 'ಶಹಾಪುರ', 'ಶಹಾಪುರ್': 'ಶಹಾಪುರ',
-        'yadgir': 'ಯಾದಗಿರಿ', 'yadagiri': 'ಯಾದಗಿರಿ', 'ಯಾದಗಿರಿ': 'ಯಾದಗಿರಿ',
-        'jewargi': 'ಜೇವರ್ಗಿ', 'ಜೇವರ್ಗಿ': 'ಜೇವರ್ಗಿ', 'surpur': 'ಸುರಪುರ', 'ಸುರಪುರ': 'ಸುರಪುರ',
-        'kalaburagi': 'ಕಲಬುರಗಿ', 'gulbarga': 'ಕಲಬುರಗಿ', 'ಕಲಬುರಗಿ': 'ಕಲಬುರಗಿ'
-      };
-      return map[s] || s;
+    /* Universal multi-script search normalizer (Kannada + English + Hindi + PIN) — NO hardcoded taluk/district lists */
+    function normalizeMultiScript(v) {
+      return String(v || '')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[\u0CBE-\u0CCD\u0CD5-\u0CD6\u0C82\u0C83]/g, '')
+        .replace(/[\u093E-\u094D\u0901-\u0903]/g, '')
+        .replace(/taluk|taluka|district|dist|hub|ತಾಲೂಕು|ಜಿಲ್ಲೆ|ಹಬ್/gi, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0c80-\u0cff\u0900-\u097f]+/g, ' ')
+        .trim();
     }
 
     function formatDateTimeNow() {
@@ -525,13 +532,14 @@
       return String(obj.status || 'ACTIVE').toUpperCase() !== 'DISABLED';
     }
 
+    /* Strictly visible only when Master Panel presses Pickup / Dispatches to this Hub/Boy */
     function isPickupSentToMeByMaster(orderObj, boyObj) {
       if (!boyObj || !boyObj.id) return false;
       const myId = String(boyObj.id).trim();
       const req = Boolean(orderObj.masterDispatchedToPickup || orderObj.pickupSentToHub || String(orderObj.pickupStatus || '').toUpperCase().includes('REQUESTED'));
       if (!req) return false;
       if (String(orderObj.pickupHubId || '').trim() === myId) return true;
-      if (boyObj.role === 'TALUK_FRANCHISE' && normTaluk(orderObj.pickupTaluk || orderObj.shopTaluk) === normTaluk(boyObj.taluk)) return true;
+      if (boyObj.role === 'TALUK_FRANCHISE' && normalizeMultiScript(orderObj.pickupTaluk || orderObj.shopTaluk) && normalizeMultiScript(orderObj.pickupTaluk || orderObj.shopTaluk) === normalizeMultiScript(boyObj.taluk)) return true;
       return false;
     }
 
@@ -545,8 +553,8 @@
       const ids = [orderObj.masterAssignedDboyId, orderObj.assignedDboyId, orderObj.localDeliveryBoyId, orderObj.dboyId, orderObj.deliveryBoyId, orderObj.currentHubId, orderObj.assignedDeliveryBoyId].map(v => String(v || '').trim()).filter(Boolean);
       if (ids.includes(myId)) return true;
       if (boyObj.role === 'TALUK_FRANCHISE' && !orderObj.assignedDboyId) {
-        const destTaluk = normTaluk(orderObj.assignedTaluk || orderObj.shopTaluk || orderObj.destTaluk || orderObj.customer?.taluk);
-        if (destTaluk && destTaluk === normTaluk(boyObj.taluk)) return true;
+        const destTaluk = normalizeMultiScript(orderObj.assignedTaluk || orderObj.shopTaluk || orderObj.destTaluk || orderObj.customer?.taluk);
+        if (destTaluk && destTaluk === normalizeMultiScript(boyObj.taluk)) return true;
       }
       return false;
     }
@@ -563,22 +571,56 @@
       return Boolean(o.isExchange === true || o.paymentMode === 'EXCHANGE' || o.returnType === 'EXCHANGE' || r.includes('exchange') || r.includes('ಎಕ್ಸ್ಚೇಂಜ್'));
     }
 
+    function getBagCount(docId, defaultQty) {
+      if (bagItemCounts[docId] === undefined) {
+        const found = latestOrdersSnapshot.find(x => x.docId === docId);
+        bagItemCounts[docId] = Math.max(1, Number(found?.bagItemCount || defaultQty || 1));
+      }
+      return bagItemCounts[docId];
+    }
+
+    function changeBagCount(docId, delta) {
+      const next = Math.max(1, getBagCount(docId, 1) + delta);
+      bagItemCounts[docId] = next;
+      const el = document.getElementById(`bagQtyVal_${docId}`);
+      if (el) el.innerText = next;
+    }
+
     function buildQrDataUrl(text) {
       return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(String(text || 'POOM-ORDER'))}`;
     }
 
-    function openQrLabelModal(orderId, pin, taluk) {
-      document.getElementById('qrLabelImg').src = buildQrDataUrl(`POOM:${orderId}:${pin || ''}`);
-      document.getElementById('qrLabelMeta').innerText = `${orderId} • PIN: ${pin || '-'} • ${taluk || ''}`;
+    function openBagQrLabelModal(docId, orderId, custName, custVillage, custTaluk, custDistrict, custPin, hubPin, hubName, hubPhone, hubId) {
+      const qty = getBagCount(docId, 1);
+      const bagId = `BAG-${orderId || docId}`;
+      const qrPayload = `POOM_SHOPPING:${bagId}:QTY=${qty}:CUST_PIN=${custPin || ''}:HUB_PIN=${hubPin || ''}:HUB_ID=${hubId || ''}`;
+      document.getElementById('qrLabelImg').src = buildQrDataUrl(qrPayload);
+      const meta = {
+        app: 'Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್',
+        bagId, qty, orderId: orderId || docId,
+        custName: custName || '-', custVillage: custVillage || '-',
+        custTaluk: custTaluk || '-', custDistrict: custDistrict || '-',
+        custPin: custPin || '-', hubPin: hubPin || '-',
+        hubId: hubId || '-', hubName: hubName || '-', hubPhone: hubPhone || '-'
+      };
+      lastBagMetaByOrder[docId] = meta;
+      document.getElementById('qrLabelMeta').innerHTML = `
+        <b>${meta.app}</b><br>
+        <b>Bag ID:</b> ${meta.bagId} | <b>Items:</b> ${meta.qty}<br>
+        <b>Customer:</b> ${meta.custName} (${meta.custVillage})<br>
+        <b>Taluk / Dist:</b> ${meta.custTaluk}, ${meta.custDistrict}<br>
+        <b>Cust PIN:</b> ${meta.custPin} | <b>Hub PIN:</b> ${meta.hubPin}<br>
+        <b>Hub Mgr:</b> ${meta.hubName} (${meta.hubId}) • 📞 ${meta.hubPhone}
+      `;
       document.getElementById('qrLabelModal').style.display = 'flex';
     }
     function closeQrLabelModal() { document.getElementById('qrLabelModal').style.display = 'none'; }
     function printQrLabel() {
       const src = document.getElementById('qrLabelImg').src;
-      const meta = document.getElementById('qrLabelMeta').innerText;
+      const metaHtml = document.getElementById('qrLabelMeta').innerHTML;
       const w = window.open('', '_blank');
       if (!w) return showAppPopup('Popup blocked');
-      w.document.write(`<html><body style="text-align:center;font-family:sans-serif;"><img src="${src}" style="width:220px;"><p><b>${meta}</b></p><script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.write(`<html><body style="text-align:center;font-family:sans-serif;padding:12px;"><div style="font-size:15px;font-weight:800;margin-bottom:6px;">Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್</div><img src="${src}" style="width:200px;border:2px solid #000;"><div style="text-align:left;max-width:320px;margin:10px auto;font-size:13px;">${metaHtml}</div><script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     }
 
@@ -621,8 +663,10 @@
 
     function handleScannedValue(rawVal) {
       closeQrScanner();
-      const parts = String(rawVal || '').split(':');
-      const code = ((parts[0] === 'POOM' || parts[0] === 'NOS') && parts[1]) ? parts[1] : String(rawVal || '').trim();
+      const raw = String(rawVal || '').trim();
+      const parts = raw.split(':');
+      const code = ((parts[0] === 'POOM' || parts[0] === 'NOS' || parts[0] === 'POOM_SHOPPING') && parts[1])
+        ? parts[1].replace(/^BAG-/, '') : raw;
       const match = latestOrdersSnapshot.find(o => String(o.docId) === code || String(o.orderId) === code);
       const targetDocId = activeScanTargetDocId || (match ? match.docId : null);
       if (!match && !targetDocId) return showAppPopup(`${t('notFoundMsg')} (${code})`);
@@ -729,7 +773,23 @@
       renderIDCard(); applyPermissionGate();
       document.getElementById('loginSection').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
-      startRealtimeTasks(); startTalukTeamListener(); startSettlementStatusListener(); startMasterAlertsListener();
+      startRealtimeTasks(); startTalukTeamListener(); startSettlementStatusListener(); startMasterAlertsListener(); startLiveRoutesFeedListener();
+    }
+
+    function startLiveRoutesFeedListener() {
+      window.onSnapshot(window.collection(window.db, "hub_live_routes"), (snap) => {
+        const rows = [];
+        snap.forEach(docSnap => rows.push(docSnap.data()));
+        rows.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+        const el = document.getElementById('liveRoutesFeedList');
+        if (!el) return;
+        el.innerHTML = rows.slice(0, 4).map(r => {
+          if (r.stage === 'DELIVERED') {
+            return `<div>✅ <b>${r.orderId || ''}</b> • Hub ID: <b>${r.lastHubId || ''}</b> • ${r.taluk || ''}, ${r.district || ''} (${r.deliveredAtLabel || ''})</div>`;
+          }
+          return `<div>🚚 <b>${r.orderId || ''}</b> • ${r.fromHubId || ''} → <b>${r.toHubId || ''}</b> (${r.taluk || ''} • PIN ${r.pincode || '-'}) • ${r.stage || ''}</div>`;
+        }).join('');
+      });
     }
 
     function startMasterAlertsListener() {
@@ -872,13 +932,13 @@
     }
 
     function startTalukTeamListener() {
-      const myTaluk = normTaluk(dboy.taluk);
+      const myTaluk = normalizeMultiScript(dboy.taluk);
       window.onSnapshot(window.collection(window.db, "delivery_boys"), (snap) => {
         allHubsDirectory = []; talukTeamMembers = [];
         snap.forEach(docSnap => {
           const b = { docId: docSnap.id, ...docSnap.data() };
           if (b.role === 'TALUK_FRANCHISE' || !b.hubLeaderId) allHubsDirectory.push(b);
-          if (b.role === 'DELIVERY_BOY' && (String(b.hubLeaderId) === String(dboy.id) || normTaluk(b.taluk) === myTaluk)) talukTeamMembers.push(b);
+          if (b.role === 'DELIVERY_BOY' && (String(b.hubLeaderId) === String(dboy.id) || (myTaluk && normalizeMultiScript(b.taluk) === myTaluk))) talukTeamMembers.push(b);
         });
         document.getElementById('teamCount').innerText = talukTeamMembers.length;
         document.getElementById('hubBoysEnglishCount').innerText = `${talukTeamMembers.length}`;
@@ -1036,22 +1096,29 @@
         const shopPhone = o.shopPhone || '8105010768';
         const custName = o.customer?.name || '';
         const custPhone = o.customer?.phone || '';
+        const custVillage = o.customer?.village || '';
+        const custTaluk = o.customer?.taluk || o.assignedTaluk || '';
+        const custDistrict = o.customer?.district || o.district || '';
         const custPin = o.customer?.pincode || o.pincode || '';
-        const custAddr = `${o.customer?.village || ''} ${o.customer?.taluk || ''} ${o.customer?.district || ''} ${custPin}`.trim();
+        const custAddr = `${custVillage} ${custTaluk} ${custDistrict} ${custPin}`.trim();
         const totalAmt = Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
         const exchangeItem = isExchangeOrder(o);
         const isOnlinePaid = o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY';
         const pickupDraftImg = pickupPhotoDrafts[o.docId] || o.pickupPhoto || '';
+        const bagQty = getBagCount(o.docId, o.qty || 1);
+        const matchedHubs = findHubsByQuery(`${custPin} ${custTaluk}`);
+        const nearestHub = matchedHubs[0] || {};
         const chainPills = Array.isArray(o.hubChain) && o.hubChain.length
-          ? `<div style="margin-top:4px;">${o.hubChain.map(c => `<span class="route-pill">✔ ${c.taluk || c.hubName || ''}</span>`).join('')}</div>` : '';
+          ? `<div style="margin-top:4px;">${o.hubChain.map(c => `<span class="route-pill">✔ ${c.taluk || c.hubName || ''} (${c.hubId || ''})</span>`).join('')}</div>` : '';
 
         const shopPickupBox = `
           <div class="compact-box shop-box">
+            <div style="font-size:0.72rem; font-weight:800; color:#bf360c; margin-bottom:3px;">${t('pickupAlertBanner')}</div>
             <b>1️⃣ ${shopName}</b> • ${shopAddr} • ${shopPhone}
             <div style="display:flex; gap:6px; margin-top:5px;">
               <a href="tel:${shopPhone}" class="btn-shop-call">${t('callBtn')}</a>
               <button type="button" onclick="openQrScanner('${o.docId}')" style="flex:1; background:#6a1b9a; color:#fff; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:bold;">${t('scanBtn')}</button>
-              <button type="button" onclick="openQrLabelModal('${o.orderId || o.docId}','${custPin}','${o.customer?.taluk || ''}')" style="flex:1; background:#37474f; color:#fff; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:bold;">🏷️ QR</button>
+              <button type="button" onclick="openBagQrLabelModal('${o.docId}','${(o.orderId || o.docId).replace(/'/g, '')}','${custName.replace(/'/g, '')}','${custVillage.replace(/'/g, '')}','${custTaluk.replace(/'/g, '')}','${custDistrict.replace(/'/g, '')}','${custPin}','${nearestHub.pincode || ''}','${(nearestHub.name || '').replace(/'/g, '')}','${nearestHub.phone || ''}','${nearestHub.id || ''}')" style="flex:1; background:#37474f; color:#fff; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:bold;">🏷️ QR</button>
             </div>
             ${isPickupDone
               ? `<div class="paid-ok-badge" style="margin-top:6px;">✔ (${o.pickedUpDateLabel || ''})</div>
@@ -1076,9 +1143,20 @@
 
         const relayBox = !isManager ? '' : `
           <div class="relay-panel">
-            <b>🔁 PIN / Hub:</b>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <b>🔁 PIN / Hub:</b>
+              <div class="bag-qty-box">
+                <button type="button" class="bag-qty-btn" onclick="changeBagCount('${o.docId}', -1)">−</button>
+                <span id="bagQtyVal_${o.docId}" style="font-weight:800; min-width:20px; text-align:center;">${bagQty}</span>
+                <button type="button" class="bag-qty-btn" onclick="changeBagCount('${o.docId}', 1)">+</button>
+              </div>
+            </div>
+            <div style="font-size:0.71rem; color:#4a148c; margin-top:4px;">
+              Cust PIN: <b>${custPin || '-'}</b> • Taluk/Dist: <b>${custTaluk || '-'}, ${custDistrict || '-'}</b>
+              ${nearestHub.pincode ? ` • Hub PIN: <b>${nearestHub.pincode}</b> • Mgr: <b>${nearestHub.name || ''}</b> (${nearestHub.phone || ''})` : ''}
+            </div>
             <div style="margin-top:6px; display:flex; gap:5px;">
-              <input type="text" id="searchTaluk_${o.docId}" placeholder="PIN / Hub" oninput="searchTalukHubForOrder('${o.docId}')" style="flex:1; padding:6px; font-size:0.75rem; border:1.5px solid #6a1b9a; border-radius:6px;">
+              <input type="text" id="searchTaluk_${o.docId}" placeholder="PIN / Hub / KN / EN / HI" oninput="searchTalukHubForOrder('${o.docId}')" style="flex:1; padding:6px; font-size:0.75rem; border:1.5px solid #6a1b9a; border-radius:6px;">
               <button type="button" class="btn btn-pickup-purple" style="width:auto; padding:6px 10px; font-size:0.74rem;" onclick="sendToNextTalukHub('${o.docId}')">OK</button>
             </div>
             <div id="hubSearchResult_${o.docId}"></div>
@@ -1134,15 +1212,18 @@
       renderTasksFiltered();
     }
 
-    function findHubsByTalukOrPincode(queryVal) {
+    /* Dynamic hub search across ALL hubs in Karnataka (PIN, Taluk, District, Name, ID in KN/EN/HI) */
+    function findHubsByQuery(queryVal) {
       const raw = String(queryVal || '').trim();
       if (!raw) return [];
-      const isPin = /^\d{6}$/.test(raw);
-      const qTaluk = normTaluk(raw);
+      const digits = raw.match(/\b\d{6}\b/);
+      const qNorm = normalizeMultiScript(raw);
       return allHubsDirectory.filter(h => {
         if (!isHubPermissionActive(h)) return false;
-        if (isPin) return String(h.pincode || '').trim() === raw;
-        return normTaluk(h.taluk || h.assignedTaluk).includes(qTaluk);
+        if (digits && String(h.pincode || '').trim() === digits[0]) return true;
+        if (!qNorm) return false;
+        const hay = normalizeMultiScript([h.id, h.name, h.taluk, h.assignedTaluk, h.district, h.village, h.pincode, ...(Array.isArray(h.aliases) ? h.aliases : [])].join(' '));
+        return qNorm.split(/\s+/).some(tok => tok && hay.includes(tok));
       });
     }
 
@@ -1151,15 +1232,15 @@
       const box = document.getElementById(`hubSearchResult_${docId}`);
       if (!box) return;
       if (!val) { box.innerHTML = ''; return; }
-      const matches = findHubsByTalukOrPincode(val);
+      const matches = findHubsByQuery(val);
       if (!matches.length) { box.innerHTML = `<div style="color:#c62828; margin-top:4px;">${t('noHubMsg')}</div>`; return; }
       if (!selectedHubByOrder[docId]) selectedHubByOrder[docId] = String(matches[0].id || matches[0].docId);
-      box.innerHTML = matches.map(h => {
+      box.innerHTML = matches.slice(0, 8).map(h => {
         const hid = String(h.id || h.docId);
         const checked = selectedHubByOrder[docId] === hid ? 'checked' : '';
         return `
           <label class="hub-match-card" style="margin:5px 0 0 0; cursor:pointer;">
-            <span><b>${h.taluk || h.name || ''}</b> • ${h.phone || '-'} • ${h.pincode || ''}</span>
+            <span><b>${h.taluk || h.name || ''}</b> (${h.district || ''}) • ID:${hid} • PIN:${h.pincode || '-'} • 📞${h.phone || '-'}</span>
             <input type="checkbox" ${checked} onchange="selectHubCheckbox('${docId}','${hid}')" style="width:auto;">
           </label>`;
       }).join('');
@@ -1172,7 +1253,7 @@
 
     async function sendToNextTalukHub(docId) {
       const val = (document.getElementById(`searchTaluk_${docId}`)?.value || '').trim();
-      const matches = findHubsByTalukOrPincode(val);
+      const matches = findHubsByQuery(val);
       if (!matches.length) return showAppPopup(t('noHubMsg'));
       const chosenId = selectedHubByOrder[docId] || String(matches[0].id || matches[0].docId);
       const nextHub = matches.find(h => String(h.id || h.docId) === chosenId) || matches[0];
@@ -1181,6 +1262,7 @@
       const snap = await window.getDoc(window.doc(window.db, "orders", docId));
       const cur = snap.exists() ? snap.data() : {};
       const dateStr = formatDateTimeNow();
+      const bagQty = getBagCount(docId, cur.qty || 1);
 
       if (!isHubPermissionActive(nextHub)) {
         await window.addDoc(window.collection(window.db, "master_alerts"), {
@@ -1188,7 +1270,7 @@
           orderId: cur.orderId || docId,
           fromHubId: dboy.id, fromHubName: dboy.name,
           targetHubId: nextHubId, targetHubName: nextHub.name || '',
-          taluk: nextHub.taluk || val,
+          taluk: nextHub.taluk || val, district: nextHub.district || '',
           message: `${nextHub.taluk || val} (${nextHubId})`,
           createdAtMs: Date.now()
         });
@@ -1196,21 +1278,29 @@
       }
 
       const chain = Array.isArray(cur.hubChain) ? [...cur.hubChain] : [];
-      chain.push({ hubId: nextHubId, hubName: nextHub.name || '', taluk: nextHub.taluk || val, dateLabel: dateStr, atMs: Date.now() });
+      chain.push({ hubId: nextHubId, hubName: nextHub.name || '', taluk: nextHub.taluk || val, district: nextHub.district || '', pincode: nextHub.pincode || '', dateLabel: dateStr, atMs: Date.now() });
 
       await window.updateDoc(window.doc(window.db, "orders", docId), {
         deliveryBoyId: nextHubId,
         currentHubId: nextHubId,
         assignedTaluk: nextHub.taluk || val,
+        assignedDistrict: nextHub.district || '',
+        assignedHubPincode: nextHub.pincode || '',
+        assignedHubManagerName: nextHub.name || '',
+        assignedHubManagerPhone: nextHub.phone || '',
         assignedDeliveryBoyName: `${nextHub.name || ''} (${nextHub.taluk || val})`,
+        bagId: `BAG-${cur.orderId || docId}`,
+        bagItemCount: bagQty,
         legStage: 'IN_TRANSIT_TO_TALUK',
-        localDeliveryStatus: `${nextHub.taluk || val} (${dateStr})`,
+        localDeliveryStatus: `${nextHub.taluk || val} • PIN:${nextHub.pincode || '-'} • Items:${bagQty} (${dateStr})`,
         hubChain: chain,
         updatedAt: window.serverTimestamp()
       });
       await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
         orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: nextHubId,
-        taluk: nextHub.taluk || val, phone: nextHub.phone || '', stage: 'IN_TRANSIT', updatedAtMs: Date.now()
+        taluk: nextHub.taluk || val, district: nextHub.district || '',
+        pincode: nextHub.pincode || '', phone: nextHub.phone || '',
+        bagItemCount: bagQty, stage: 'IN_TRANSIT', updatedAtMs: Date.now()
       }, { merge: true });
       showAppPopup(t('sentOkMsg'));
     }
@@ -1234,6 +1324,11 @@
         localDeliveryStatus: `${member ? member.name : boyId} (${dateStr})`,
         otpDispatchNotice: `OTP: ${cur.deliveryOtp || ''}`
       });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: boyId,
+        taluk: member?.taluk || dboy.taluk || '', district: member?.district || dboy.district || '',
+        pincode: cur.customer?.pincode || '', stage: 'LOCAL_DELIVERY', updatedAtMs: Date.now()
+      }, { merge: true });
       showAppPopup(`${member ? member.name : boyId} (${boyId}) - ${t('sentOkMsg')}`);
     }
 
@@ -1242,12 +1337,19 @@
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
       const photoB64 = pickupPhotoDrafts[docId] || '';
       const dateStr = formatDateTimeNow();
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
+      const cur = snap.exists() ? snap.data() : {};
       await window.updateDoc(window.doc(window.db, "orders", docId), {
         isPickedUp: true, pickupCompleted: true, pickupOtpVerified: true, pickupStatus: 'PICKED_UP',
         pickupPhoto: photoB64, pickedUpAtMs: Date.now(), pickedUpDateLabel: dateStr,
         currentHubId: dboy.id, deliveryBoyId: dboy.id, legStage: 'AT_HUB',
         localDeliveryStatus: `${dboy.taluk || ''} • ${dateStr}`
       });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: dboy.id,
+        taluk: dboy.taluk || '', district: dboy.district || '', pincode: dboy.pincode || '',
+        stage: 'PICKED_UP_AT_HUB', updatedAtMs: Date.now()
+      }, { merge: true });
       delete pickupPhotoDrafts[docId];
       showAppPopup(t('pickupOkMsg'));
     }
@@ -1256,12 +1358,23 @@
       const v = document.getElementById(`deliveryOtp_${docId}`).value.trim();
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
       const dateStr = formatDateTimeNow();
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
+      const cur = snap.exists() ? snap.data() : {};
+      const lastHubId = String(dboy.id);
+      const lastTaluk = dboy.taluk || cur.customer?.taluk || '';
+      const lastDistrict = dboy.district || cur.customer?.district || '';
+
       await window.updateDoc(window.doc(window.db, "orders", docId), {
         status: 'DELIVERED', isDelivered: true, deliverySuccess: true,
-        finalDeliveryHubId: dboy.id, deliveredByDboyId: dboy.id, deliveredByDboyName: dboy.name,
+        finalDeliveryHubId: lastHubId, lastHubId, lastHubTaluk: lastTaluk, lastHubDistrict: lastDistrict,
+        deliveredByDboyId: lastHubId, deliveredByDboyName: dboy.name,
         deliveredAtMs: Date.now(), deliveredDateLabel: dateStr,
-        localDeliveryStatus: `OK (${dateStr})`
+        localDeliveryStatus: `DELIVERED • Hub ID:${lastHubId} • ${lastTaluk}, ${lastDistrict} (${dateStr})`
       });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, lastHubId, taluk: lastTaluk, district: lastDistrict,
+        deliveredBy: dboy.name, deliveredAtLabel: dateStr, stage: 'DELIVERED', updatedAtMs: Date.now()
+      }, { merge: true });
     }
 
     async function markTomorrowLive(docId) {
@@ -1304,7 +1417,7 @@
     function renderHistory(history) {
       const el = document.getElementById('dboyHistoryList');
       if (!history.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
-      el.innerHTML = history.map(o => `<div class="order-item" style="border-left-color:var(--success);"><b>${o.productName || ''}</b> • ${o.status}</div>`).join('');
+      el.innerHTML = history.map(o => `<div class="order-item" style="border-left-color:var(--success);"><b>${o.productName || ''}</b> • ${o.status} ${o.lastHubId ? `• Hub:${o.lastHubId} (${o.lastHubTaluk || ''}, ${o.lastHubDistrict || ''})` : ''}</div>`).join('');
     }
 
     async function sendCancelOtpToCustomer(docId, custPhone) {
