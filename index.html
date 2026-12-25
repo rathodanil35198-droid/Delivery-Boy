@@ -66,7 +66,7 @@
     .form-group { margin-bottom: 9px; }
     label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; color: #4a5568; }
     input, select { width: 100%; padding: 8px 9px; border: 2px solid #cbd5e0; border-radius: 8px; font-size: 0.86rem; background: #fff; }
-    .tri-preview { font-size: 0.7rem; color: #37474f; background: #f1f8e9; border: 1px solid #c5e1a5; border-radius: 6px; padding: 4px 7px; margin-top: 3px; }
+    .tri-preview { font-size: 0.72rem; color: #1b5e20; font-weight: 700; background: #f1f8e9; border: 1px solid #c5e1a5; border-radius: 6px; padding: 4px 7px; margin-top: 3px; }
     .btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.86rem; color: white; background: var(--primary); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
@@ -76,11 +76,10 @@
     .role-picker-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .role-pick-btn { flex: 1; padding: 10px 8px; border-radius: 8px; border: 2px solid #e65100; background: #fff; color: #e65100; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
     .role-pick-btn.active { background: #e65100; color: #fff; }
-    .btn-call { background: #388e3c; color: #fff; padding: 6px 8px; border-radius: 6px; text-decoration: none; font-size: 0.75rem; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; flex: 1; }
     .btn-shop-call { background: #e65100; color: #fff; padding: 6px 8px; border-radius: 6px; text-decoration: none; font-size: 0.75rem; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; flex: 1; }
     .btn-pickup { background: #2874f0; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .btn-deliver { background: #388e3c; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
-    .btn-cancel-order { background: #d32f2f; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 6px; }
+    .btn-tomorrow { background: #5e35b1; color: #fff; border: none; padding: 7px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: bold; cursor: pointer; flex: 1; }
     .id-card { background: linear-gradient(135deg, #e65100, #ef6c00); color: white; border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; }
     .id-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #fff; }
     .id-number { font-size: 0.86rem; font-weight: bold; background: #fff; color: #e65100; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
@@ -96,21 +95,20 @@
     .tab-bar button { flex: 1; min-width: 70px; font-size: 0.7rem; padding: 8px 3px; border: none; border-radius: 6px; color: #fff; font-weight: bold; cursor: pointer; }
     .order-item { border-left: 5px solid var(--primary); background: #f9f9f9; padding: 10px; margin-bottom: 10px; border-radius: 8px; font-size: 0.8rem; border: 1px solid #e0e0e0; border-left-width: 5px; }
     .order-item.highlighted-scan { border-color: #6a1b9a; box-shadow: 0 0 0 3px rgba(106,27,154,0.28); }
+    .tomorrow-badge { display: inline-block; background: #ede7f6; color: #4527a0; border: 1px solid #9575cd; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
+    .due-today-badge { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #66bb6a; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
     .team-card { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .team-card.selected-boy { border: 2px solid #1565c0; background: #bbdefb; }
     .paid-ok-badge { background: #1b5e20; color: #fff; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; display: inline-block; }
     .compact-box { padding: 8px 9px; border-radius: 7px; margin-top: 6px; font-size: 0.77rem; line-height: 1.38; }
     .shop-box { background: #fff8e1; border: 1px solid #ffcc80; }
-    .cust-box { background: #e8f5e9; border: 1px solid #81c784; }
     .relay-panel { background: #f3e5f5; border: 1.5px solid #ba68c8; border-radius: 7px; padding: 8px; margin-top: 7px; }
     .dispatch-choice-box { background: #ede7f6; border: 2px solid #5e35b1; border-radius: 8px; padding: 9px; margin-top: 7px; }
     .dispatch-choice-btns { display: flex; gap: 6px; margin-top: 6px; }
     .live-tracker-box { background: #e8eaf6; border: 1.5px solid #5c6bc0; border-radius: 8px; padding: 9px; margin-bottom: 10px; font-size: 0.74rem; }
     .route-pill { display: inline-block; background: #fff; border: 1px solid #7986cb; color: #1a237e; padding: 2px 6px; border-radius: 999px; font-size: 0.68rem; margin: 2px 2px 0 0; font-weight: 700; }
     .otp-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
-    .otp-input { flex: 1; min-width: 90px; padding: 8px; font-size: 1rem; border: 1.5px solid #90a4ae; border-radius: 6px; text-align: center; font-weight: bold; letter-spacing: 2px; background: #fff; }
-    .tag-money { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
-    .tag-nomoney { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; padding: 3px 7px; border-radius: 5px; font-size: 0.73rem; font-weight: 800; margin-top: 4px; }
+    .otp-input { flex: 1; min-width: 80px; padding: 8px; font-size: 0.95rem; border: 1.5px solid #90a4ae; border-radius: 6px; text-align: center; font-weight: bold; letter-spacing: 2px; background: #fff; }
     .hub-match-card { background: #fff; border: 1px solid #ce93d8; border-radius: 6px; padding: 6px 8px; margin-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .pickup-photo-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1.5px solid #6a1b9a; margin-top: 6px; cursor: pointer; }
     .bag-qty-box { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #6a1b9a; border-radius: 6px; padding: 2px 6px; }
@@ -220,7 +218,15 @@
 
     <!-- Mandatory Login Gate on every app open -->
     <div id="loginSection" style="background:#fff3e0; padding:14px; border-radius:10px; border:1px solid #ffe0b2;">
-      <h2 data-i18n="loginHeading">🔑 ಪಾತ್ರ ಆಯ್ಕೆ & 4-ಅಂಕಿ ID ಲಾಗಿನ್</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+        <h2 style="margin:0; flex:1;" data-i18n="loginHeading">🔑 ಪಾತ್ರ ಆಯ್ಕೆ & 4-ಅಂಕಿ ID ಲಾಗಿನ್</h2>
+        <div class="lang-group">
+          <button type="button" class="lang-btn active" id="loginLangBtn_kn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+          <button type="button" class="lang-btn" id="loginLangBtn_en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" id="loginLangBtn_hi" onclick="setLanguage('hi')">हिंदी</button>
+        </div>
+      </div>
+
       <div class="role-picker-row">
         <button type="button" class="role-pick-btn active" id="pickRoleManager" onclick="selectLoginRole('TALUK_FRANCHISE')" data-i18n="pickManager">🏢 ಹಬ್ ಮ್ಯಾನೇಜರ್</button>
         <button type="button" class="role-pick-btn" id="pickRoleBoy" onclick="selectLoginRole('DELIVERY_BOY')" data-i18n="pickBoy">🚚 ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್</button>
@@ -245,7 +251,7 @@
         <div class="form-group">
           <label data-i18n="nameLabel">ಹೆಸರು:</label>
           <input type="text" id="dboyName" oninput="previewTriInput('dboyName','prevName')" required>
-          <div class="tri-preview" id="prevName">KN / EN / HI</div>
+          <div class="tri-preview" id="prevName">KN / EN</div>
         </div>
         <div class="form-group"><label data-i18n="fatherLabel">ತಂದೆಯ ಹೆಸರು:</label><input type="text" id="dboyFatherName" required></div>
         <div class="form-group"><label data-i18n="phoneLabel">ಮೊಬೈಲ್ ನಂಬರ್:</label><input type="tel" id="dboyPhone" required></div>
@@ -254,19 +260,19 @@
           <div class="form-group" style="flex:1;">
             <label data-i18n="districtLabel">ಜಿಲ್ಲೆ:</label>
             <input type="text" id="district" oninput="previewTriInput('district','prevDist')" required>
-            <div class="tri-preview" id="prevDist">KN / EN / HI</div>
+            <div class="tri-preview" id="prevDist">KN / EN</div>
           </div>
           <div class="form-group" style="flex:1;">
             <label data-i18n="talukLabel">ತಾಲೂಕು:</label>
             <input type="text" id="taluk" oninput="previewTriInput('taluk','prevTaluk')" required>
-            <div class="tri-preview" id="prevTaluk">KN / EN / HI</div>
+            <div class="tri-preview" id="prevTaluk">KN / EN</div>
           </div>
         </div>
         <div style="display:flex; gap:8px;">
           <div class="form-group" style="flex:1;">
             <label data-i18n="villageLabel">ಊರು:</label>
             <input type="text" id="village" oninput="previewTriInput('village','prevVillage')" required>
-            <div class="tri-preview" id="prevVillage">KN / EN / HI</div>
+            <div class="tri-preview" id="prevVillage">KN / EN</div>
           </div>
           <div class="form-group" style="flex:1;"><label data-i18n="pincodeLabel">ಪಿನ್ ಕೋಡ್:</label><input type="number" id="pincode" required></div>
         </div>
@@ -369,20 +375,29 @@
           <div id="tabTeam" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
             <h2 data-i18n="teamHeading">👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್</h2>
             <form onsubmit="addTeamDeliveryBoy(event)" style="background:#f1f8e9; border:1px solid #aed581; padding:10px; border-radius:8px; margin-bottom:10px;">
-              <div class="form-group"><input type="text" id="newBoyName" required placeholder="Name"></div>
+              <div class="form-group">
+                <input type="text" id="newBoyName" oninput="previewTriInput('newBoyName','prevNewBoyName')" required placeholder="Name / ಹೆಸರು">
+                <div class="tri-preview" id="prevNewBoyName">KN / EN</div>
+              </div>
               <div style="display:flex; gap:6px;">
                 <div class="form-group" style="flex:1;"><input type="tel" id="newBoyPhone" required placeholder="Phone"></div>
                 <div class="form-group" style="flex:1;"><input type="text" id="newBoyFather" required placeholder="Father"></div>
               </div>
               <div style="display:flex; gap:6px;">
-                <div class="form-group" style="flex:1;"><input type="text" id="newBoyDistrict" required placeholder="District"></div>
-                <div class="form-group" style="flex:1;"><input type="text" id="newBoyTaluk" required placeholder="Taluk"></div>
+                <div class="form-group" style="flex:1;">
+                  <input type="text" id="newBoyDistrict" oninput="previewTriInput('newBoyDistrict','prevNewBoyDist')" required placeholder="District / ಜಿಲ್ಲೆ">
+                  <div class="tri-preview" id="prevNewBoyDist">KN / EN</div>
+                </div>
+                <div class="form-group" style="flex:1;">
+                  <input type="text" id="newBoyTaluk" oninput="previewTriInput('newBoyTaluk','prevNewBoyTaluk')" required placeholder="Taluk / ತಾಲೂಕು">
+                  <div class="tri-preview" id="prevNewBoyTaluk">KN / EN</div>
+                </div>
               </div>
               <div style="display:flex; gap:6px;">
                 <div class="form-group" style="flex:1;"><input type="text" id="newBoyVillage" required placeholder="Village"></div>
                 <div class="form-group" style="flex:1;"><input type="text" id="newBoyUpi" required placeholder="UPI"></div>
               </div>
-              <div class="form-group"><input type="number" id="newBoyRate" required placeholder="₹"></div>
+              <div class="form-group"><input type="number" id="newBoyRate" required placeholder="Rate ₹"></div>
               <div class="form-group"><label>Photo:</label><input type="file" accept="image/*" id="newBoyPhoto"></div>
               <div class="form-group"><label>Doc 1:</label><input type="file" accept="image/*" id="newBoyAadhaarFront"></div>
               <div class="form-group"><label>Doc 2:</label><input type="file" accept="image/*" id="newBoyBankAadhaarBack"></div>
@@ -436,12 +451,15 @@
         tasksHeading: "📦 ಆರ್ಡರ್‌ಗಳು", masterFeedLabel: "🚚 ಮಾಸ್ಟರ್ ಲೈವ್ ಆರ್ಡರ್‌ಗಳು", returnsHeading: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್",
         teamHeading: "👥 ಟೀಮ್", addBoyBtn: "+ ಬಾಯ್ ಸೇರಿಸಿ", historyHeading: "📜 ಹಿಸ್ಟರಿ", settleTitle: "💰 ಸೆಟ್ಲ್‌ಮೆಂಟ್",
         dueLabel: "ಬಾಕಿ", settleReqBtn: "💸 ಸೆಟ್ಲ್ ರಿಕ್ವೆಸ್ಟ್", notFoundMsg: "ಖಾತೆ ಸಿಕ್ಕಿಲ್ಲ.", enter4Digit: "4-ಅಂಕಿ ID ಹಾಕಿ.",
-        pickupOkMsg: "✅ ಪಿಕಪ್ ಆಗಿದೆ ಕನ್ಫರ್ಮ್! / Pickup Confirmed!", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಕಳುಹಿಸಲಾಗಿದೆ!", returnSentMsg: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್ ಕಳುಹಿಸಲಾಗಿದೆ!",
-        confirmRelogin: "ಮರು ಲಾಗಿನ್ ಮಾಡಬೇಕೇ?", confirmDelete: "ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?", noHubMsg: "❌ ಹಬ್ ಸಿಕ್ಕಿಲ್ಲ.", blockedHubMsg: "⚠️ ಈ ಹಬ್ ಬ್ಲಾಕ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್‌ಗೆ ಅಲರ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ.",
+        pickupOkMsg: "✅ ಪಿಕಪ್ ಆಗಿದೆ ಕನ್ಫರ್ಮ್! / Pickup Confirmed!", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಕಳುಹಿಸಲಾಗಿದೆ!",
+        confirmRelogin: "ಮರು ಲಾಗಿನ್ ಮಾಡಬೇಕೇ?", confirmDelete: "ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?", noHubMsg: "❌ ಹಬ್ ಸಿಕ್ಕಿಲ್ಲ.",
+        blockedHubMsg: "⚠️ ಈ ಹಬ್ ಬ್ಲಾಕ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್‌ಗೆ ಅಲರ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ.",
         pickupAlertBanner: "🔔 ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ! / Pickup Available — Please Pickup!",
         optLocalDelivery: "🏠 ಲೋಕಲ್ ಡೆಲಿವರಿ", optNextHub: "🔁 ಮುಂದಿನ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ",
         boyOrdersBtn: "ಹೊಸ ಆರ್ಡರ್", boyReturnBtn: "ರಿಟರ್ನ್", boyPaymentBtn: "ಪೇಮೆಂಟ್", boyCommBtn: "ಕಮಿಷನ್",
-        reqSentWaitManager: "⏳ ಮ್ಯಾನೇಜರ್ OK ಮಾಡುವವರೆಗೆ ಬಾಕಿ ಇದೆ (₹0 ಆಗಿಲ್ಲ)."
+        reqSentWaitManager: "⏳ ಮ್ಯಾನೇಜರ್ OK ಮಾಡುವವರೆಗೆ ಬಾಕಿ ಇದೆ (₹0 ಆಗಿಲ್ಲ).",
+        tomorrowBtn: "📅 ನಾಳೆ ಡೆಲಿವರಿ", tomorrowTag: "📅 ನಾಳೆ ಡೆಲಿವರಿ ಇದೆ (Tomorrow)", dueTodayTag: "🔔 ಡೆಲಿವರಿ ಇದೆ — ಡೆಲಿವರಿ ಕೊಡಿ!",
+        cancelBtn: "❌ ಕ್ಯಾನ್ಸಲ್", cancelledOkMsg: "🚫 ಆರ್ಡರ್ ಸಂಪೂರ್ಣ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ!"
       },
       en: {
         brandTitle: "🚚 Poom Delivery Partner App", headerTitle: "Poom Delivery Partner App", headerSub: "Poom Delivery Partner App",
@@ -460,12 +478,15 @@
         tasksHeading: "📦 Orders", masterFeedLabel: "🚚 Master Live Orders", returnsHeading: "🔄 Return Pickup",
         teamHeading: "👥 Team", addBoyBtn: "+ Add Boy", historyHeading: "📜 History", settleTitle: "💰 Settlement",
         dueLabel: "Due", settleReqBtn: "💸 Request Settle", notFoundMsg: "Not found.", enter4Digit: "Enter 4-digit ID.",
-        pickupOkMsg: "✅ Pickup Confirmed!", invalidOtpMsg: "❌ Invalid OTP!", sentOkMsg: "✅ Sent!", returnSentMsg: "🔄 Return pickup sent!",
-        confirmRelogin: "Re-login now?", confirmDelete: "Delete?", noHubMsg: "❌ No hub found.", blockedHubMsg: "⚠️ Hub blocked — alert sent to Master.",
-        pickupAlertBanner: "🔔 Pickup Available — Please Pickup! / ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ!",
+        pickupOkMsg: "✅ Pickup Confirmed!", invalidOtpMsg: "❌ Invalid OTP!", sentOkMsg: "✅ Sent!",
+        confirmRelogin: "Re-login now?", confirmDelete: "Delete?", noHubMsg: "❌ No hub found.",
+        blockedHubMsg: "⚠️ Hub blocked — alert sent to Master.",
+        pickupAlertBanner: "🔔 Pickup Available — Please Pickup!",
         optLocalDelivery: "🏠 Local Delivery", optNextHub: "🔁 Send to Next Taluk Hub",
         boyOrdersBtn: "New Orders", boyReturnBtn: "Return", boyPaymentBtn: "Payment", boyCommBtn: "Commission",
-        reqSentWaitManager: "⏳ Waiting for Manager OK (not ₹0 yet)."
+        reqSentWaitManager: "⏳ Waiting for Manager OK (not ₹0 yet).",
+        tomorrowBtn: "📅 Tomorrow", tomorrowTag: "📅 Tomorrow Delivery", dueTodayTag: "🔔 Delivery Due Today!",
+        cancelBtn: "❌ Cancel", cancelledOkMsg: "🚫 Order completely cancelled!"
       },
       hi: {
         brandTitle: "🚚 पूम डिलीवरी पार्टनर ऐप", headerTitle: "पूम डिलीवरी पार्टनर ऐप", headerSub: "Poom Delivery Partner App",
@@ -484,63 +505,72 @@
         tasksHeading: "📦 ऑर्डर", masterFeedLabel: "🚚 मास्टर लाइव ऑर्डर", returnsHeading: "🔄 रिटर्न पिकअप",
         teamHeading: "👥 टीम", addBoyBtn: "+ बॉय जोड़ें", historyHeading: "📜 हिस्ट्री", settleTitle: "💰 सेटलमेंट",
         dueLabel: "बकाया", settleReqBtn: "💸 सेटल अनुरोध", notFoundMsg: "नहीं मिला।", enter4Digit: "4-अंक ID डालें।",
-        pickupOkMsg: "✅ पिकअप कन्फर्म!", invalidOtpMsg: "❌ गलत OTP!", sentOkMsg: "✅ भेजा गया!", returnSentMsg: "🔄 रिटर्न पिकअप भेजा गया!",
-        confirmRelogin: "री-लॉगिन करें?", confirmDelete: "हटाएं?", noHubMsg: "❌ हब नहीं मिला।", blockedHubMsg: "⚠️ हब ब्लॉक है — मास्टर को अलर्ट भेजा गया।",
-        pickupAlertBanner: "🔔 पिकअप उपलब्ध — कृपया पिकअप करें! / ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ!",
+        pickupOkMsg: "✅ पिकअप कन्फर्म!", invalidOtpMsg: "❌ गलत OTP!", sentOkMsg: "✅ भेजा गया!",
+        confirmRelogin: "री-लॉगिन करें?", confirmDelete: "हटाएं?", noHubMsg: "❌ हब नहीं मिला।",
+        blockedHubMsg: "⚠️ हब ब्लॉक है — मास्टर को अलर्ट भेजा गया।",
+        pickupAlertBanner: "🔔 पिकअप उपलब्ध — कृपया पिकअप करें!",
         optLocalDelivery: "🏠 लोकल डिलीवरी", optNextHub: "🔁 अगले तालुका हब भेजें",
         boyOrdersBtn: "नए ऑर्डर", boyReturnBtn: "रिटर्न", boyPaymentBtn: "पेमेंट", boyCommBtn: "कमीशन",
-        reqSentWaitManager: "⏳ मैनेजर OK होने तक ₹0 नहीं होगा।"
+        reqSentWaitManager: "⏳ मैनेजर OK होने तक ₹0 नहीं होगा।",
+        tomorrowBtn: "📅 कल डिलीवरी", tomorrowTag: "📅 कल डिलीवरी है", dueTodayTag: "🔔 आज डिलीवरी दें!",
+        cancelBtn: "❌ रद्द करें", cancelledOkMsg: "🚫 ऑर्डर पूरी तरह रद्द!"
       }
     };
 
     const KNOWN_PLACE_MAP = {
-      surpur: { kn: "ಸುರಪುರ", en: "Surpur", hi: "सुरपुर" },
-      shorapur: { kn: "ಸುರಪುರ", en: "Surpur", hi: "सुरपुर" },
-      ಸುರಪುರ: { kn: "ಸುರಪುರ", en: "Surpur", hi: "सुरपुर" },
-      सुरपुर: { kn: "ಸುರಪುರ", en: "Surpur", hi: "सुरपुर" },
-      shahapur: { kn: "ಶಹಾಪುರ", en: "Shahapur", hi: "शाहपुर" },
-      ಶಹಾಪುರ: { kn: "ಶಹಾಪುರ", en: "Shahapur", hi: "शाहपुर" },
-      ಶಹಾಪುರ್: { kn: "ಶಹಾಪುರ", en: "Shahapur", hi: "शाहपुर" },
-      yadgir: { kn: "ಯಾದಗಿರಿ", en: "Yadgir", hi: "यादगिरि" },
-      ಯಾದಗಿರಿ: { kn: "ಯಾದಗಿರಿ", en: "Yadgir", hi: "यादगिरि" },
-      kalaburagi: { kn: "ಕಲಬುರ್ಗಿ", en: "Kalaburagi", hi: "कलबुर्गी" },
-      gulbarga: { kn: "ಕಲಬುರ್ಗಿ", en: "Kalaburagi", hi: "कलबुर्गी" },
-      ಕಲಬುರ್ಗಿ: { kn: "ಕಲಬುರ್ಗಿ", en: "Kalaburagi", hi: "कलबुर्गी" },
-      jeargi: { kn: "ಜೇವರ್ಗಿ", en: "Jewargi", hi: "जेवर्गी" },
-      jewargi: { kn: "ಜೇವರ್ಗಿ", en: "Jewargi", hi: "जेवर्गी" },
-      ಜೇವರ್ಗಿ: { kn: "ಜೇವರ್ಗಿ", en: "Jewargi", hi: "जेवर्गी" }
+      surpur: { kn: "ಸುರಪುರ", en: "Surpur" },
+      shorapur: { kn: "ಸುರಪುರ", en: "Surpur" },
+      ಸುರಪುರ: { kn: "ಸುರಪುರ", en: "Surpur" },
+      सुरपुर: { kn: "ಸುರಪುರ", en: "Surpur" },
+      shahapur: { kn: "ಶಹಾಪುರ", en: "Shahapur" },
+      ಶಹಾಪುರ: { kn: "ಶಹಾಪುರ", en: "Shahapur" },
+      ಶಹಾಪುರ್: { kn: "ಶಹಾಪುರ", en: "Shahapur" },
+      yadgir: { kn: "ಯಾದಗಿರಿ", en: "Yadgir" },
+      ಯಾದಗಿರಿ: { kn: "ಯಾದಗಿರಿ", en: "Yadgir" },
+      kalaburagi: { kn: "ಕಲಬುರ್ಗಿ", en: "Kalaburagi" },
+      gulbarga: { kn: "ಕಲಬುರ್ಗಿ", en: "Kalaburagi" },
+      ಕಲಬುರ್ಗಿ: { kn: "ಕಲಬುರ್ಗಿ", en: "Kalaburagi" },
+      jewargi: { kn: "ಜೇವರ್ಗಿ", en: "Jewargi" },
+      ಜೇವರ್ಗಿ: { kn: "ಜೇವರ್ಗಿ", en: "Jewargi" }
+    };
+
+    const KNOWN_NAME_MAP = {
+      anil: { kn: "ಅನಿಲ್", en: "Anil" },
+      ಅನಿಲ್: { kn: "ಅನಿಲ್", en: "Anil" },
+      rathod: { kn: "ರಾಥೋಡ್", en: "Rathod" },
+      ರಾಥೋಡ್: { kn: "ರಾಥೋಡ್", en: "Rathod" },
+      snil: { kn: "ಸುನಿಲ್", en: "Sunil" }
     };
 
     let currentLang = localStorage.getItem('poom_hub_lang') || 'kn';
     let loginRoleChoice = localStorage.getItem('poom_login_role') || 'TALUK_FRANCHISE';
     function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.kn[key] || key; }
 
-    function toTriScript(raw) {
+    function getLocalDateKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function toBiText(raw) {
       const s = String(raw || '').trim();
-      if (!s) return { kn: '', en: '', hi: '' };
-      const key = s.toLowerCase();
-      if (KNOWN_PLACE_MAP[key]) return KNOWN_PLACE_MAP[key];
-      // Also match hub directory aliases if available
+      if (!s) return { kn: '', en: '' };
+      const k = s.toLowerCase();
+      if (KNOWN_PLACE_MAP[k]) return KNOWN_PLACE_MAP[k];
+      if (KNOWN_NAME_MAP[k]) return KNOWN_NAME_MAP[k];
       const hubHit = allHubsDirectory.find(h => {
-        const vals = [h.taluk, h.talukKn, h.talukEn, h.talukHi, h.district, h.districtKn, h.districtEn, h.districtHi, h.name, ...(Array.isArray(h.aliases) ? h.aliases : [])]
-          .filter(Boolean).map(x => String(x).toLowerCase());
-        return vals.some(v => v.includes(key) || key.includes(v));
+        const vals = [h.taluk, h.talukKn, h.talukEn, h.district, h.districtKn, h.districtEn, h.name].filter(Boolean).map(x => String(x).toLowerCase());
+        return vals.some(v => v.includes(k) || k.includes(v));
       });
-      if (hubHit) {
-        return {
-          kn: hubHit.talukKn || hubHit.taluk || s,
-          en: hubHit.talukEn || hubHit.taluk || s,
-          hi: hubHit.talukHi || hubHit.taluk || s
-        };
-      }
-      return { kn: s, en: s, hi: s };
+      if (hubHit) return { kn: hubHit.talukKn || hubHit.taluk || s, en: hubHit.talukEn || hubHit.taluk || s };
+      return { kn: s, en: s };
     }
 
     function formatBilingualPlace(taluk, district) {
-      const tTri = toTriScript(taluk);
-      const dTri = toTriScript(district);
-      const knPart = [tTri.kn, dTri.kn].filter(Boolean).join(', ');
-      const enPart = [tTri.en, dTri.en].filter(Boolean).join(', ');
+      const tBi = toBiText(taluk);
+      const dBi = toBiText(district);
+      const knPart = [tBi.kn, dBi.kn].filter(Boolean).join(', ');
+      const enPart = [tBi.en, dBi.en].filter(Boolean).join(', ');
       if (!knPart && !enPart) return '';
       if (knPart.toLowerCase() === enPart.toLowerCase()) return knPart;
       return `${knPart} / ${enPart}`;
@@ -548,9 +578,9 @@
 
     function previewTriInput(inputId, prevId) {
       const val = document.getElementById(inputId)?.value || '';
-      const tri = toTriScript(val);
+      const bi = toBiText(val);
       const el = document.getElementById(prevId);
-      if (el) el.innerText = `KN: ${tri.kn || '-'} | EN: ${tri.en || '-'} | HI: ${tri.hi || '-'}`;
+      if (el) el.innerText = bi.kn && bi.en && bi.kn.toLowerCase() !== bi.en.toLowerCase() ? `${bi.kn} / ${bi.en}` : (bi.kn || 'KN / EN');
     }
 
     function showAppPopup(message, onOk) {
@@ -595,48 +625,44 @@
       currentLang = ['kn', 'en', 'hi'].includes(lang) ? lang : 'kn';
       localStorage.setItem('poom_hub_lang', currentLang);
       document.getElementById('htmlRoot').lang = currentLang;
-      ['kn', 'en', 'hi'].forEach(l => document.getElementById('langBtn_' + l)?.classList.toggle('active', l === currentLang));
+      ['kn', 'en', 'hi'].forEach(l => {
+        document.getElementById('langBtn_' + l)?.classList.toggle('active', l === currentLang);
+        document.getElementById('loginLangBtn_' + l)?.classList.toggle('active', l === currentLang);
+      });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
         if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
       });
-      if (dboy) { renderIDCard(); applyRoleView(); renderTasksFiltered(); renderBoyDedicatedView(); }
+      if (dboy) { renderIDCard(); applyRoleView(); renderTasksFiltered(); renderBoyDedicatedView(); renderTalukTeam(); }
     }
 
-    let dboy = null; // Always require 4-digit ID login on app open
+    let dboy = null;
     let currentTotalEarnings = 0, currentCodInHand = 0, currentNetToMaster = 0, currentPaymentBreakdown = "";
     let deferredPrompt = null, deliveryChargeRate = null, returnChargeRate = null, dboyCommissionPercent = 0, maxCodLimit = 5000;
     let companyUpiId = "8105010768@ybl", companyQrUrl = "";
-    let allHubsDirectory = [], talukTeamMembers = [], paidBoyIds = new Set(), hubPaymentOk = false;
+    let allHubsDirectory = [], talukTeamMembers = [], hubPaymentOk = false, hubBoyPayouts = {};
     let selectedBoyFilterId = "", latestOrdersSnapshot = [], selectedHubByOrder = {};
-    let dispatchModeByOrder = {}; // 'LOCAL' | 'HUB' | null
-    let bagItemCounts = {}, lastBagMetaByOrder = {};
+    let dispatchModeByOrder = {}, bagItemCounts = {}, lastBagMetaByOrder = {};
     let pickupPhotoDrafts = {}, currentDocModalSrc = "", currentDocModalTitle = "Document";
     let scannerStream = null, scannerRaf = null, activeScanTargetDocId = null, highlightedOrderDocId = "";
     let boyPaymentRequests = [], managerBoyPaymentRequests = [], activeBoySection = 'orders';
 
     function normalizeMultiScript(v) {
-      return String(v || '')
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[\u0CBE-\u0CCD\u0CD5-\u0CD6\u0C82\u0C83]/g, '')
-        .replace(/[\u093E-\u094D\u0901-\u0903]/g, '')
-        .replace(/taluk|taluka|district|dist|hub|ತಾಲೂಕು|ಜಿಲ್ಲೆ|ಹಬ್/gi, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9\u0c80-\u0cff\u0900-\u097f]+/g, ' ')
-        .trim();
+      return String(v || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0CBE-\u0CCD\u0CD5-\u0CD6\u0C82\u0C83]/g, '').replace(/[\u093E-\u094D\u0901-\u0903]/g, '').replace(/taluk|taluka|district|dist|hub|ತಾಲೂಕು|ಜಿಲ್ಲೆ|ಹಬ್/gi, '').toLowerCase().replace(/[^a-z0-9\u0c80-\u0cff\u0900-\u097f]+/g, ' ').trim();
     }
-
-    function formatDateTimeNow() {
-      return new Date().toLocaleString('kn-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    }
-
+    function formatDateTimeNow() { return new Date().toLocaleString('kn-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
     function isHubPermissionActive(obj) {
       if (!obj) return false;
       if (typeof obj.permissionApproved === 'boolean') return obj.permissionApproved;
       if (typeof obj.isActive === 'boolean') return obj.isActive;
-      if (typeof obj.hubEnabled === 'boolean') return obj.hubEnabled;
       return String(obj.status || 'ACTIVE').toUpperCase() !== 'DISABLED';
+    }
+    function isCancelledOrder(o) {
+      return Boolean(o.isCancelled || ['CANCELLED_BY_CUSTOMER', 'CANCELLED_BY_DELIVERY_BOY', 'CANCELLED'].includes(o.status));
+    }
+    function isTomorrowScheduled(o) {
+      if (!o.tomorrowDelivery || !o.scheduledForDate) return false;
+      return String(o.scheduledForDate) > getLocalDateKey(0);
     }
 
     function isPickupSentToMeByMaster(orderObj, boyObj) {
@@ -645,7 +671,7 @@
       const req = Boolean(orderObj.masterDispatchedToPickup || orderObj.pickupSentToHub || String(orderObj.pickupStatus || '').toUpperCase().includes('REQUESTED'));
       if (!req) return false;
       if (String(orderObj.pickupHubId || '').trim() === myId) return true;
-      if (boyObj.role === 'TALUK_FRANCHISE' && normalizeMultiScript(orderObj.pickupTaluk || orderObj.shopTaluk) && normalizeMultiScript(orderObj.pickupTaluk || orderObj.shopTaluk) === normalizeMultiScript(boyObj.taluk)) return true;
+      if (boyObj.role === 'TALUK_FRANCHISE' && normalizeMultiScript(orderObj.pickupTaluk || orderObj.shopTaluk) === normalizeMultiScript(boyObj.taluk)) return true;
       return false;
     }
 
@@ -684,7 +710,6 @@
       }
       return bagItemCounts[docId];
     }
-
     function changeBagCount(docId, delta) {
       const next = Math.max(1, getBagCount(docId, 1) + delta);
       bagItemCounts[docId] = next;
@@ -692,41 +717,19 @@
       if (el) el.innerText = next;
     }
 
-    function buildQrDataUrl(text) {
-      return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(String(text || 'POOM-ORDER'))}`;
-    }
-
+    function buildQrDataUrl(text) { return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(String(text || 'POOM-ORDER'))}`; }
     function openBagQrLabelModal(docId, orderId, custName, custVillage, custTaluk, custDistrict, custPin, hubPin, hubName, hubPhone, hubId) {
       const qty = getBagCount(docId, 1);
       const bagId = `BAG-${orderId || docId}`;
-      const qrPayload = `POOM_SHOPPING:${bagId}:QTY=${qty}:CUST_PIN=${custPin || ''}:HUB_PIN=${hubPin || ''}:HUB_ID=${hubId || ''}`;
-      document.getElementById('qrLabelImg').src = buildQrDataUrl(qrPayload);
-      const placeBi = formatBilingualPlace(custTaluk, custDistrict);
-      const meta = {
-        app: 'Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್',
-        bagId, qty, orderId: orderId || docId,
-        custName: custName || '-', custVillage: custVillage || '-',
-        placeBi: placeBi || '-', custPin: custPin || '-', hubPin: hubPin || '-',
-        hubId: hubId || '-', hubName: hubName || '-', hubPhone: hubPhone || '-'
-      };
-      lastBagMetaByOrder[docId] = meta;
-      document.getElementById('qrLabelMeta').innerHTML = `
-        <b>${meta.app}</b><br>
-        <b>Bag ID:</b> ${meta.bagId} | <b>Items:</b> ${meta.qty}<br>
-        <b>Customer:</b> ${meta.custName} (${meta.custVillage})<br>
-        <b>Taluk / Dist:</b> ${meta.placeBi}<br>
-        <b>Cust PIN:</b> ${meta.custPin} | <b>Hub PIN:</b> ${meta.hubPin}<br>
-        <b>Hub Mgr:</b> ${meta.hubName} (${meta.hubId}) • 📞 ${meta.hubPhone}
-      `;
+      document.getElementById('qrLabelImg').src = buildQrDataUrl(`POOM_SHOPPING:${bagId}:QTY=${qty}:CUST_PIN=${custPin || ''}:HUB_ID=${hubId || ''}`);
+      document.getElementById('qrLabelMeta').innerHTML = `<b>Bag ID:</b> ${bagId} | <b>Items:</b> ${qty}<br><b>Customer:</b> ${custName} (${custVillage})<br><b>Taluk/Dist:</b> ${formatBilingualPlace(custTaluk, custDistrict)}<br><b>Cust PIN:</b> ${custPin} | <b>Hub PIN:</b> ${hubPin}<br><b>Hub Mgr:</b> ${hubName} (${hubId}) • 📞 ${hubPhone}`;
       document.getElementById('qrLabelModal').style.display = 'flex';
     }
     function closeQrLabelModal() { document.getElementById('qrLabelModal').style.display = 'none'; }
     function printQrLabel() {
-      const src = document.getElementById('qrLabelImg').src;
-      const metaHtml = document.getElementById('qrLabelMeta').innerHTML;
       const w = window.open('', '_blank');
       if (!w) return showAppPopup('Popup blocked');
-      w.document.write(`<html><body style="text-align:center;font-family:sans-serif;padding:12px;"><div style="font-size:15px;font-weight:800;margin-bottom:6px;">Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್</div><img src="${src}" style="width:200px;border:2px solid #000;"><div style="text-align:left;max-width:320px;margin:10px auto;font-size:13px;">${metaHtml}</div><script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.write(`<html><body style="text-align:center;font-family:sans-serif;padding:12px;"><img src="${document.getElementById('qrLabelImg').src}" style="width:200px;"><div style="text-align:left;max-width:320px;margin:10px auto;">${document.getElementById('qrLabelMeta').innerHTML}</div><script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     }
 
@@ -734,8 +737,7 @@
       activeScanTargetDocId = targetDocId || null;
       document.getElementById('manualScanCodeInput').value = '';
       document.getElementById('qrScannerModal').style.display = 'flex';
-      document.getElementById('scannerStatusText').innerText = t('scannerOpening');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      if (!navigator.mediaDevices?.getUserMedia) return;
       try {
         scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
         const video = document.getElementById('scannerVideo');
@@ -744,95 +746,45 @@
           const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13'] });
           const scanLoop = async () => {
             if (!scannerStream || document.getElementById('qrScannerModal').style.display === 'none') return;
-            try {
-              const codes = await detector.detect(video);
-              if (codes && codes.length) { handleScannedValue(codes[0].rawValue); return; }
-            } catch (_) {}
+            try { const codes = await detector.detect(video); if (codes?.length) { handleScannedValue(codes[0].rawValue); return; } } catch (_) {}
             scannerRaf = requestAnimationFrame(scanLoop);
           };
           scannerRaf = requestAnimationFrame(scanLoop);
         }
       } catch (_) {}
     }
-
-    function closeQrScanner() {
-      if (scannerRaf) cancelAnimationFrame(scannerRaf);
-      scannerRaf = null;
-      if (scannerStream) { scannerStream.getTracks().forEach(tr => tr.stop()); scannerStream = null; }
-      document.getElementById('qrScannerModal').style.display = 'none';
-    }
-
-    function submitManualScanCode() {
-      const val = (document.getElementById('manualScanCodeInput').value || '').trim();
-      if (val) handleScannedValue(val);
-    }
-
+    function closeQrScanner() { if (scannerRaf) cancelAnimationFrame(scannerRaf); scannerStream?.getTracks().forEach(tr => tr.stop()); scannerStream = null; document.getElementById('qrScannerModal').style.display = 'none'; }
+    function submitManualScanCode() { const v = document.getElementById('manualScanCodeInput').value.trim(); if (v) handleScannedValue(v); }
     function handleScannedValue(rawVal) {
       closeQrScanner();
-      const raw = String(rawVal || '').trim();
-      const parts = raw.split(':');
-      const code = ((parts[0] === 'POOM' || parts[0] === 'NOS' || parts[0] === 'POOM_SHOPPING') && parts[1])
-        ? parts[1].replace(/^BAG-/, '') : raw;
+      const parts = String(rawVal || '').trim().split(':');
+      const code = ((parts[0] === 'POOM' || parts[0] === 'NOS' || parts[0] === 'POOM_SHOPPING') && parts[1]) ? parts[1].replace(/^BAG-/, '') : String(rawVal || '').trim();
       const match = latestOrdersSnapshot.find(o => String(o.docId) === code || String(o.orderId) === code);
-      const targetDocId = activeScanTargetDocId || (match ? match.docId : null);
-      if (!match && !targetDocId) return showAppPopup(`${t('notFoundMsg')} (${code})`);
-
-      const docId = match ? match.docId : targetDocId;
-      highlightedOrderDocId = docId;
-      dispatchModeByOrder[docId] = 'HUB';
-      showTab('tasks');
-      renderTasksFiltered();
-
-      const c = match?.customer || {};
-      const destPin = String(c.pincode || match?.pincode || '').trim();
-      const destTaluk = String(c.taluk || match?.assignedTaluk || '').trim();
-      const searchInput = document.getElementById(`searchTaluk_${docId}`);
-      if (searchInput) {
-        searchInput.value = /^\d{6}$/.test(destPin) ? destPin : destTaluk;
-        searchTalukHubForOrder(docId);
-      }
-      showAppPopup(`${c.name || ''} • ${formatBilingualPlace(c.taluk, c.district)} • PIN: ${destPin}`);
+      const docId = match ? match.docId : activeScanTargetDocId;
+      if (!docId) return showAppPopup(`${t('notFoundMsg')} (${code})`);
+      highlightedOrderDocId = docId; dispatchModeByOrder[docId] = 'HUB'; showTab('tasks'); renderTasksFiltered();
     }
 
-    function openDocModal(src, title) {
-      if (!src) return;
-      currentDocModalSrc = src; currentDocModalTitle = title || t('docViewTitle');
-      document.getElementById('docModalTitle').innerText = currentDocModalTitle;
-      document.getElementById('docModalImg').src = src;
-      document.getElementById('docPreviewModal').style.display = 'flex';
-    }
+    function openDocModal(src, title) { if (!src) return; currentDocModalSrc = src; document.getElementById('docModalTitle').innerText = title || t('docViewTitle'); document.getElementById('docModalImg').src = src; document.getElementById('docPreviewModal').style.display = 'flex'; }
     function closeDocModal() { document.getElementById('docPreviewModal').style.display = 'none'; }
-    function downloadDocPdf() {
-      const w = window.open('', '_blank');
-      if (!w) return showAppPopup('Popup blocked');
-      w.document.write(`<html><body><img src="${currentDocModalSrc}" style="max-width:100%;" onload="window.print();"></body></html>`);
-      w.document.close();
-    }
+    function downloadDocPdf() { const w = window.open('', '_blank'); if (w) { w.document.write(`<img src="${currentDocModalSrc}" onload="window.print();">`); w.document.close(); } }
 
     window.addEventListener('load', () => {
-      setTimeout(() => {
-        const s = document.getElementById('splashScreen');
-        if (s) { s.style.opacity = '0'; setTimeout(() => s.style.display = 'none', 500); }
-      }, 1100);
+      setTimeout(() => { const s = document.getElementById('splashScreen'); if (s) { s.style.opacity = '0'; setTimeout(() => s.style.display = 'none', 500); } }, 1000);
     });
-
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('topInstallBtn').style.display = 'inline-flex'; });
     async function triggerInstallApp() { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; } }
     function shareApp() { if (navigator.share) navigator.share({ title: t('headerTitle'), url: location.href }).catch(() => {}); }
-    function logoutDboy() {
-      showAppConfirm(t('confirmRelogin'), () => {
-        localStorage.removeItem('poom_dboy_session');
-        dboy = null;
-        location.reload();
-      });
-    }
+    function logoutDboy() { showAppConfirm(t('confirmRelogin'), () => { localStorage.removeItem('poom_dboy_session'); dboy = null; location.reload(); }); }
 
     window.addEventListener('DOMContentLoaded', () => {
-      localStorage.removeItem('poom_dboy_session'); // Always ask 4-digit ID login when app is closed & reopened
+      localStorage.removeItem('poom_dboy_session');
       selectLoginRole(loginRoleChoice);
       setLanguage(currentLang);
       checkAppLiveStatus();
       startHubDirectoryListener();
+      // Midnight auto-refresh every minute so 12:00 AM immediately unlocks tomorrow deliveries
+      setInterval(() => { if (dboy) { renderBoyDedicatedView(); renderTasksFiltered(); } }, 60000);
     });
 
     function startHubDirectoryListener() {
@@ -853,6 +805,12 @@
           renderTalukTeam();
           renderTasksFiltered();
         }
+      });
+      window.onSnapshot(window.collection(window.db, "hub_boy_payouts"), (snap) => {
+        hubBoyPayouts = {};
+        snap.forEach(docSnap => { const p = docSnap.data(); if (p.boyId) hubBoyPayouts[String(p.boyId)] = p; });
+        renderTalukTeam();
+        renderBoyDedicatedView();
       });
     }
 
@@ -898,14 +856,13 @@
     }
 
     async function verifyDboyExistsInFirebase() {
-      if (!dboy || !dboy.id) return;
+      if (!dboy?.id) return;
       const delDoc = await window.getDoc(window.doc(window.db, "deleted_dboys", String(dboy.id)));
       if (delDoc.exists()) { dboy = null; document.getElementById('serverDownOverlay').style.display = 'flex'; return; }
       window.onSnapshot(window.doc(window.db, "delivery_boys", String(dboy.id)), (snap) => {
         if (!snap.exists()) return;
         dboy = { ...dboy, ...snap.data(), loginTime: dboy.loginTime || Date.now() };
-        renderIDCard();
-        applyRoleView();
+        renderIDCard(); applyRoleView();
       });
       renderIDCard(); applyRoleView();
       document.getElementById('loginSection').style.display = 'none';
@@ -913,46 +870,33 @@
       startRealtimeTasks();
       startSettlementStatusListener();
       startBoyPaymentRequestsListener();
-      if (dboy.role === 'TALUK_FRANCHISE') {
-        startMasterAlertsListener();
-        startLiveRoutesFeedListener();
-      }
+      if (dboy.role === 'TALUK_FRANCHISE') { startMasterAlertsListener(); startLiveRoutesFeedListener(); }
     }
 
     function startLiveRoutesFeedListener() {
       window.onSnapshot(window.collection(window.db, "hub_live_routes"), (snap) => {
-        const rows = [];
-        snap.forEach(docSnap => rows.push(docSnap.data()));
+        const rows = []; snap.forEach(docSnap => rows.push(docSnap.data()));
         rows.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
         const el = document.getElementById('liveRoutesFeedList');
-        if (!el) return;
-        el.innerHTML = rows.slice(0, 4).map(r => {
-          const placeBi = formatBilingualPlace(r.taluk, r.district);
-          if (r.stage === 'DELIVERED') {
-            return `<div>✅ <b>${r.orderId || ''}</b> • Hub ID: <b>${r.lastHubId || ''}</b> • ${placeBi} (${r.deliveredAtLabel || ''})</div>`;
-          }
-          return `<div>🚚 <b>${r.orderId || ''}</b> • ${r.fromHubId || ''} → <b>${r.toHubId || ''}</b> (${placeBi} • PIN ${r.pincode || '-'}) • ${r.stage || ''}</div>`;
-        }).join('');
+        if (el) el.innerHTML = rows.slice(0, 4).map(r => r.stage === 'DELIVERED'
+          ? `<div>✅ <b>${r.orderId || ''}</b> • Hub: <b>${r.lastHubId || ''}</b> • ${formatBilingualPlace(r.taluk, r.district)} (${r.deliveredAtLabel || ''})</div>`
+          : `<div>🚚 <b>${r.orderId || ''}</b> • ${r.fromHubId || ''} → <b>${r.toHubId || ''}</b> (${formatBilingualPlace(r.taluk, r.district)} • PIN ${r.pincode || '-'})</div>`
+        ).join('');
       });
     }
 
     function startMasterAlertsListener() {
       window.onSnapshot(window.collection(window.db, "master_alerts"), (snap) => {
-        const items = [];
-        snap.forEach(docSnap => {
-          const a = docSnap.data();
-          if (String(a.fromHubId) === String(dboy.id) || String(a.targetHubId) === String(dboy.id) || dboy.role === 'TALUK_FRANCHISE') items.push(a);
-        });
+        const items = []; snap.forEach(docSnap => { const a = docSnap.data(); if (dboy.role === 'TALUK_FRANCHISE') items.push(a); });
         items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
         const box = document.getElementById('liveMasterAlertsBox');
-        if (box) box.innerHTML = items.slice(0, 2).map(x => `<div>• ${x.message || ''}</div>`).join('');
+        if (box) box.innerHTML = items.slice(0, 3).map(x => `<div>• ${x.message || ''}</div>`).join('');
       });
     }
 
     function startBoyPaymentRequestsListener() {
       window.onSnapshot(window.collection(window.db, "boy_payment_requests"), (snap) => {
-        boyPaymentRequests = [];
-        managerBoyPaymentRequests = [];
+        boyPaymentRequests = []; managerBoyPaymentRequests = [];
         snap.forEach(docSnap => {
           const r = { docId: docSnap.id, ...docSnap.data() };
           if (String(r.boyId) === String(dboy.id)) boyPaymentRequests.push(r);
@@ -960,6 +904,7 @@
         });
         renderManagerBoyRequests();
         renderBoyDedicatedView();
+        renderTalukTeam();
       });
     }
 
@@ -970,21 +915,31 @@
       if (!pending.length) { el.innerHTML = ''; return; }
       el.innerHTML = pending.map(r => `
         <div class="req-card">
-          <b>💸 ${r.boyName} (${r.boyId})</b> • Amount: <b>₹${r.amount}</b> (Comm: ₹${r.commission || 0})<br>
+          <b>💸 ${r.boyName} (ID: ${r.boyId})</b> • ₹${r.amount} (Comm: ₹${r.commission || 0})<br>
           <button type="button" class="btn btn-success" style="margin-top:5px; padding:6px;" onclick="approveBoyPaymentRequest('${r.docId}','${r.boyId}',${r.amount})">✔ OK (Zero & Comm)</button>
         </div>
       `).join('');
     }
 
     async function approveBoyPaymentRequest(reqDocId, boyId, amount) {
-      await window.updateDoc(window.doc(window.db, "boy_payment_requests", reqDocId), {
-        status: 'APPROVED', approvedAtMs: Date.now(), approvedByHubId: dboy.id
-      });
-      await window.setDoc(window.doc(window.db, "hub_boy_payouts", `${dboy.id}_${boyId}`), {
-        hubLeaderId: dboy.id, boyId: String(boyId), clearedUpToAmt: Number(amount || 0),
-        clearedAtMs: Date.now(), status: 'PAID_OK'
-      }, { merge: true });
+      await window.updateDoc(window.doc(window.db, "boy_payment_requests", reqDocId), { status: 'APPROVED', approvedAtMs: Date.now(), approvedByHubId: dboy.id });
+      await window.setDoc(window.doc(window.db, "hub_boy_payouts", `${dboy.id}_${boyId}`), { hubLeaderId: dboy.id, boyId: String(boyId), clearedUpToAmt: Number(amount || 0), clearedAtMs: Date.now(), status: 'PAID_OK' }, { merge: true });
       showAppPopup(`✔ ${boyId} - ₹${amount} OK`);
+    }
+
+    async function managerSendPaymentOkToBoy(boyId, boyName, amount, commission) {
+      await window.addDoc(window.collection(window.db, "boy_payment_requests"), {
+        boyId: String(boyId), boyName, managerId: String(dboy.id),
+        amount: Number(amount || 0), commission: Number(commission || 0),
+        initiatedBy: 'MANAGER', status: 'PENDING_BOY_OK', requestedAtMs: Date.now()
+      });
+      showAppPopup(`📤 ${boyName} (${boyId}) - OK ರಿಕ್ವೆಸ್ಟ್ ಕಳುಹಿಸಲಾಗಿದೆ!`);
+    }
+
+    async function boyConfirmManagerPaymentOk(reqDocId, boyId, amount) {
+      await window.updateDoc(window.doc(window.db, "boy_payment_requests", reqDocId), { status: 'APPROVED', approvedAtMs: Date.now(), boyConfirmed: true });
+      await window.setDoc(window.doc(window.db, "hub_boy_payouts", `${dboy.hubLeaderId || ''}_${boyId}`), { boyId: String(boyId), clearedUpToAmt: Number(amount || 0), clearedAtMs: Date.now(), status: 'PAID_OK' }, { merge: true });
+      showAppPopup('✅ OK — ₹0');
     }
 
     function convertFileToBase64(file) {
@@ -993,15 +948,12 @@
         const reader = new FileReader();
         reader.readAsDataURL(file);
         reader.onload = (ev) => {
-          const img = new Image();
-          img.src = ev.target.result;
+          const img = new Image(); img.src = ev.target.result;
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxDim = 480;
+            const canvas = document.createElement('canvas'); const maxDim = 480;
             let w = img.width, h = img.height;
             if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; } else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', 0.6));
           };
         };
@@ -1014,16 +966,15 @@
       const id = Math.floor(1000 + Math.random() * 9000).toString();
       const talukVal = document.getElementById('taluk').value.trim();
       const distVal = document.getElementById('district').value.trim();
-      const tTri = toTriScript(talukVal);
-      const dTri = toTriScript(distVal);
+      const tBi = toBiText(talukVal); const dBi = toBiText(distVal);
       dboy = {
         id, role: document.getElementById('dboyRole').value,
         name: document.getElementById('dboyName').value.trim(),
         fatherName: document.getElementById('dboyFatherName').value.trim(),
         phone: document.getElementById('dboyPhone').value.trim(),
         whatsappNumber: document.getElementById('dboyWhatsapp').value.trim() || document.getElementById('dboyPhone').value.trim(),
-        district: distVal, districtKn: dTri.kn, districtEn: dTri.en, districtHi: dTri.hi,
-        taluk: talukVal, talukKn: tTri.kn, talukEn: tTri.en, talukHi: tTri.hi, assignedTaluk: talukVal,
+        district: distVal, districtKn: dBi.kn, districtEn: dBi.en,
+        taluk: talukVal, talukKn: tBi.kn, talukEn: tBi.en, assignedTaluk: talukVal,
         village: document.getElementById('village').value.trim(),
         pincode: document.getElementById('pincode').value.trim(),
         upiId: document.getElementById('upiIdInput').value.trim(),
@@ -1051,11 +1002,7 @@
       });
       closeSuccessModal();
     }
-
-    function closeSuccessModal() {
-      document.getElementById('successModal').style.display = 'none';
-      verifyDboyExistsInFirebase();
-    }
+    function closeSuccessModal() { document.getElementById('successModal').style.display = 'none'; verifyDboyExistsInFirebase(); }
 
     function renderIDCard() {
       document.getElementById('displayDboyName').innerText = dboy.name;
@@ -1074,8 +1021,7 @@
       const b64 = await convertFileToBase64(inputEl.files[0]);
       if (!b64) return;
       await window.updateDoc(window.doc(window.db, "delivery_boys", String(dboy.id)), { qrPhoto: b64 });
-      dboy.qrPhoto = b64;
-      renderIDCard();
+      dboy.qrPhoto = b64; renderIDCard();
     }
 
     function showTab(tab) {
@@ -1083,20 +1029,44 @@
         document.getElementById('tab' + k.charAt(0).toUpperCase() + k.slice(1)).style.display = (k === tab) ? 'block' : 'none';
       });
     }
-
     function showBoySection(sec) {
       activeBoySection = sec;
-      document.getElementById('boySectionOrders').style.display = sec === 'orders' ? 'block' : 'none';
-      document.getElementById('boySectionReturns').style.display = sec === 'returns' ? 'block' : 'none';
-      document.getElementById('boySectionPayment').style.display = sec === 'payment' ? 'block' : 'none';
-      document.getElementById('boySectionCommission').style.display = sec === 'commission' ? 'block' : 'none';
+      ['orders', 'returns', 'payment', 'commission'].forEach(s => {
+        document.getElementById('boySection' + s.charAt(0).toUpperCase() + s.slice(1)).style.display = sec === s ? 'block' : 'none';
+      });
       renderBoyDedicatedView();
+    }
+
+    async function markOrderForTomorrow(docId) {
+      const tomorrowKey = getLocalDateKey(1);
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        tomorrowDelivery: true,
+        scheduledForDate: tomorrowKey,
+        localDeliveryStatus: `${t('tomorrowTag')} (${tomorrowKey})`
+      });
+      showAppPopup(`${t('tomorrowTag')} • ${tomorrowKey}`);
+    }
+
+    async function cancelOrderWithOtp(docId, correctCancelOtp) {
+      const inputEl = document.getElementById(`boyCancelOtp_${docId}`) || document.getElementById(`cancelOtp_${docId}`);
+      const v = (inputEl?.value || '').trim();
+      const expected = String(correctCancelOtp || '0000');
+      if (!v || v !== expected) return showAppPopup(`❌ ತಪ್ಪಾದ ಕ್ಯಾನ್ಸಲ್ OTP! (OTP: ${expected})`);
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'CANCELLED_BY_DELIVERY_BOY',
+        isCancelled: true,
+        cancelledByDboyId: dboy.id,
+        cancelledAtMs: Date.now(),
+        cancelledDateLabel: formatDateTimeNow()
+      });
+      showAppPopup(t('cancelledOkMsg'));
     }
 
     function renderBoyDedicatedView() {
       if (!dboy || dboy.role !== 'DELIVERY_BOY') return;
+      const todayKey = getLocalDateKey(0);
       const myOrders = latestOrdersSnapshot.filter(o => {
-        if (o.status === 'CANCELLED_BY_CUSTOMER' || o.isCancelled) return false;
+        if (isCancelledOrder(o)) return false;
         const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
         return !isActiveReturn && !isDone && (String(o.assignedDboyId) === String(dboy.id) || String(o.deliveryBoyId) === String(dboy.id));
@@ -1105,10 +1075,11 @@
         const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         return isActiveReturn && (String(o.returnDboyId) === String(dboy.id) || String(o.assignedDboyId) === String(dboy.id));
       });
-      const myDelivered = latestOrdersSnapshot.filter(o => o.status === 'DELIVERED' && (String(o.assignedDboyId) === String(dboy.id) || String(o.deliveredByDboyId) === String(dboy.id)));
+      const myDelivered = latestOrdersSnapshot.filter(o => !isCancelledOrder(o) && o.status === 'DELIVERED' && (String(o.assignedDboyId) === String(dboy.id) || String(o.deliveredByDboyId) === String(dboy.id)));
 
       const approvedReq = boyPaymentRequests.find(r => r.status === 'APPROVED');
       const pendingReq = boyPaymentRequests.find(r => r.status === 'PENDING');
+      const managerOkReq = boyPaymentRequests.find(r => r.status === 'PENDING_BOY_OK');
 
       let totalCollect = 0, totalComm = 0;
       myDelivered.forEach(o => {
@@ -1125,13 +1096,24 @@
 
       document.getElementById('boySectionOrders').innerHTML = myOrders.length ? myOrders.map(o => {
         const c = o.customer || {};
+        const isTomorrow = isTomorrowScheduled(o);
+        const isResetToday = Boolean(o.tomorrowDelivery && o.scheduledForDate && String(o.scheduledForDate) <= todayKey);
         return `
           <div class="order-item">
             <b>${o.productName || ''}</b> (${o.orderId || ''}) • ₹${o.totalPrice || 0}<br>
-            <span>${c.name || ''} (${c.phone || ''}) • ${formatBilingualPlace(c.taluk, c.district)}</span>
+            <span>${c.name || ''} (${c.phone || ''}) • ${formatBilingualPlace(c.taluk, c.district)}</span><br>
+            ${isTomorrow ? `<span class="tomorrow-badge">${t('tomorrowTag')} (${o.scheduledForDate})</span>` : `<span class="due-today-badge">${t('dueTodayTag')}</span>`}
+            ${isResetToday ? `<span class="due-today-badge">🕛 12:00 Reset</span>` : ''}
             <div class="otp-row">
               <input type="tel" maxlength="4" id="boyOtp_${o.docId}" placeholder="OTP" class="otp-input">
               <button class="btn-deliver" onclick="verifyDeliveryOtp('${o.docId}','${o.deliveryOtp || ''}')">✅ OK</button>
+            </div>
+            <div class="otp-row">
+              <input type="tel" maxlength="4" id="boyCancelOtp_${o.docId}" placeholder="Cancel OTP" class="otp-input">
+              <button class="btn btn-danger" style="width:auto; padding:8px 10px; font-size:0.76rem;" onclick="cancelOrderWithOtp('${o.docId}','${o.cancelOtp || o.deliveryOtp || '0000'}')">${t('cancelBtn')}</button>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn-tomorrow" onclick="markOrderForTomorrow('${o.docId}')">${t('tomorrowBtn')}</button>
             </div>
           </div>`;
       }).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
@@ -1149,6 +1131,7 @@
       const managerId = dboy.hubLeaderId || '';
       document.getElementById('boySectionPayment').innerHTML = `
         <div style="font-size:0.86rem; font-weight:800; margin-bottom:6px;">💰 Total: ₹${totalCollect}</div>
+        ${managerOkReq ? `<div class="req-card"><b>📥 Manager OK Request: ₹${managerOkReq.amount}</b><br><button type="button" class="btn btn-success" style="margin-top:5px;" onclick="boyConfirmManagerPaymentOk('${managerOkReq.docId}','${dboy.id}',${managerOkReq.amount})">✔ OK (Zero)</button></div>` : ''}
         ${pendingReq ? `<div style="color:#e65100; font-size:0.76rem; font-weight:700; margin-bottom:8px;">${t('reqSentWaitManager')} (₹${pendingReq.amount})</div>` : ''}
         <button type="button" class="btn btn-info" onclick="sendBoyPaymentRequestToManager('${managerId}',${totalCollect},${totalComm})">📤 Payment Request to Manager</button>
       `;
@@ -1184,19 +1167,14 @@
         codCollected: currentCodInHand, commissionEarned: currentTotalEarnings, netPayToMaster: currentNetToMaster,
         status: 'PENDING', requestedAtMs: Date.now()
       });
-      showAppPopup(t('sentOkMsg'));
-      closePaymentModal();
+      showAppPopup(t('sentOkMsg')); closePaymentModal();
     }
 
     function startSettlementStatusListener() {
       window.onSnapshot(window.collection(window.db, "settlement_requests"), (snap) => {
         let approved = false;
-        snap.forEach(docSnap => {
-          const s = docSnap.data();
-          if (String(s.partnerId) === String(dboy.id) && (s.status === 'APPROVED' || s.status === 'PAID_OK')) approved = true;
-        });
-        hubPaymentOk = approved;
-        renderIDCard();
+        snap.forEach(docSnap => { const s = docSnap.data(); if (String(s.partnerId) === String(dboy.id) && (s.status === 'APPROVED' || s.status === 'PAID_OK')) approved = true; });
+        hubPaymentOk = approved; renderIDCard();
       });
     }
 
@@ -1205,15 +1183,14 @@
       const id = Math.floor(1000 + Math.random() * 9000).toString();
       const talukVal = document.getElementById('newBoyTaluk').value.trim() || dboy.taluk;
       const distVal = document.getElementById('newBoyDistrict').value.trim() || dboy.district;
-      const tTri = toTriScript(talukVal);
-      const dTri = toTriScript(distVal);
+      const tBi = toBiText(talukVal); const dBi = toBiText(distVal);
       await window.setDoc(window.doc(window.db, "delivery_boys", id), {
         id, role: 'DELIVERY_BOY', hubLeaderId: dboy.id,
         name: document.getElementById('newBoyName').value.trim(),
         phone: document.getElementById('newBoyPhone').value.trim(),
         fatherName: document.getElementById('newBoyFather').value.trim(),
-        district: distVal, districtKn: dTri.kn, districtEn: dTri.en, districtHi: dTri.hi,
-        taluk: talukVal, talukKn: tTri.kn, talukEn: tTri.en, talukHi: tTri.hi, assignedTaluk: talukVal,
+        district: distVal, districtKn: dBi.kn, districtEn: dBi.en,
+        taluk: talukVal, talukKn: tBi.kn, talukEn: tBi.en, assignedTaluk: talukVal,
         village: document.getElementById('newBoyVillage').value.trim(),
         upiId: document.getElementById('newBoyUpi').value.trim(),
         customRate: Number(document.getElementById('newBoyRate').value || 0),
@@ -1223,24 +1200,39 @@
         dlPhoto: await convertFileToBase64(document.getElementById('newBoyDlPhoto').files[0]),
         permissionApproved: true, isActive: true
       });
-      e.target.reset();
-      showAppPopup(`ID: ${id}`);
+      e.target.reset(); showAppPopup(`ID: ${id}`);
     }
 
     function renderTalukTeam() {
       const el = document.getElementById('talukTeamList');
       if (!el) return;
-      el.innerHTML = talukTeamMembers.map(b => `
-        <div class="team-card ${selectedBoyFilterId === String(b.id) ? 'selected-boy' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div onclick="selectBoyAndOpenOrders('${b.id}','${(b.name || '').replace(/'/g, '')}')" style="cursor:pointer;">
-              <b>${b.name}</b> (${b.id})<br>
-              <span style="font-size:0.72rem;">${formatBilingualPlace(b.taluk, b.district)} • ${b.phone}</span>
+      el.innerHTML = talukTeamMembers.map(b => {
+        const bid = String(b.id);
+        const boyDelivered = latestOrdersSnapshot.filter(o => !isCancelledOrder(o) && o.status === 'DELIVERED' && (String(o.assignedDboyId) === bid || String(o.deliveredByDboyId) === bid));
+        let cod = 0, comm = 0;
+        boyDelivered.forEach(o => {
+          const isOnline = o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY';
+          if (!isOnline && !isExchangeOrder(o)) cod += Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
+          comm += Number(o.deliveryCharge ?? b.customRate ?? deliveryChargeRate ?? 0);
+        });
+        const payout = hubBoyPayouts[bid];
+        if (payout && payout.status === 'PAID_OK') cod = Math.max(0, cod - Number(payout.clearedUpToAmt || 0));
+
+        return `
+          <div class="team-card ${selectedBoyFilterId === bid ? 'selected-boy' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div onclick="selectBoyAndOpenOrders('${bid}','${(b.name || '').replace(/'/g, '')}')" style="cursor:pointer; flex:1;">
+                <b>${b.name}</b> • <span style="background:#fff; color:#1565c0; padding:1px 6px; border-radius:4px; font-weight:800;">ID: ${bid}</span><br>
+                <span style="font-size:0.72rem;">${formatBilingualPlace(b.taluk, b.district)} • ${b.phone}</span><br>
+                <span style="font-size:0.73rem; font-weight:800; color:#1b5e20;">🏆 Comm: ₹${comm} | 💰 COD: ₹${cod}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <button type="button" class="btn btn-success" style="width:auto; padding:5px 8px; font-size:0.7rem;" onclick="managerSendPaymentOkToBoy('${bid}','${(b.name || '').replace(/'/g, '')}',${cod},${comm})">💸 Payment OK</button>
+                <button type="button" class="btn btn-danger" style="width:auto; padding:5px 8px; font-size:0.7rem;" onclick="deleteTeamBoyFull('${bid}','${(b.name || '').replace(/'/g, '')}')">🗑️ Delete</button>
+              </div>
             </div>
-            <button class="btn btn-danger" style="width:auto; padding:5px 8px; font-size:0.72rem;" onclick="deleteTeamBoyFull('${b.id}','${(b.name || '').replace(/'/g, '')}')">🗑️</button>
-          </div>
-        </div>
-      `).join('');
+          </div>`;
+      }).join('');
     }
 
     async function deleteTeamBoyFull(boyId, boyName) {
@@ -1256,11 +1248,7 @@
       document.getElementById('selectedBoyFilterLabel').innerText = `${boyName} (${boyId})`;
       renderTasksFiltered(); showTab('tasks');
     }
-    function clearSelectedBoyFilter() {
-      selectedBoyFilterId = "";
-      document.getElementById('selectedBoyFilterBar').style.display = 'none';
-      renderTasksFiltered();
-    }
+    function clearSelectedBoyFilter() { selectedBoyFilterId = ""; document.getElementById('selectedBoyFilterBar').style.display = 'none'; renderTasksFiltered(); }
 
     function startRealtimeTasks() {
       window.onSnapshot(window.collection(window.db, "orders"), (snap) => {
@@ -1271,16 +1259,15 @@
         snap.forEach(docSnap => {
           const o = { docId: docSnap.id, ...docSnap.data() };
           latestOrdersSnapshot.push(o);
-          if (o.status === 'CANCELLED_BY_CUSTOMER' || o.isCancelled) return;
+          if (isCancelledOrder(o)) return;
 
           const sentToMe = isOrderSentToMeByMaster(o, dboy);
           const returnSentToMe = isReturnSentToMeByMaster(o, dboy);
           const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
           const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
 
-          if (isActiveReturn) {
-            if (returnSentToMe) returnTasks.push(o);
-          } else if (isDone) {
+          if (isActiveReturn) { if (returnSentToMe) returnTasks.push(o); }
+          else if (isDone) {
             if (sentToMe || returnSentToMe) {
               history.push(o);
               if (o.status === 'DELIVERED' && !o.paymentSettled) {
@@ -1289,21 +1276,13 @@
                 const isOnline = o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY';
                 if (!isOnline && !isExchangeOrder(o)) codInHand += Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
               }
-              if (o.status === 'RETURN_COMPLETED' && !o.paymentSettled) {
-                retCount++;
-                totalEarnings += Number(o.returnCharge ?? returnChargeRate ?? 0);
-              }
+              if (o.status === 'RETURN_COMPLETED' && !o.paymentSettled) { retCount++; totalEarnings += Number(o.returnCharge ?? returnChargeRate ?? 0); }
             }
-          } else if (sentToMe) {
-            tasks.push(o);
-          }
+          } else if (sentToMe) { tasks.push(o); }
         });
 
-        currentTotalEarnings = totalEarnings;
-        currentCodInHand = codInHand;
-        currentNetToMaster = codInHand;
+        currentTotalEarnings = totalEarnings; currentCodInHand = codInHand; currentNetToMaster = codInHand;
         currentPaymentBreakdown = `${delCount} / ${retCount}`;
-
         document.getElementById('taskCount').innerText = tasks.length;
         document.getElementById('returnTaskCount').innerText = returnTasks.length;
         document.getElementById('statTodayCount').innerText = tasks.length;
@@ -1311,20 +1290,16 @@
         document.getElementById('statPendingPayment').innerText = `₹${totalEarnings}`;
         document.getElementById('statCodInHand').innerText = `₹${codInHand}`;
         document.getElementById('codLimitAlert').style.display = (codInHand >= maxCodLimit) ? 'block' : 'none';
-
         const summaryEl = document.getElementById('liveRouteSummaryText');
         if (summaryEl) summaryEl.innerText = `${tasks.length} • ${returnTasks.length} • ${history.length}`;
 
-        renderTasks(tasks);
-        renderReturnTasks(returnTasks);
-        renderHistory(history);
-        renderBoyDedicatedView();
+        renderTasks(tasks); renderReturnTasks(returnTasks); renderHistory(history); renderBoyDedicatedView(); renderTalukTeam();
       });
     }
 
     function renderTasksFiltered() {
       const tasks = latestOrdersSnapshot.filter(o => {
-        if (o.status === 'CANCELLED_BY_CUSTOMER' || o.isCancelled) return false;
+        if (isCancelledOrder(o)) return false;
         const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
         if (isActiveReturn || isDone || !isOrderSentToMeByMaster(o, dboy)) return false;
@@ -1334,40 +1309,27 @@
       renderTasks(tasks);
     }
 
-    function setDispatchMode(docId, mode) {
-      dispatchModeByOrder[docId] = mode;
-      renderTasksFiltered();
-    }
+    function setDispatchMode(docId, mode) { dispatchModeByOrder[docId] = mode; renderTasksFiltered(); }
 
     function renderTasks(tasks) {
       const listDiv = document.getElementById('dboyTasksList');
       const filtered = selectedBoyFilterId ? tasks.filter(o => String(o.assignedDboyId) === String(selectedBoyFilterId)) : tasks;
       if (!filtered.length) { listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
-
       const isManager = dboy?.role === 'TALUK_FRANCHISE';
+      const todayKey = getLocalDateKey(0);
 
       listDiv.innerHTML = filtered.map(o => {
         const isPickupDone = Boolean(o.pickupCompleted || o.pickupOtpVerified || o.isPickedUp);
-        const shopName = o.shopName || '';
-        const shopAddr = `${o.shopLocation || o.shopVillage || ''}`.trim();
-        const shopPhone = o.shopPhone || '8105010768';
-        const custName = o.customer?.name || '';
-        const custPhone = o.customer?.phone || '';
-        const custVillage = o.customer?.village || '';
-        const custTaluk = o.customer?.taluk || o.assignedTaluk || '';
-        const custDistrict = o.customer?.district || o.district || '';
-        const placeBi = formatBilingualPlace(custTaluk, custDistrict);
-        const custPin = o.customer?.pincode || o.pincode || '';
-        const custAddr = `${custVillage} ${placeBi} ${custPin}`.trim();
+        const shopName = o.shopName || ''; const shopAddr = `${o.shopLocation || o.shopVillage || ''}`.trim(); const shopPhone = o.shopPhone || '8105010768';
+        const custName = o.customer?.name || ''; const custVillage = o.customer?.village || '';
+        const custTaluk = o.customer?.taluk || o.assignedTaluk || ''; const custDistrict = o.customer?.district || o.district || '';
+        const placeBi = formatBilingualPlace(custTaluk, custDistrict); const custPin = o.customer?.pincode || o.pincode || '';
         const totalAmt = Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
-        const exchangeItem = isExchangeOrder(o);
-        const isOnlinePaid = o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY';
         const pickupDraftImg = pickupPhotoDrafts[o.docId] || o.pickupPhoto || '';
         const bagQty = getBagCount(o.docId, o.qty || 1);
-        const matchedHubs = findHubsByQuery(`${custPin} ${custTaluk}`);
-        const nearestHub = matchedHubs[0] || {};
-        const chainPills = Array.isArray(o.hubChain) && o.hubChain.length
-          ? `<div style="margin-top:4px;">${o.hubChain.map(c => `<span class="route-pill">✔ ${formatBilingualPlace(c.taluk, c.district) || c.hubName || ''} (${c.hubId || ''})</span>`).join('')}</div>` : '';
+        const matchedHubs = findHubsByQuery(`${custPin} ${custTaluk}`); const nearestHub = matchedHubs[0] || {};
+        const isTomorrow = isTomorrowScheduled(o);
+        const isResetToday = Boolean(o.tomorrowDelivery && o.scheduledForDate && String(o.scheduledForDate) <= todayKey);
 
         const shopPickupBox = `
           <div class="compact-box shop-box">
@@ -1379,16 +1341,9 @@
               <button type="button" onclick="openBagQrLabelModal('${o.docId}','${(o.orderId || o.docId).replace(/'/g, '')}','${custName.replace(/'/g, '')}','${custVillage.replace(/'/g, '')}','${custTaluk.replace(/'/g, '')}','${custDistrict.replace(/'/g, '')}','${custPin}','${nearestHub.pincode || ''}','${(nearestHub.name || '').replace(/'/g, '')}','${nearestHub.phone || ''}','${nearestHub.id || ''}')" style="flex:1; background:#37474f; color:#fff; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:bold;">🏷️ QR</button>
             </div>
             ${isPickupDone
-              ? `<div class="paid-ok-badge" style="margin-top:6px;">${t('pickupOkMsg')} (${o.pickedUpDateLabel || ''})</div>
-                 ${o.pickupPhoto ? `<br><img src="${o.pickupPhoto}" class="pickup-photo-preview" onclick="openDocModal('${o.pickupPhoto}','QR')">` : ''}`
-              : `<div style="margin-top:6px;">
-                  <input type="file" accept="image/*" capture="environment" onchange="handlePickupPhotoSelect('${o.docId}', this)" style="padding:5px; font-size:0.75rem;">
-                  ${pickupDraftImg ? `<img src="${pickupDraftImg}" class="pickup-photo-preview" onclick="openDocModal('${pickupDraftImg}','QR')">` : ''}
-                </div>
-                <div class="otp-row">
-                  <input type="tel" inputmode="numeric" maxlength="4" id="pickupOtp_${o.docId}" placeholder="OTP" class="otp-input">
-                  <button onclick="verifyPickupOtp('${o.docId}', '${o.pickupOtp || o.dtdcOtp || ''}')" class="btn-pickup">✔ OK</button>
-                </div>`
+              ? `<div class="paid-ok-badge" style="margin-top:6px;">${t('pickupOkMsg')} (${o.pickedUpDateLabel || ''})</div>`
+              : `<div style="margin-top:6px;"><input type="file" accept="image/*" capture="environment" onchange="handlePickupPhotoSelect('${o.docId}', this)" style="padding:5px; font-size:0.75rem;">${pickupDraftImg ? `<img src="${pickupDraftImg}" class="pickup-photo-preview">` : ''}</div>
+                 <div class="otp-row"><input type="tel" maxlength="4" id="pickupOtp_${o.docId}" placeholder="OTP" class="otp-input"><button onclick="verifyPickupOtp('${o.docId}', '${o.pickupOtp || o.dtdcOtp || ''}')" class="btn-pickup">✔ OK</button></div>`
             }
           </div>`;
 
@@ -1397,257 +1352,104 @@
 
         const postPickupChoiceBox = (!isPickupDone || !isManager) ? '' : `
           <div class="dispatch-choice-box">
-            <div style="font-size:0.75rem; font-weight:800; color:#311b92;">🚚 ${t('pickupOkMsg')}</div>
             <div class="dispatch-choice-btns">
               <button type="button" class="btn ${chosenMode === 'LOCAL' ? 'btn-info' : 'btn-warning'}" style="flex:1; padding:8px; font-size:0.74rem;" onclick="setDispatchMode('${o.docId}','LOCAL')">${t('optLocalDelivery')}</button>
               <button type="button" class="btn ${chosenMode === 'HUB' ? 'btn-pickup-purple' : 'btn-success'}" style="flex:1; padding:8px; font-size:0.74rem;" onclick="setDispatchMode('${o.docId}','HUB')">${t('optNextHub')}</button>
             </div>
-            ${chosenMode === 'LOCAL' ? `
-              <div style="margin-top:8px; display:flex; gap:5px;">
-                <select id="assignSel_${o.docId}" style="padding:7px; font-size:0.76rem; flex:1;"><option value="">-- ${t('pickBoy')} --</option>${boyOpts}</select>
-                <button type="button" onclick="assignOrderToBoy('${o.docId}')" style="background:#1565c0; color:#fff; border:none; padding:7px 12px; border-radius:6px; font-size:0.76rem; font-weight:bold;">OK</button>
-              </div>` : ''}
-            ${chosenMode === 'HUB' ? `
-              <div class="relay-panel">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                  <b>🔁 PIN / Hub:</b>
-                  <div class="bag-qty-box">
-                    <button type="button" class="bag-qty-btn" onclick="changeBagCount('${o.docId}', -1)">−</button>
-                    <span id="bagQtyVal_${o.docId}" style="font-weight:800; min-width:20px; text-align:center;">${bagQty}</span>
-                    <button type="button" class="bag-qty-btn" onclick="changeBagCount('${o.docId}', 1)">+</button>
-                  </div>
-                </div>
-                <div style="font-size:0.71rem; color:#4a148c; margin-top:4px;">
-                  Cust PIN: <b>${custPin || '-'}</b> • ${placeBi}
-                  ${nearestHub.pincode ? ` • Hub PIN: <b>${nearestHub.pincode}</b> • Mgr: <b>${nearestHub.name || ''}</b> (${nearestHub.phone || ''})` : ''}
-                </div>
-                <div style="margin-top:6px; display:flex; gap:5px;">
-                  <input type="text" id="searchTaluk_${o.docId}" placeholder="PIN / Hub / KN / EN / HI" oninput="searchTalukHubForOrder('${o.docId}')" style="flex:1; padding:6px; font-size:0.75rem; border:1.5px solid #6a1b9a; border-radius:6px;">
-                  <button type="button" class="btn btn-pickup-purple" style="width:auto; padding:6px 10px; font-size:0.74rem;" onclick="sendToNextTalukHub('${o.docId}')">OK</button>
-                </div>
-                <div id="hubSearchResult_${o.docId}"></div>
-              </div>` : ''}
+            ${chosenMode === 'LOCAL' ? `<div style="margin-top:8px; display:flex; gap:5px;"><select id="assignSel_${o.docId}" style="padding:7px; font-size:0.76rem; flex:1;"><option value="">-- ${t('pickBoy')} --</option>${boyOpts}</select><button type="button" onclick="assignOrderToBoy('${o.docId}')" style="background:#1565c0; color:#fff; border:none; padding:7px 12px; border-radius:6px; font-size:0.76rem; font-weight:bold;">OK</button></div>` : ''}
+            ${chosenMode === 'HUB' ? `<div class="relay-panel"><div style="display:flex; justify-content:space-between; align-items:center;"><b>🔁 PIN / Hub:</b><div class="bag-qty-box"><button type="button" class="bag-qty-btn" onclick="changeBagCount('${o.docId}', -1)">−</button><span id="bagQtyVal_${o.docId}" style="font-weight:800;">${bagQty}</span><button type="button" class="bag-qty-btn" onclick="changeBagCount('${o.docId}', 1)">+</button></div></div><div style="margin-top:6px; display:flex; gap:5px;"><input type="text" id="searchTaluk_${o.docId}" placeholder="PIN / Hub / KN / EN" oninput="searchTalukHubForOrder('${o.docId}')" style="flex:1; padding:6px; font-size:0.75rem; border:1.5px solid #6a1b9a; border-radius:6px;"><button type="button" class="btn btn-pickup-purple" style="width:auto; padding:6px 10px; font-size:0.74rem;" onclick="sendToNextTalukHub('${o.docId}')">OK</button></div><div id="hubSearchResult_${o.docId}"></div></div>` : ''}
           </div>`;
 
         return `
           <div class="order-item ${highlightedOrderDocId === o.docId ? 'highlighted-scan' : ''}">
             <div style="display:flex; gap:8px; align-items:center;">
-              <img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;" onclick="openDocModal('${(o.productPhoto || 'logo.png').replace(/'/g, '')}','${(o.productName || '').replace(/'/g, '')}')">
+              <img src="${o.productPhoto || 'logo.png'}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;">
               <div>
                 <b>${o.productName || ''}</b> <span style="font-size:0.72rem;">(${o.orderId || ''})</span><br>
-                <span style="color:#2e7d32; font-weight:bold;">${exchangeItem ? '🔁' : `₹${totalAmt}`}</span>
+                <span style="color:#2e7d32; font-weight:bold;">₹${totalAmt}</span>
                 ${placeBi ? `<div style="font-size:0.71rem; color:#37474f;">📍 ${placeBi}</div>` : ''}
-                ${o.localDeliveryStatus ? `<div style="font-size:0.72rem; color:#0d47a1; font-weight:700;">📡 ${o.localDeliveryStatus}</div>` : ''}
-                ${chainPills}
+                ${isTomorrow ? `<span class="tomorrow-badge">${t('tomorrowTag')} (${o.scheduledForDate})</span>` : `<span class="due-today-badge">${t('dueTodayTag')}</span>`}
+                ${isResetToday ? `<span class="due-today-badge">🕛 12:00 Reset</span>` : ''}
               </div>
             </div>
             ${shopPickupBox}
             ${postPickupChoiceBox}
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" class="btn-tomorrow" onclick="markOrderForTomorrow('${o.docId}')">${t('tomorrowBtn')}</button>
+            </div>
+            <div class="otp-row">
+              <input type="tel" maxlength="4" id="cancelOtp_${o.docId}" placeholder="Cancel OTP" class="otp-input">
+              <button type="button" class="btn btn-danger" style="width:auto; padding:8px 10px; font-size:0.76rem;" onclick="cancelOrderWithOtp('${o.docId}','${o.cancelOtp || o.deliveryOtp || '0000'}')">${t('cancelBtn')}</button>
+            </div>
           </div>`;
       }).join('');
     }
 
-    async function handlePickupPhotoSelect(docId, inputEl) {
-      const b64 = await convertFileToBase64(inputEl.files[0]);
-      if (!b64) return;
-      pickupPhotoDrafts[docId] = b64;
-      renderTasksFiltered();
-    }
-
+    async function handlePickupPhotoSelect(docId, inputEl) { const b64 = await convertFileToBase64(inputEl.files[0]); if (b64) { pickupPhotoDrafts[docId] = b64; renderTasksFiltered(); } }
     function findHubsByQuery(queryVal) {
-      const raw = String(queryVal || '').trim();
-      if (!raw) return [];
-      const digits = raw.match(/\b\d{6}\b/);
-      const qNorm = normalizeMultiScript(raw);
-      const qTri = toTriScript(raw);
+      const raw = String(queryVal || '').trim(); if (!raw) return [];
+      const digits = raw.match(/\b\d{6}\b/); const qNorm = normalizeMultiScript(raw); const qBi = toBiText(raw);
       return allHubsDirectory.filter(h => {
         if (!isHubPermissionActive(h)) return false;
         if (digits && String(h.pincode || '').trim() === digits[0]) return true;
-        const hay = normalizeMultiScript([
-          h.id, h.name, h.taluk, h.talukKn, h.talukEn, h.talukHi,
-          h.district, h.districtKn, h.districtEn, h.districtHi,
-          h.village, h.pincode, ...(Array.isArray(h.aliases) ? h.aliases : [])
-        ].join(' '));
-        const needles = [qNorm, normalizeMultiScript(qTri.kn), normalizeMultiScript(qTri.en), normalizeMultiScript(qTri.hi)].filter(Boolean);
-        return needles.some(n => n.split(/\s+/).some(tok => tok && hay.includes(tok)));
+        const hay = normalizeMultiScript([h.id, h.name, h.taluk, h.talukKn, h.talukEn, h.district, h.districtKn, h.districtEn, h.village, h.pincode].join(' '));
+        return [qNorm, normalizeMultiScript(qBi.kn), normalizeMultiScript(qBi.en)].filter(Boolean).some(n => n.split(/\s+/).some(tok => tok && hay.includes(tok)));
       });
     }
-
     function searchTalukHubForOrder(docId) {
       const val = (document.getElementById(`searchTaluk_${docId}`)?.value || '').trim();
-      const box = document.getElementById(`hubSearchResult_${docId}`);
-      if (!box) return;
+      const box = document.getElementById(`hubSearchResult_${docId}`); if (!box) return;
       if (!val) { box.innerHTML = ''; return; }
       const matches = findHubsByQuery(val);
       if (!matches.length) { box.innerHTML = `<div style="color:#c62828; margin-top:4px;">${t('noHubMsg')}</div>`; return; }
       if (!selectedHubByOrder[docId]) selectedHubByOrder[docId] = String(matches[0].id || matches[0].docId);
-      box.innerHTML = matches.slice(0, 8).map(h => {
-        const hid = String(h.id || h.docId);
-        const checked = selectedHubByOrder[docId] === hid ? 'checked' : '';
-        return `
-          <label class="hub-match-card" style="margin:5px 0 0 0; cursor:pointer;">
-            <span><b>${formatBilingualPlace(h.taluk, h.district)}</b> • ID:${hid} • PIN:${h.pincode || '-'} • 📞${h.phone || '-'}</span>
-            <input type="checkbox" ${checked} onchange="selectHubCheckbox('${docId}','${hid}')" style="width:auto;">
-          </label>`;
-      }).join('');
+      box.innerHTML = matches.slice(0, 6).map(h => `<label class="hub-match-card" style="margin:5px 0 0 0; cursor:pointer;"><span><b>${formatBilingualPlace(h.taluk, h.district)}</b> • ID:${h.id} • PIN:${h.pincode || '-'}</span><input type="checkbox" ${selectedHubByOrder[docId] === String(h.id) ? 'checked' : ''} onchange="selectedHubByOrder['${docId}']='${h.id}';searchTalukHubForOrder('${docId}');" style="width:auto;"></label>`).join('');
     }
-
-    function selectHubCheckbox(docId, hubId) {
-      selectedHubByOrder[docId] = hubId;
-      searchTalukHubForOrder(docId);
-    }
-
     async function sendToNextTalukHub(docId) {
       const val = (document.getElementById(`searchTaluk_${docId}`)?.value || '').trim();
-      const matches = findHubsByQuery(val);
-      if (!matches.length) return showAppPopup(t('noHubMsg'));
-      const chosenId = selectedHubByOrder[docId] || String(matches[0].id || matches[0].docId);
-      const nextHub = matches.find(h => String(h.id || h.docId) === chosenId) || matches[0];
-      const nextHubId = String(nextHub.id || nextHub.docId);
-
-      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
-      const cur = snap.exists() ? snap.data() : {};
-      const dateStr = formatDateTimeNow();
-      const bagQty = getBagCount(docId, cur.qty || 1);
-
-      if (!isHubPermissionActive(nextHub)) {
-        await window.addDoc(window.collection(window.db, "master_alerts"), {
-          type: 'BLOCKED_HUB_DISPATCH',
-          orderId: cur.orderId || docId,
-          fromHubId: dboy.id, fromHubName: dboy.name,
-          targetHubId: nextHubId, targetHubName: nextHub.name || '',
-          taluk: nextHub.taluk || val, district: nextHub.district || '',
-          message: `${formatBilingualPlace(nextHub.taluk || val, nextHub.district)} (${nextHubId})`,
-          createdAtMs: Date.now()
-        });
-        return showAppPopup(t('blockedHubMsg'));
-      }
-
-      const chain = Array.isArray(cur.hubChain) ? [...cur.hubChain] : [];
-      chain.push({ hubId: nextHubId, hubName: nextHub.name || '', taluk: nextHub.taluk || val, district: nextHub.district || '', pincode: nextHub.pincode || '', dateLabel: dateStr, atMs: Date.now() });
-
-      await window.updateDoc(window.doc(window.db, "orders", docId), {
-        deliveryBoyId: nextHubId,
-        currentHubId: nextHubId,
-        assignedTaluk: nextHub.taluk || val,
-        assignedDistrict: nextHub.district || '',
-        assignedHubPincode: nextHub.pincode || '',
-        assignedHubManagerName: nextHub.name || '',
-        assignedHubManagerPhone: nextHub.phone || '',
-        assignedDeliveryBoyName: `${nextHub.name || ''} (${nextHub.taluk || val})`,
-        bagId: `BAG-${cur.orderId || docId}`,
-        bagItemCount: bagQty,
-        legStage: 'IN_TRANSIT_TO_TALUK',
-        localDeliveryStatus: `${formatBilingualPlace(nextHub.taluk || val, nextHub.district)} • PIN:${nextHub.pincode || '-'} • Items:${bagQty} (${dateStr})`,
-        hubChain: chain,
-        updatedAt: window.serverTimestamp()
-      });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
-        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: nextHubId,
-        taluk: nextHub.taluk || val, district: nextHub.district || '',
-        pincode: nextHub.pincode || '', phone: nextHub.phone || '',
-        bagItemCount: bagQty, stage: 'IN_TRANSIT', updatedAtMs: Date.now()
-      }, { merge: true });
-      delete dispatchModeByOrder[docId];
-      showAppPopup(t('sentOkMsg'));
+      const matches = findHubsByQuery(val); if (!matches.length) return showAppPopup(t('noHubMsg'));
+      const nextHub = matches.find(h => String(h.id) === String(selectedHubByOrder[docId])) || matches[0];
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
+      const dateStr = formatDateTimeNow(); const bagQty = getBagCount(docId, cur.qty || 1);
+      await window.updateDoc(window.doc(window.db, "orders", docId), { deliveryBoyId: String(nextHub.id), currentHubId: String(nextHub.id), assignedTaluk: nextHub.taluk || val, assignedDistrict: nextHub.district || '', legStage: 'IN_TRANSIT_TO_TALUK', localDeliveryStatus: `${formatBilingualPlace(nextHub.taluk || val, nextHub.district)} (${dateStr})` });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), { orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: String(nextHub.id), taluk: nextHub.taluk || val, district: nextHub.district || '', bagItemCount: bagQty, stage: 'IN_TRANSIT', updatedAtMs: Date.now() }, { merge: true });
+      delete dispatchModeByOrder[docId]; showAppPopup(t('sentOkMsg'));
     }
-
     async function assignOrderToBoy(docId) {
-      const boyId = document.getElementById(`assignSel_${docId}`)?.value;
-      if (!boyId) return showAppPopup(t('pickBoy'));
+      const boyId = document.getElementById(`assignSel_${docId}`)?.value; if (!boyId) return showAppPopup(t('pickBoy'));
       const member = talukTeamMembers.find(m => String(m.id) === String(boyId));
-      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
-      const cur = snap.exists() ? snap.data() : {};
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
       const dateStr = formatDateTimeNow();
-
-      await window.updateDoc(window.doc(window.db, "orders", docId), {
-        assignedDboyId: boyId,
-        deliveryBoyId: boyId,
-        assignedDboyName: member ? member.name : boyId,
-        localBoyName: member ? member.name : boyId,
-        deliveryBoySent: true,
-        outForDelivery: true,
-        legStage: 'LOCAL_DELIVERY',
-        localDeliveryStatus: `${member ? member.name : boyId} (${dateStr})`,
-        otpDispatchNotice: `OTP: ${cur.deliveryOtp || ''}`
-      });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
-        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: boyId,
-        taluk: member?.taluk || dboy.taluk || '', district: member?.district || dboy.district || '',
-        pincode: cur.customer?.pincode || '', stage: 'LOCAL_DELIVERY', updatedAtMs: Date.now()
-      }, { merge: true });
-      delete dispatchModeByOrder[docId];
-      showAppPopup(`${member ? member.name : boyId} (${boyId}) - ${t('sentOkMsg')}`);
+      await window.updateDoc(window.doc(window.db, "orders", docId), { assignedDboyId: boyId, deliveryBoyId: boyId, assignedDboyName: member?.name || boyId, deliveryBoySent: true, outForDelivery: true, legStage: 'LOCAL_DELIVERY', localDeliveryStatus: `${member?.name || boyId} (${dateStr})` });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), { orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: boyId, taluk: member?.taluk || dboy.taluk || '', district: member?.district || dboy.district || '', stage: 'LOCAL_DELIVERY', updatedAtMs: Date.now() }, { merge: true });
+      delete dispatchModeByOrder[docId]; showAppPopup(`${member?.name || boyId} (${boyId}) - ${t('sentOkMsg')}`);
     }
-
     async function verifyPickupOtp(docId, correctOtp) {
       const v = document.getElementById(`pickupOtp_${docId}`).value.trim();
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
-      const photoB64 = pickupPhotoDrafts[docId] || '';
-      const dateStr = formatDateTimeNow();
-      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
-      const cur = snap.exists() ? snap.data() : {};
-      await window.updateDoc(window.doc(window.db, "orders", docId), {
-        isPickedUp: true, pickupCompleted: true, pickupOtpVerified: true, pickupStatus: 'PICKED_UP',
-        pickupPhoto: photoB64, pickedUpAtMs: Date.now(), pickedUpDateLabel: dateStr,
-        currentHubId: dboy.id, deliveryBoyId: dboy.id, legStage: 'AT_HUB',
-        localDeliveryStatus: `${formatBilingualPlace(dboy.taluk, dboy.district)} • ${dateStr}`
-      });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
-        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: dboy.id,
-        taluk: dboy.taluk || '', district: dboy.district || '', pincode: dboy.pincode || '',
-        stage: 'PICKED_UP_AT_HUB', updatedAtMs: Date.now()
-      }, { merge: true });
-      delete pickupPhotoDrafts[docId];
-      showAppPopup(t('pickupOkMsg'));
+      await window.updateDoc(window.doc(window.db, "orders", docId), { isPickedUp: true, pickupCompleted: true, pickupOtpVerified: true, pickupStatus: 'PICKED_UP', pickupPhoto: pickupPhotoDrafts[docId] || '', pickedUpAtMs: Date.now(), pickedUpDateLabel: formatDateTimeNow(), currentHubId: dboy.id, deliveryBoyId: dboy.id, legStage: 'AT_HUB' });
+      delete pickupPhotoDrafts[docId]; showAppPopup(t('pickupOkMsg'));
     }
-
     async function verifyDeliveryOtp(docId, correctOtp) {
       const inputEl = document.getElementById(`boyOtp_${docId}`) || document.getElementById(`deliveryOtp_${docId}`);
       const v = (inputEl?.value || '').trim();
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
-      const dateStr = formatDateTimeNow();
-      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
-      const cur = snap.exists() ? snap.data() : {};
-      const lastHubId = String(dboy.id);
-      const lastTaluk = dboy.taluk || cur.customer?.taluk || '';
-      const lastDistrict = dboy.district || cur.customer?.district || '';
-
-      await window.updateDoc(window.doc(window.db, "orders", docId), {
-        status: 'DELIVERED', isDelivered: true, deliverySuccess: true,
-        finalDeliveryHubId: lastHubId, lastHubId, lastHubTaluk: lastTaluk, lastHubDistrict: lastDistrict,
-        deliveredByDboyId: lastHubId, deliveredByDboyName: dboy.name,
-        deliveredAtMs: Date.now(), deliveredDateLabel: dateStr,
-        localDeliveryStatus: `DELIVERED • Hub ID:${lastHubId} • ${formatBilingualPlace(lastTaluk, lastDistrict)} (${dateStr})`
-      });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
-        orderId: cur.orderId || docId, lastHubId, taluk: lastTaluk, district: lastDistrict,
-        deliveredBy: dboy.name, deliveredAtLabel: dateStr, stage: 'DELIVERED', updatedAtMs: Date.now()
-      }, { merge: true });
+      const dateStr = formatDateTimeNow(); const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
+      const lastHubId = String(dboy.id); const lastTaluk = dboy.taluk || cur.customer?.taluk || ''; const lastDistrict = dboy.district || cur.customer?.district || '';
+      await window.updateDoc(window.doc(window.db, "orders", docId), { status: 'DELIVERED', isDelivered: true, deliverySuccess: true, finalDeliveryHubId: lastHubId, lastHubId, lastHubTaluk: lastTaluk, lastHubDistrict: lastDistrict, deliveredByDboyId: lastHubId, deliveredByDboyName: dboy.name, deliveredAtMs: Date.now(), deliveredDateLabel: dateStr });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), { orderId: cur.orderId || docId, lastHubId, taluk: lastTaluk, district: lastDistrict, deliveredBy: dboy.name, deliveredAtLabel: dateStr, stage: 'DELIVERED', updatedAtMs: Date.now() }, { merge: true });
     }
-
     function renderReturnTasks(returnTasks) {
       const el = document.getElementById('dboyReturnTasksList');
       if (!returnTasks.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
-      el.innerHTML = returnTasks.map(o => `
-        <div class="order-item" style="border-left-color:var(--danger);">
-          <b>${o.productName || ''}</b> (${o.orderId || ''})<br>
-          <span style="font-size:0.74rem; color:#b71c1c;">${o.returnNotice || ''}</span>
-          <div class="otp-row">
-            <input type="tel" maxlength="4" id="retDeliverOtp_${o.docId}" placeholder="OTP" class="otp-input">
-            <button onclick="verifyReturnShopDelivery('${o.docId}', '${o.returnDeliveryOtp || o.returnOtp || ''}')" class="btn-deliver">✔ OK</button>
-          </div>
-        </div>
-      `).join('');
+      el.innerHTML = returnTasks.map(o => `<div class="order-item" style="border-left-color:var(--danger);"><b>${o.productName || ''}</b> (${o.orderId || ''})<div class="otp-row"><input type="tel" maxlength="4" id="retDeliverOtp_${o.docId}" placeholder="OTP" class="otp-input"><button onclick="verifyReturnShopDelivery('${o.docId}', '${o.returnDeliveryOtp || o.returnOtp || ''}')" class="btn-deliver">✔ OK</button></div></div>`).join('');
     }
-
     async function verifyReturnShopDelivery(docId, correctOtp) {
       const inputEl = document.getElementById(`boyRetOtp_${docId}`) || document.getElementById(`retDeliverOtp_${docId}`);
       const v = (inputEl?.value || '').trim();
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
       await window.updateDoc(window.doc(window.db, "orders", docId), { status: 'RETURN_COMPLETED', isReturnCompleted: true, returnCompletedAtMs: Date.now() });
     }
-
     function renderHistory(history) {
       const el = document.getElementById('dboyHistoryList');
       if (!history.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
