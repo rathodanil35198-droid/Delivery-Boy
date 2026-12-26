@@ -104,6 +104,7 @@
     .order-item.highlighted-scan { border-color: #6a1b9a; box-shadow: 0 0 0 3px rgba(106,27,154,0.28); }
     .tomorrow-badge { display: inline-block; background: #ede7f6; color: #4527a0; border: 1px solid #9575cd; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
     .due-today-badge { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #66bb6a; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
+    .route-chip { display: inline-block; background: #e8eaf6; color: #1a237e; border: 1px solid #9fa8da; border-radius: 6px; padding: 3px 7px; font-size: 0.68rem; font-weight: 700; margin-top: 5px; }
     .team-card { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .team-card.selected-boy { border: 2px solid #1565c0; background: #bbdefb; }
     .boy-id-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
@@ -455,8 +456,8 @@
         pickupAlertBanner: "🔔 ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ!", optLocalDelivery: "🏠 ಲೋಕಲ್ ಡೆಲಿವರಿ", optNextHub: "🔁 ಮುಂದಿನ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ",
         boyOrdersBtn: "ಹೊಸ ಆರ್ಡರ್", boyReturnBtn: "ರಿಟರ್ನ್", boyPaymentBtn: "ಪೇಮೆಂಟ್", boyCommBtn: "ಕಮಿಷನ್",
         reqSentWaitManager: "⏳ ಬಾಯ್/ಮ್ಯಾನೇಜರ್ OK ಮಾಡಿದ ತಕ್ಷಣ ₹0 ಆಗುತ್ತದೆ.",
-        tomorrowBtn: "📅 ನಾಳೆ ಡೆಲಿವರಿ", tomorrowTag: "📅 ನಾಳೆ ಡೆಲಿವರಿ ಇದೆ", dueTodayTag: "🔔 ಡೆಲಿವರಿ ಇದೆ — ಡೆಲಿವರಿ ಕೊಡಿ!",
-        cancelBtn: "❌ ಕ್ಯಾನ್ಸಲ್", cancelledOkMsg: "🚫 ಆರ್ಡರ್ ಸಂಪೂರ್ಣ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ!",
+        tomorrowBtn: "📅 ನಾಳೆ ಡೆಲಿವರಿ", tomorrowTag: "📅 ನಾಳೆ ಡೆಲಿವರಿ (ಬ್ಲಾಕ್)", dueTodayTag: "🔔 ಡೆಲಿವರಿ ಇದೆ — ಡೆಲಿವರಿ ಕೊಡಿ!",
+        cancelBtn: "❌ ಕ್ಯಾನ್ಸಲ್", cancelledOkMsg: "🚫 OTP ಪರಿಶೀಲಿಸಿ ಆರ್ಡರ್ ಸಂಪೂರ್ಣ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ!",
         gpsSentMsg: "📍 ಗೂಗಲ್ GPS ಲೊಕೇಶನ್ ಶೇರ್ ಆಗಿದೆ! ಮಾಸ್ಟರ್‌ಗೆ ರೋಟೇಶನ್ ಕಾಣುತ್ತಿದೆ."
       },
       en: {
@@ -481,8 +482,8 @@
         pickupAlertBanner: "🔔 Pickup Available — Please Pickup!", optLocalDelivery: "🏠 Local Delivery", optNextHub: "🔁 Send to Next Taluk Hub",
         boyOrdersBtn: "New Orders", boyReturnBtn: "Return", boyPaymentBtn: "Payment", boyCommBtn: "Commission",
         reqSentWaitManager: "⏳ Becomes ₹0 once confirmed.",
-        tomorrowBtn: "📅 Tomorrow", tomorrowTag: "📅 Tomorrow Delivery", dueTodayTag: "🔔 Delivery Due Today!",
-        cancelBtn: "❌ Cancel", cancelledOkMsg: "🚫 Order completely cancelled!",
+        tomorrowBtn: "📅 Tomorrow", tomorrowTag: "📅 Tomorrow Delivery (Blocked)", dueTodayTag: "🔔 Delivery Due Today!",
+        cancelBtn: "❌ Cancel", cancelledOkMsg: "🚫 Order cancelled after OTP check!",
         gpsSentMsg: "📍 Google GPS shared! Live rotation visible to Master."
       },
       hi: {
@@ -507,8 +508,8 @@
         pickupAlertBanner: "🔔 पिकअप उपलब्ध — कृपया पिकअप करें!", optLocalDelivery: "🏠 लोकल डिलीवरी", optNextHub: "🔁 अगले तालुका हब भेजें",
         boyOrdersBtn: "नए ऑर्डर", boyReturnBtn: "रिटर्न", boyPaymentBtn: "पेमेंट", boyCommBtn: "कमीशन",
         reqSentWaitManager: "⏳ कन्फर्म होते ही ₹0 होगा।",
-        tomorrowBtn: "📅 कल डिलीवरी", tomorrowTag: "📅 कल डिलीवरी है", dueTodayTag: "🔔 आज डिलीवरी दें!",
-        cancelBtn: "❌ रद्द करें", cancelledOkMsg: "🚫 ऑर्डर पूरी तरह रद्द!",
+        tomorrowBtn: "📅 कल डिलीवरी", tomorrowTag: "📅 कल डिलीवरी (ब्लॉक)", dueTodayTag: "🔔 आज डिलीवरी दें!",
+        cancelBtn: "❌ रद्द करें", cancelledOkMsg: "🚫 OTP के बाद ऑर्डर रद्द!",
         gpsSentMsg: "📍 Google GPS शेयर हो गया! मास्टर को रोटेशन दिख रहा है।"
       }
     };
@@ -627,7 +628,7 @@
     let pickupPhotoDrafts = {}, currentDocModalSrc = "", currentDocModalTitle = "Document";
     let scannerStream = null, scannerRaf = null, activeScanTargetDocId = null, highlightedOrderDocId = "";
     let boyPaymentRequests = [], managerBoyPaymentRequests = [], activeBoySection = 'orders';
-    let liveGpsLocationsMap = {};
+    let liveGpsLocationsMap = {}, liveRoutesMap = {};
 
     function getBoyStats(boyObj) {
       const bid = String(boyObj.id);
@@ -724,6 +725,20 @@
         liveGpsLocationsMap = {}; snap.forEach(docSnap => { const g = docSnap.data(); if (g.id) liveGpsLocationsMap[String(g.id)] = g; });
         renderMyGpsBadge(); renderMasterGpsFeed();
       });
+      window.onSnapshot(window.collection(window.db, "hub_live_routes"), (snap) => {
+        liveRoutesMap = {};
+        snap.forEach(docSnap => { liveRoutesMap[docSnap.id] = { id: docSnap.id, ...docSnap.data() }; });
+        renderLiveRoutesFeed();
+      });
+    }
+    function renderLiveRoutesFeed() {
+      const el = document.getElementById('liveRoutesFeedList');
+      if (!el) return;
+      const items = Object.values(liveRoutesMap).sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0)).slice(0, 5);
+      el.innerHTML = items.map(r => {
+        const mapLink = r.mapsUrl ? `<a href="${r.mapsUrl}" target="_blank" style="color:#0d47a1;font-weight:800;text-decoration:none;">🗺️ Route</a>` : '';
+        return `<div style="background:#fff;border:1px solid #c5cae9;border-radius:6px;padding:4px 7px;margin-top:3px;display:flex;justify-content:space-between;align-items:center;"><span>🛣️ <b>${r.orderId || r.id}</b>: ${r.stage || ''} → ${r.taluk || r.toHubId || ''}</span>${mapLink}</div>`;
+      }).join('');
     }
     function renderMyGpsBadge() {
       const el = document.getElementById('myGpsLiveBadge'); if (!el || !dboy?.id) return;
@@ -1040,14 +1055,53 @@
 
     async function markOrderForTomorrow(docId) {
       const tomorrowKey = getLocalDateKey(1);
-      await window.updateDoc(window.doc(window.db, "orders", docId), { tomorrowDelivery: true, scheduledForDate: tomorrowKey, localDeliveryStatus: `${t('tomorrowTag')} (${tomorrowKey})` });
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        tomorrowDelivery: true,
+        tomorrowBlocked: true,
+        isOutForDeliveryToday: false,
+        outForDelivery: false,
+        scheduledForDate: tomorrowKey,
+        localDeliveryStatus: `${t('tomorrowTag')} (${tomorrowKey})`
+      });
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
+      const cur = snap.exists() ? snap.data() : {};
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId,
+        stage: 'TOMORROW_BLOCKED',
+        scheduledForDate: tomorrowKey,
+        updatedAtMs: Date.now()
+      }, { merge: true });
       showAppPopup(`${t('tomorrowTag')} • ${tomorrowKey}`);
     }
+
     async function cancelOrderWithOtp(docId, correctCancelOtp) {
       const inputEl = document.getElementById(`boyCancelOtp_${docId}`) || document.getElementById(`cancelOtp_${docId}`);
-      const v = (inputEl?.value || '').trim(); const expected = String(correctCancelOtp || '0000');
+      const v = (inputEl?.value || '').trim();
+      const expected = String(correctCancelOtp || '0000');
       if (!v || v !== expected) return showAppPopup(`❌ OTP: ${expected}`);
-      await window.updateDoc(window.doc(window.db, "orders", docId), { status: 'CANCELLED_BY_DELIVERY_BOY', isCancelled: true, cancelledByDboyId: dboy.id, cancelledAtMs: Date.now(), cancelledDateLabel: formatDateTimeNow() });
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId));
+      const cur = snap.exists() ? snap.data() : {};
+      const dateStr = formatDateTimeNow();
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'CANCELLED_BY_DELIVERY_BOY',
+        isCancelled: true,
+        cancelledOtpVerified: true,
+        cancelledStage: cur.status || 'IN_PROGRESS',
+        cancelledByDboyId: dboy.id,
+        cancelledByRole: dboy.role || 'DELIVERY_BOY',
+        cancelledAtMs: Date.now(),
+        cancelledDateLabel: dateStr,
+        isDelivered: false,
+        outForDelivery: false,
+        tomorrowDelivery: false,
+        tomorrowBlocked: false
+      });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId,
+        stage: 'CANCELLED_BY_DELIVERY_BOY',
+        cancelledByDboyId: dboy.id,
+        updatedAtMs: Date.now()
+      }, { merge: true });
       showAppPopup(t('cancelledOkMsg'));
     }
 
@@ -1057,7 +1111,6 @@
       const banner = document.getElementById('boyChargesBanner');
       if (banner) banner.innerHTML = `<span>🚚 Delivery Charge: <b>₹${stats.delRate}</b></span><span>🔄 Return Charge: <b>₹${stats.retRate}</b></span>`;
 
-      const todayKey = getLocalDateKey(0);
       const myOrders = latestOrdersSnapshot.filter(o => {
         if (isCancelledOrder(o)) return false;
         const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
@@ -1079,7 +1132,8 @@
 
       document.getElementById('boySectionOrders').innerHTML = myOrders.length ? myOrders.map(o => {
         const c = o.customer || {};
-        return `<div class="order-item"><b>${o.productName || ''}</b> (${o.orderId || ''}) • ₹${o.totalPrice || 0}<br><span>${c.name || ''} (${c.phone || ''}) • ${formatBilingualPlace(c.taluk, c.district)}</span><div class="otp-row"><input type="tel" maxlength="4" id="boyOtp_${o.docId}" placeholder="OTP" class="otp-input"><button class="btn-deliver" onclick="verifyDeliveryOtp('${o.docId}','${o.deliveryOtp || ''}')">✅ OK</button></div><div class="otp-row"><input type="tel" maxlength="4" id="boyCancelOtp_${o.docId}" placeholder="Cancel OTP" class="otp-input"><button class="btn btn-danger" style="width:auto; padding:8px 10px; font-size:0.76rem;" onclick="cancelOrderWithOtp('${o.docId}','${o.cancelOtp || o.deliveryOtp || '0000'}')">${t('cancelBtn')}</button></div><div style="display:flex; gap:6px; margin-top:6px;"><button type="button" class="btn-tomorrow" onclick="markOrderForTomorrow('${o.docId}')">${t('tomorrowBtn')}</button></div></div>`;
+        const route = liveRoutesMap[o.docId];
+        return `<div class="order-item"><b>${o.productName || ''}</b> (${o.orderId || ''}) • ₹${o.totalPrice || 0}<br><span>${c.name || ''} (${c.phone || ''}) • ${formatBilingualPlace(c.taluk, c.district)}</span>${route ? `<div class="route-chip">🛣️ ${route.stage || ''} • ${route.taluk || ''}</div>` : ''}<div class="otp-row"><input type="tel" maxlength="4" id="boyOtp_${o.docId}" placeholder="OTP" class="otp-input"><button class="btn-deliver" onclick="verifyDeliveryOtp('${o.docId}','${o.deliveryOtp || ''}')">✅ OK</button></div><div class="otp-row"><input type="tel" maxlength="4" id="boyCancelOtp_${o.docId}" placeholder="Cancel OTP" class="otp-input"><button class="btn btn-danger" style="width:auto; padding:8px 10px; font-size:0.76rem;" onclick="cancelOrderWithOtp('${o.docId}','${o.cancelOtp || o.deliveryOtp || '0000'}')">${t('cancelBtn')}</button></div><div style="display:flex; gap:6px; margin-top:6px;"><button type="button" class="btn-tomorrow" onclick="markOrderForTomorrow('${o.docId}')">${t('tomorrowBtn')}</button></div></div>`;
       }).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
 
       document.getElementById('boySectionReturns').innerHTML = myReturns.length ? myReturns.map(o => `<div class="order-item" style="border-left-color:var(--danger);"><b>${o.productName || ''}</b> (${o.orderId || ''})<div class="otp-row"><input type="tel" maxlength="4" id="boyRetOtp_${o.docId}" placeholder="OTP" class="otp-input"><button class="btn-deliver" onclick="verifyReturnShopDelivery('${o.docId}','${o.returnDeliveryOtp || o.returnOtp || ''}')">✔ OK</button></div></div>`).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
@@ -1199,7 +1253,10 @@
         latestOrdersSnapshot = [];
         snap.forEach(docSnap => {
           const o = { docId: docSnap.id, ...docSnap.data() }; latestOrdersSnapshot.push(o);
-          if (isCancelledOrder(o)) return;
+          if (isCancelledOrder(o)) {
+            if (isOrderSentToMeByMaster(o, dboy) || isReturnSentToMeByMaster(o, dboy)) history.push(o);
+            return;
+          }
           const sentToMe = isOrderSentToMeByMaster(o, dboy); const returnSentToMe = isReturnSentToMeByMaster(o, dboy);
           const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
           const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
@@ -1246,7 +1303,6 @@
       const filtered = selectedBoyFilterId ? tasks.filter(o => String(o.assignedDboyId) === String(selectedBoyFilterId)) : tasks;
       if (!filtered.length) { listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
       const isManager = dboy?.role === 'TALUK_FRANCHISE';
-      const todayKey = getLocalDateKey(0);
 
       listDiv.innerHTML = filtered.map(o => {
         const isPickupDone = Boolean(o.pickupCompleted || o.pickupOtpVerified || o.isPickedUp);
@@ -1258,6 +1314,7 @@
         const pickupDraftImg = pickupPhotoDrafts[o.docId] || o.pickupPhoto || '';
         const bagQty = getBagCount(o.docId, o.qty || 1);
         const isTomorrow = isTomorrowScheduled(o);
+        const route = liveRoutesMap[o.docId];
 
         const shopPickupBox = `
           <div class="compact-box shop-box">
@@ -1304,6 +1361,7 @@
                 <span style="color:#2e7d32; font-weight:bold;">₹${totalAmt}</span>
                 ${placeBi ? `<div style="font-size:0.71rem; color:#37474f;">📍 ${placeBi}</div>` : ''}
                 ${isTomorrow ? `<span class="tomorrow-badge">${t('tomorrowTag')} (${o.scheduledForDate})</span>` : `<span class="due-today-badge">${t('dueTodayTag')}</span>`}
+                ${route ? `<div class="route-chip">🛣️ ${route.stage || ''} • ${route.taluk || ''}</div>` : ''}
               </div>
             </div>
             ${shopPickupBox}
@@ -1350,8 +1408,20 @@
       const nextHub = matches.find(h => String(h.id) === String(selectedHubByOrder[docId])) || matches[0];
       const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
       const dateStr = formatDateTimeNow(); const bagQty = getBagCount(docId, cur.qty || 1);
-      await window.updateDoc(window.doc(window.db, "orders", docId), { deliveryBoyId: String(nextHub.id), currentHubId: String(nextHub.id), assignedTaluk: nextHub.taluk || val, assignedDistrict: nextHub.district || '', legStage: 'IN_TRANSIT_TO_TALUK', localDeliveryStatus: `${formatBilingualPlace(nextHub.taluk || val, nextHub.district)} (${dateStr})` });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), { orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: String(nextHub.id), taluk: nextHub.taluk || val, district: nextHub.district || '', bagItemCount: bagQty, stage: 'IN_TRANSIT', updatedAtMs: Date.now() }, { merge: true });
+      const gps = liveGpsLocationsMap[String(dboy.id)];
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'IN_TRANSIT_TO_TALUK',
+        deliveryBoyId: String(nextHub.id), currentHubId: String(nextHub.id),
+        assignedTaluk: nextHub.taluk || val, assignedDistrict: nextHub.district || '',
+        legStage: 'IN_TRANSIT_TO_TALUK',
+        outForDelivery: false, isOutForDeliveryToday: false,
+        localDeliveryStatus: `${formatBilingualPlace(nextHub.taluk || val, nextHub.district)} (${dateStr})`
+      });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: String(nextHub.id),
+        taluk: nextHub.taluk || val, district: nextHub.district || '', bagItemCount: bagQty,
+        mapsUrl: gps?.mapsUrl || '', stage: 'IN_TRANSIT_TO_TALUK', updatedAtMs: Date.now()
+      }, { merge: true });
       delete dispatchModeByOrder[docId]; showAppPopup(t('sentOkMsg'));
     }
 
@@ -1360,12 +1430,21 @@
       const member = talukTeamMembers.find(m => String(m.id) === String(boyId));
       const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
       const dateStr = formatDateTimeNow();
+      const gps = liveGpsLocationsMap[String(boyId)] || liveGpsLocationsMap[String(dboy.id)];
       await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'OUT_FOR_DELIVERY',
         assignedDboyId: String(boyId), deliveryBoyId: String(boyId), assignedDboyName: member?.name || boyId,
-        deliveryBoySent: true, outForDelivery: true, legStage: 'LOCAL_DELIVERY',
+        deliveryBoyPhone: member?.phone || '',
+        deliveryBoySent: true, outForDelivery: true, isOutForDeliveryToday: true,
+        tomorrowDelivery: false, tomorrowBlocked: false,
+        legStage: 'LOCAL_DELIVERY',
         localDeliveryStatus: `${member?.name || boyId} (${dateStr})`
       });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), { orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: String(boyId), taluk: member?.taluk || dboy.taluk || '', district: member?.district || dboy.district || '', stage: 'LOCAL_DELIVERY', updatedAtMs: Date.now() }, { merge: true });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, fromHubId: dboy.id, toHubId: String(boyId),
+        taluk: member?.taluk || dboy.taluk || '', district: member?.district || dboy.district || '',
+        mapsUrl: gps?.mapsUrl || '', stage: 'LOCAL_DELIVERY', updatedAtMs: Date.now()
+      }, { merge: true });
       delete dispatchModeByOrder[docId]; delete selectedBoyByOrder[docId];
       showAppPopup(`${member?.name || boyId} (ID: ${boyId}) - ${t('sentOkMsg')}`);
     }
@@ -1373,9 +1452,22 @@
     async function verifyPickupOtp(docId, correctOtp) {
       const v = document.getElementById(`pickupOtp_${docId}`).value.trim();
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
-      await window.updateDoc(window.doc(window.db, "orders", docId), { isPickedUp: true, pickupCompleted: true, pickupOtpVerified: true, pickupStatus: 'PICKED_UP', pickupPhoto: pickupPhotoDrafts[docId] || '', pickedUpAtMs: Date.now(), pickedUpDateLabel: formatDateTimeNow(), currentHubId: dboy.id, deliveryBoyId: dboy.id, legStage: 'AT_HUB' });
+      const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
+      const dateStr = formatDateTimeNow();
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'PICKED_UP', isPickedUp: true, pickupCompleted: true, pickupOtpVerified: true,
+        pickupStatus: 'PICKED_UP', pickupPhoto: pickupPhotoDrafts[docId] || '',
+        pickedUpAtMs: Date.now(), pickedUpDateLabel: dateStr,
+        currentHubId: dboy.id, deliveryBoyId: dboy.id, legStage: 'AT_HUB',
+        outForDelivery: false, isOutForDeliveryToday: false
+      });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, hubId: dboy.id, taluk: dboy.taluk || '', district: dboy.district || '',
+        stage: 'PICKED_UP', updatedAtMs: Date.now()
+      }, { merge: true });
       delete pickupPhotoDrafts[docId]; showAppPopup(t('pickupOkMsg'));
     }
+
     async function verifyDeliveryOtp(docId, correctOtp) {
       const inputEl = document.getElementById(`boyOtp_${docId}`) || document.getElementById(`deliveryOtp_${docId}`);
       const v = (inputEl?.value || '').trim();
@@ -1383,9 +1475,21 @@
       const dateStr = formatDateTimeNow(); const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
       const lastHubId = String(dboy.id); const lastTaluk = dboy.taluk || cur.customer?.taluk || ''; const lastDistrict = dboy.district || cur.customer?.district || '';
       const delCharge = Number(dboy.customRate ?? dboy.deliveryCharge ?? deliveryChargeRate ?? 30);
-      await window.updateDoc(window.doc(window.db, "orders", docId), { status: 'DELIVERED', isDelivered: true, deliverySuccess: true, deliveryCharge: delCharge, finalDeliveryHubId: lastHubId, lastHubId, lastHubTaluk: lastTaluk, lastHubDistrict: lastDistrict, deliveredByDboyId: lastHubId, deliveredByDboyName: dboy.name, deliveredAtMs: Date.now(), deliveredDateLabel: dateStr });
-      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), { orderId: cur.orderId || docId, lastHubId, taluk: lastTaluk, district: lastDistrict, deliveredBy: dboy.name, deliveredAtLabel: dateStr, stage: 'DELIVERED', updatedAtMs: Date.now() }, { merge: true });
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'DELIVERED', isDelivered: true, deliverySuccess: true,
+        outForDelivery: false, isOutForDeliveryToday: false,
+        tomorrowDelivery: false, tomorrowBlocked: false,
+        deliveryCharge: delCharge, finalDeliveryHubId: lastHubId, lastHubId,
+        lastHubTaluk: lastTaluk, lastHubDistrict: lastDistrict,
+        deliveredByDboyId: lastHubId, deliveredByDboyName: dboy.name,
+        deliveredAtMs: Date.now(), deliveredDateLabel: dateStr
+      });
+      await window.setDoc(window.doc(window.db, "hub_live_routes", docId), {
+        orderId: cur.orderId || docId, lastHubId, taluk: lastTaluk, district: lastDistrict,
+        deliveredBy: dboy.name, deliveredAtLabel: dateStr, stage: 'DELIVERED', updatedAtMs: Date.now()
+      }, { merge: true });
     }
+
     function renderReturnTasks(returnTasks) {
       const el = document.getElementById('dboyReturnTasksList');
       if (!returnTasks.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
@@ -1401,7 +1505,7 @@
     function renderHistory(history) {
       const el = document.getElementById('dboyHistoryList');
       if (!history.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
-      el.innerHTML = history.map(o => `<div class="order-item" style="border-left-color:var(--success);"><b>${o.productName || ''}</b> • ${o.status} ${o.lastHubId ? `• Hub:${o.lastHubId} (${formatBilingualPlace(o.lastHubTaluk, o.lastHubDistrict)})` : ''}</div>`).join('');
+      el.innerHTML = history.map(o => `<div class="order-item" style="border-left-color:${isCancelledOrder(o) ? 'var(--danger)' : 'var(--success)'};"><b>${o.productName || ''}</b> • ${o.status} ${o.lastHubId ? `• Hub:${o.lastHubId} (${formatBilingualPlace(o.lastHubTaluk, o.lastHubDistrict)})` : ''}</div>`).join('');
     }
   </script>
 </body>
