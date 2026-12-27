@@ -90,6 +90,7 @@
     .duty-toggle-btn.on { background: #2e7d32; color: #fff; }
     .duty-toggle-btn.off { background: #c62828; color: #fff; }
     .rate-banner { background: #e8f5e9; border: 1px solid #81c784; border-radius: 8px; padding: 7px 10px; margin-bottom: 10px; font-size: 0.74rem; color: #1b5e20; display: flex; justify-content: space-between; font-weight: 700; }
+    .diary-card { background: #e3f2fd; border: 1.5px solid #64b5f6; border-radius: 8px; padding: 9px; margin-bottom: 10px; font-size: 0.75rem; color: #0d47a1; }
     .cod-alert-banner { background: #ffebee; border: 1.5px solid #e53935; border-radius: 8px; padding: 9px; margin-bottom: 10px; font-size: 0.78rem; color: #b71c1c; font-weight: bold; text-align: center; display: none; }
     .permission-lock-banner { background: #fff3e0; border: 2px solid #ef6c00; border-radius: 10px; padding: 14px; margin-bottom: 10px; text-align: center; color: #bf360c; font-weight: 700; }
     .stats-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
@@ -195,9 +196,9 @@
 
   <div id="qrLabelModal" class="modal" onclick="closeQrLabelModal()">
     <div class="modal-content-box" onclick="event.stopPropagation()">
-      <h3 style="color:var(--primary); margin-bottom:6px;" data-i18n="qrLabelTitle">🏷️ Poonam Shopping App / ಪೂನಂ ಶಾಪಿಂಗ್ ಆ್ಯಪ್ QR</h3>
-      <img id="qrLabelImg" src="" alt="QR" style="width:170px; height:170px; margin:0 auto 8px; display:block; border:2px solid #333; border-radius:8px;">
-      <div id="qrLabelMeta" style="font-size:0.76rem; font-weight:700; text-align:left; background:#f9f9f9; padding:8px; border-radius:8px; margin-bottom:10px; line-height:1.45;"></div>
+      <h3 style="color:var(--primary); margin-bottom:6px;" data-i18n="qrLabelTitle">🏷️ Poonam Shopping App QR</h3>
+      <img id="qrLabelImg" src="" alt="QR" style="width:160px; height:160px; margin:0 auto 8px; display:block; border:2px solid #333; border-radius:8px;">
+      <div id="qrLabelMeta" style="font-size:0.74rem; font-weight:700; text-align:left; background:#f9f9f9; padding:8px; border-radius:8px; margin-bottom:10px; line-height:1.4;"></div>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-success" onclick="printQrLabel()" data-i18n="printBtn">🖨️ ಪ್ರಿಂಟ್</button>
         <button class="btn btn-danger" onclick="closeQrLabelModal()" data-i18n="closeBtn">ಮುಚ್ಚಿ</button>
@@ -311,6 +312,7 @@
 
         <div id="deliveryBoyDedicatedView" style="display:none;">
           <div id="boyChargesBanner" class="rate-banner" style="background:#e3f2fd; border-color:#64b5f6; color:#0d47a1;"></div>
+          <div id="boyDailyDiaryCard" class="diary-card"></div>
           <div class="boy-panel-grid">
             <button type="button" class="boy-panel-btn" style="background:#fb8c00;" onclick="showBoySection('orders')">📦 <span data-i18n="boyOrdersBtn">ಹೊಸ ಆರ್ಡರ್</span> (<span id="boyOrdersCount">0</span>)</button>
             <button type="button" class="boy-panel-btn" style="background:#e53935;" onclick="showBoySection('returns')">🔄 <span data-i18n="boyReturnBtn">ರಿಟರ್ನ್</span> (<span id="boyReturnCount">0</span>)</button>
@@ -331,7 +333,7 @@
 
           <div class="live-tracker-box" id="masterLiveRouteTracker">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <b data-i18n="scanBtn">📷 ಸ್ಕ್ಯಾನ್</b>
+              <b>🏷️ QR ಸ್ಕ್ಯಾನ್</b>
               <button type="button" class="btn btn-pickup-purple" style="width:auto; padding:6px 12px; font-size:0.76rem;" onclick="openQrScanner(null)" data-i18n="scanBtn">📷 ಸ್ಕ್ಯಾನ್</button>
             </div>
             <div id="managerIncomingBoyRequests" style="margin-top:6px;"></div>
@@ -399,7 +401,7 @@
           </div>
 
           <div id="tabHistory" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e0;">
-            <h2 data-i18n="historyHeading">📜 ಹಿಸ್ಟರಿ</h2>
+            <h2 data-i18n="historyHeading">📜 ಹಿಸ್ಟರಿ (Delivered / Cancelled / Returned)</h2>
             <div id="dboyHistoryList"></div>
           </div>
         </div>
@@ -439,16 +441,16 @@
         serverDownMsg: "ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಆಫ್ ಮಾಡಲಾಗಿದೆ.", permLockMsg: "⚠️ ಪರ್ಮಿಷನ್ ಬಾಕಿ ಇದೆ.",
         scanBtn: "📷 ಸ್ಕ್ಯಾನ್", statOrder: "ಆರ್ಡರ್", statReturn: "ರಿಟರ್ನ್",
         statComm: "ಕಮಿಷನ್", tabOrders: "ಆರ್ಡರ್", tabReturns: "ರಿಟರ್ನ್", tabTeam: "ಟೀಮ್", tabHistory: "ಹಿಸ್ಟರಿ",
-        tasksHeading: "📦 ಆರ್ಡರ್‌ಗಳು", masterFeedLabel: "🚚 ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್‌ಗಳು", returnsHeading: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್",
-        teamHeading: "👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್ (ID, ಕಮಿಷನ್, ಡೆಲಿವರಿ & ರಿಟರ್ನ್ ಚಾರ್ಜ್)", addBoyBtn: "+ ಬಾಯ್ ಸೇರಿಸಿ", historyHeading: "📜 ಹಿಸ್ಟರಿ", settleTitle: "💰 ಸೆಟ್ಲ್‌ಮೆಂಟ್",
+        tasksHeading: "📦 ಪ್ಯಾಕಿಂಗ್ ಆದ ಪಿಕಪ್ / ಡೆಲಿವರಿ ಆರ್ಡರ್‌ಗಳು", masterFeedLabel: "🚚 ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್‌ಗಳು", returnsHeading: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್",
+        teamHeading: "👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್ (ID, ಕಮಿಷನ್, ಡೆಲಿವರಿ & ರಿಟರ್ನ್ ಚಾರ್ಜ್)", addBoyBtn: "+ ಬಾಯ್ ಸೇರಿಸಿ", historyHeading: "📜 ಹಿಸ್ಟರಿ (Delivered / Cancelled / Returned)", settleTitle: "💰 ಸೆಟ್ಲ್‌ಮೆಂಟ್",
         dueLabel: "ಬಾಕಿ", settleReqBtn: "💸 ಸೆಟ್ಲ್ ರಿಕ್ವೆಸ್ಟ್", notFoundMsg: "ಖಾತೆ ಸಿಕ್ಕಿಲ್ಲ.", enter4Digit: "4-ಅಂಕಿ ID ಹಾಕಿ.",
-        pickupOkMsg: "✅ ಪಿಕಪ್ ಆಗಿದೆ ಕನ್ಫರ್ಮ್! (ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ)", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಆಟೋಮೆಟಿಕ್ ಬಾಯ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!",
+        pickupOkMsg: "✅ ಪಿಕಪ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ (ಹಬ್‌ನಲ್ಲಿದೆ)", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!",
         confirmRelogin: "ಮರು ಲಾಗಿನ್ ಮಾಡಬೇಕೇ?", confirmDelete: "ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?", noHubMsg: "❌ ಹಬ್ ಸಿಕ್ಕಿಲ್ಲ.",
-        pickupAlertBanner: "🔔 ಅಂಗಡಿ ಪಿಕಪ್ ಇದೆ — ಪಿಕಪ್ ಮಾಡಿ!", optLocalDelivery: "🏠 ಲೋಕಲ್ ಡೆಲಿವರಿ", optNextHub: "🔁 ಮುಂದಿನ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ",
+        pickupAlertBanner: "🔔 ಅಂಗಡಿ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಪಿಕಪ್ ಮಾಡಿ!", optLocalDelivery: "🏠 ಲೋಕಲ್ ಡೆಲಿವರಿ", optNextHub: "🔁 ಮುಂದಿನ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ",
         boyOrdersBtn: "ಹೊಸ ಆರ್ಡರ್", boyReturnBtn: "ರಿಟರ್ನ್", boyPaymentBtn: "ಪೇಮೆಂಟ್", boyCommBtn: "ಕಮಿಷನ್",
         reqSentWaitManager: "⏳ ಬಾಯ್/ಮ್ಯಾನೇಜರ್ OK ಮಾಡಿದ ತಕ್ಷಣ ₹0 ಆಗುತ್ತದೆ.",
         tomorrowBtn: "📅 ನಾಳೆ ಡೆಲಿವರಿ", tomorrowTag: "📅 ನಾಳೆ ಡೆಲಿವರಿ (ಬ್ಲಾಕ್)", dueTodayTag: "🔔 ಡೆಲಿವರಿ ಇದೆ — ಡೆಲಿವರಿ ಕೊಡಿ!",
-        cancelBtn: "❌ ಕ್ಯಾನ್ಸಲ್", cancelledOkMsg: "🚫 OTP ಪರಿಶೀಲಿಸಿ ಆರ್ಡರ್ ಸಂಪೂರ್ಣ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ!",
+        cancelBtn: "❌ ಕ್ಯಾನ್ಸಲ್", cancelledOkMsg: "🚫 OTP ಪರಿಶೀಲಿಸಿ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ!",
         dutyOnBtn: "🟢 ಡ್ಯೂಟಿ ಆನ್", dutyOffBtn: "🔴 ಡ್ಯೂಟಿ ಆಫ್", managerIdLabel: "ಮ್ಯಾನೇಜರ್ ಐಡಿ", boyIdLabel: "ಡೆಲಿವರಿ ಬಾಯ್ ಐಡಿ"
       },
       en: {
@@ -465,12 +467,12 @@
         serverDownMsg: "Disabled by Master Panel.", permLockMsg: "⚠️ Permission pending.",
         scanBtn: "📷 Scan", statOrder: "Orders", statReturn: "Return",
         statComm: "Commission", tabOrders: "Orders", tabReturns: "Return", tabTeam: "Team", tabHistory: "History",
-        tasksHeading: "📦 Orders", masterFeedLabel: "🚚 Local Delivery Boys", returnsHeading: "🔄 Return Pickup",
+        tasksHeading: "📦 Packed Pickup / Delivery Orders", masterFeedLabel: "🚚 Local Delivery Boys", returnsHeading: "🔄 Return Pickup",
         teamHeading: "👥 Taluk Hub Team", addBoyBtn: "+ Add Boy", historyHeading: "📜 History", settleTitle: "💰 Settlement",
         dueLabel: "Due", settleReqBtn: "💸 Request Settle", notFoundMsg: "Not found.", enter4Digit: "Enter 4-digit ID.",
-        pickupOkMsg: "✅ Pickup Confirmed! (Synced to Shop Owner)", invalidOtpMsg: "❌ Invalid OTP!", sentOkMsg: "✅ Sent automatically to boy!",
+        pickupOkMsg: "✅ Pickup Confirmed (At Hub)", invalidOtpMsg: "❌ Invalid OTP!", sentOkMsg: "✅ Sent to Local Delivery Boy!",
         confirmRelogin: "Re-login now?", confirmDelete: "Delete?", noHubMsg: "❌ No hub found.",
-        pickupAlertBanner: "🔔 Shop Pickup Available — Please Pickup!", optLocalDelivery: "🏠 Local Delivery", optNextHub: "🔁 Send to Next Taluk Hub",
+        pickupAlertBanner: "🔔 Shop Packed — Please Pickup!", optLocalDelivery: "🏠 Local Delivery", optNextHub: "🔁 Send to Next Taluk Hub",
         boyOrdersBtn: "New Orders", boyReturnBtn: "Return", boyPaymentBtn: "Payment", boyCommBtn: "Commission",
         reqSentWaitManager: "⏳ Becomes ₹0 once confirmed.",
         tomorrowBtn: "📅 Tomorrow", tomorrowTag: "📅 Tomorrow Delivery (Blocked)", dueTodayTag: "🔔 Delivery Due Today!",
@@ -491,12 +493,12 @@
         serverDownMsg: "मास्टर पैनल से बंद है।", permLockMsg: "⚠️ अनुमति लंबित है।",
         scanBtn: "📷 स्कैन", statOrder: "ऑर्डर", statReturn: "रिटर्न",
         statComm: "कमीशन", tabOrders: "ऑर्डर", tabReturns: "रिटर्न", tabTeam: "टीम", tabHistory: "हिस्ट्री",
-        tasksHeading: "📦 ऑर्डर", masterFeedLabel: "🚚 लोकल डिलीवरी बॉय", returnsHeading: "🔄 रिटर्न पिकअप",
+        tasksHeading: "📦 पैक्ड ऑर्डर", masterFeedLabel: "🚚 लोकल डिलीवरी बॉय", returnsHeading: "🔄 रिटर्न पिकअप",
         teamHeading: "👥 टीम", addBoyBtn: "+ बॉय जोड़ें", historyHeading: "📜 हिस्ट्री", settleTitle: "💰 सेटलमेंट",
         dueLabel: "बकाया", settleReqBtn: "💸 सेट अनुरोध", notFoundMsg: "नहीं मिला।", enter4Digit: "4-अंक ID डालें।",
-        pickupOkMsg: "✅ पिकअप कन्फर्म! (दुकान मालिक को अपडेट भेजा गया)", invalidOtpMsg: "❌ गलत OTP!", sentOkMsg: "✅ बॉय को भेजा गया!",
+        pickupOkMsg: "✅ पिकअप कन्फर्म (हब में)", invalidOtpMsg: "❌ गलत OTP!", sentOkMsg: "✅ बॉय को भेजा गया!",
         confirmRelogin: "री-लॉगिन करें?", confirmDelete: "हटाएं?", noHubMsg: "❌ हब नहीं मिला।",
-        pickupAlertBanner: "🔔 दुकान पिकअप उपलब्ध — कृपया पिकअप करें!", optLocalDelivery: "🏠 लोकल डिलीवरी", optNextHub: "🔁 अगले तालुका हब भेजें",
+        pickupAlertBanner: "🔔 दुकान पैकिंग तैयार — पिकअप करें!", optLocalDelivery: "🏠 लोकल डिलीवरी", optNextHub: "🔁 अगले तालुका हब भेजें",
         boyOrdersBtn: "नए ऑर्डर", boyReturnBtn: "रिटर्न", boyPaymentBtn: "पेमेंट", boyCommBtn: "कमीशन",
         reqSentWaitManager: "⏳ कन्फर्म होते ही ₹0 होगा।",
         tomorrowBtn: "📅 कल डिलीवरी", tomorrowTag: "📅 कल डिलीवरी (ब्लॉक)", dueTodayTag: "🔔 आज डिलीवरी दें!",
@@ -508,6 +510,12 @@
     let currentLang = localStorage.getItem('poom_hub_lang') || 'kn';
     let loginRoleChoice = localStorage.getItem('poom_login_role') || 'TALUK_FRANCHISE';
     function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.kn[key] || key; }
+
+    function sanitizeRateAmount(val, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n < 0 || n > 5000) return Number(fallback);
+      return n;
+    }
 
     function getLocalDateKey(offsetDays = 0) {
       const d = new Date();
@@ -666,8 +674,15 @@
       if (!dboy?.id) return;
       const nextDuty = !(dboy.dutyOn !== false);
       dboy.dutyOn = nextDuty;
-      await window.setDoc(window.doc(window.db, "delivery_boys", String(dboy.id)), { dutyOn: nextDuty }, { merge: true }).catch(() => {});
+      const updatePayload = { dutyOn: nextDuty };
+      if (nextDuty && !dboy.morningDutyStartTime) {
+        const nowStr = formatDateTimeNow();
+        dboy.morningDutyStartTime = nowStr;
+        updatePayload.morningDutyStartTime = nowStr;
+      }
+      await window.setDoc(window.doc(window.db, "delivery_boys", String(dboy.id)), updatePayload, { merge: true }).catch(() => {});
       renderDutyButton();
+      renderBoyDedicatedView();
     }
     function renderDutyButton() {
       const btn = document.getElementById('dutyToggleBtn');
@@ -675,6 +690,13 @@
       const isOn = dboy.dutyOn !== false;
       btn.className = `duty-toggle-btn ${isOn ? 'on' : 'off'}`;
       btn.textContent = isOn ? t('dutyOnBtn') : t('dutyOffBtn');
+    }
+
+    function isShopReadyForHubPickup(o) {
+      if (o.pickupCompleted || o.pickupOtpVerified || o.isPickedUp) return true;
+      const st = String(o.status || '').toUpperCase();
+      if (['STEP_1', 'NEW', 'PENDING_SHOP_CONFIRM', 'AWAITING_SHOP_CONFIRM'].includes(st)) return false;
+      return Boolean(o.shopConfirmed || o.isConfirmed || o.isPacked || o.packed || o.readyForPickup || ['STEP_2', 'STEP_3', 'CONFIRMED', 'PACKED', 'READY_FOR_PICKUP', 'PICKUP_REQUESTED', 'OUT_FOR_DELIVERY', 'IN_TRANSIT_TO_TALUK'].includes(st));
     }
 
     function isLinkedLocalDeliveryBoy(boyObj) {
@@ -700,8 +722,8 @@
       const cancelled = allBoyOrders.filter(o => isCancelledOrder(o));
       const pending = allBoyOrders.filter(o => !isCancelledOrder(o) && !['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status) && !returns.includes(o));
 
-      const delRate = Number(boyObj.customRate ?? boyObj.deliveryCharge ?? deliveryChargeRate ?? 30);
-      const retRate = Number(boyObj.customReturnRate ?? boyObj.returnCharge ?? returnChargeRate ?? 20);
+      const delRate = sanitizeRateAmount(boyObj.customRate ?? boyObj.deliveryCharge, deliveryChargeRate || 30);
+      const retRate = sanitizeRateAmount(boyObj.customReturnRate ?? boyObj.returnCharge, returnChargeRate || 20);
 
       let cod = 0;
       delivered.forEach(o => {
@@ -716,12 +738,19 @@
         payable = Math.max(0, payable - Number(payout.clearedCommAmt || payout.clearedUpToAmt || 0));
       }
 
+      const earliestDispatch = allBoyOrders
+        .map(o => o.dispatchedAtMs || o.pickedUpAtMs || 0)
+        .filter(ms => ms > 0)
+        .sort((a, b) => a - b)[0];
+      const morningStart = boyObj.morningDutyStartTime || (earliestDispatch ? new Date(earliestDispatch).toLocaleTimeString('kn-IN', { hour: '2-digit', minute: '2-digit' }) : '—');
+
       return {
+        assignedCount: allBoyOrders.length,
         deliveredCount: delivered.length,
         returnCount: returns.length,
         pendingCount: pending.length,
         cancelledCount: cancelled.length,
-        delRate, retRate, cod, commission, payable
+        delRate, retRate, cod, commission, payable, morningStart
       };
     }
 
@@ -733,7 +762,7 @@
         totDel += s.deliveredCount; totPen += s.pendingCount; totCan += s.cancelledCount; totRet += s.returnCount;
         totComm += s.payable; totCod += s.cod;
         return `<div class="team-card" style="margin-bottom:6px;">
-          <b>${b.name} (ID: ${b.id})</b><br>
+          <b>${b.name} (ID: ${b.id})</b> • 🌅 ${s.morningStart}<br>
           ✅ Del: <b>${s.deliveredCount}</b> | ⏳ Pending: <b>${s.pendingCount}</b> | ❌ Cancel: <b>${s.cancelledCount}</b> | 🔄 Return: <b>${s.returnCount}</b><br>
           🏆 Comm: <b>₹${s.payable}</b> | 💰 COD: <b>₹${s.cod}</b>
         </div>`;
@@ -753,8 +782,8 @@
     function closeTodaySummaryModal() { document.getElementById('todaySummaryModal').style.display = 'none'; }
 
     async function saveBoyCharges(boyId) {
-      const delVal = Number(document.getElementById(`editDelRate_${boyId}`)?.value || 0);
-      const retVal = Number(document.getElementById(`editRetRate_${boyId}`)?.value || 0);
+      const delVal = sanitizeRateAmount(document.getElementById(`editDelRate_${boyId}`)?.value, 30);
+      const retVal = sanitizeRateAmount(document.getElementById(`editRetRate_${boyId}`)?.value, 20);
       await window.setDoc(window.doc(window.db, "delivery_boys", String(boyId)), {
         customRate: delVal, deliveryCharge: delVal,
         customReturnRate: retVal, returnCharge: retVal
@@ -769,7 +798,7 @@
     function isTomorrowScheduled(o) { return Boolean(o.tomorrowDelivery && o.scheduledForDate && String(o.scheduledForDate) > getLocalDateKey(0)); }
 
     function isPickupSentToMeByMaster(orderObj, boyObj) {
-      if (!boyObj?.id) return false;
+      if (!boyObj?.id || !isShopReadyForHubPickup(orderObj)) return false;
       const myId = String(boyObj.id).trim();
       const req = Boolean(orderObj.masterDispatchedToPickup || orderObj.pickupSentToHub || String(orderObj.pickupStatus || '').toUpperCase().includes('REQUESTED'));
       if (!req) return false;
@@ -780,6 +809,7 @@
 
     function isOrderSentToMeByMaster(orderObj, boyObj) {
       if (!boyObj?.id) return false;
+      if (!isShopReadyForHubPickup(orderObj) && boyObj.role === 'TALUK_FRANCHISE') return false;
       const myId = String(boyObj.id).trim();
       if (orderObj.legStage === 'IN_TRANSIT_TO_TALUK' && String(orderObj.deliveryBoyId || '') !== myId) return false;
       if (orderObj.relayedOutByHubId && String(orderObj.relayedOutByHubId) === myId && String(orderObj.currentHubId || '') !== myId) return false;
@@ -812,12 +842,12 @@
     function buildQrDataUrl(text) { return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(String(text || 'POOM-ORDER'))}`; }
     function openBagQrLabelModal(docId, orderId, custName, custVillage, custTaluk, custDistrict, custPin, hubPin, hubName, hubPhone, hubId) {
       const qty = getBagCount(docId, 1); const bagId = `BAG-${orderId || docId}`;
-      document.getElementById('qrLabelImg').src = buildQrDataUrl(`POOM_SHOPPING:${bagId}:QTY=${qty}:CUST_PIN=${custPin || ''}:HUB_ID=${hubId || ''}`);
-      document.getElementById('qrLabelMeta').innerHTML = `<b>Bag ID:</b> ${bagId} | <b>Items:</b> ${qty}<br><b>Customer:</b> ${custName} (${custVillage})<br><b>Taluk/Dist:</b> ${formatBilingualPlace(custTaluk, custDistrict)}<br><b>Cust PIN:</b> ${custPin} | <b>Hub PIN:</b> ${hubPin}<br><b>Hub Mgr:</b> ${hubName} (${hubId}) • 📞 ${hubPhone}`;
+      document.getElementById('qrLabelImg').src = buildQrDataUrl(`POOM:${bagId}:Q${qty}:P${custPin || ''}:H${hubId || ''}`);
+      document.getElementById('qrLabelMeta').innerHTML = `<b>${bagId}</b> • Qty: ${qty}<br>${custName} (${custTaluk}, PIN ${custPin || '-'})<br>Hub: ${hubName || dboy?.name || ''} (${hubId || dboy?.id || ''})`;
       document.getElementById('qrLabelModal').style.display = 'flex';
     }
     function closeQrLabelModal() { document.getElementById('qrLabelModal').style.display = 'none'; }
-    function printQrLabel() { const w = window.open('', '_blank'); if (!w) return showAppPopup('Popup blocked'); w.document.write(`<html><body style="text-align:center;font-family:sans-serif;padding:12px;"><img src="${document.getElementById('qrLabelImg').src}" style="width:200px;"><div style="text-align:left;max-width:320px;margin:10px auto;">${document.getElementById('qrLabelMeta').innerHTML}</div><script>window.onload=()=>window.print();<\/script></body></html>`); w.document.close(); }
+    function printQrLabel() { const w = window.open('', '_blank'); if (!w) return showAppPopup('Popup blocked'); w.document.write(`<html><body style="text-align:center;font-family:sans-serif;padding:12px;"><img src="${document.getElementById('qrLabelImg').src}" style="width:190px;"><div style="text-align:left;max-width:300px;margin:10px auto;">${document.getElementById('qrLabelMeta').innerHTML}</div><script>window.onload=()=>window.print();<\/script></body></html>`); w.document.close(); }
 
     async function openQrScanner(targetDocId) {
       activeScanTargetDocId = targetDocId || null; document.getElementById('manualScanCodeInput').value = ''; document.getElementById('qrScannerModal').style.display = 'flex';
@@ -904,10 +934,10 @@
       window.onSnapshot(window.doc(window.db, "settings", "delivery_charges"), (snap) => {
         if (snap.exists()) {
           const c = snap.data();
-          if (c.deliveryCharge !== undefined) deliveryChargeRate = Number(c.deliveryCharge);
-          if (c.returnCharge !== undefined) returnChargeRate = Number(c.returnCharge);
-          if (c.dboyCommissionPercent !== undefined) dboyCommissionPercent = Number(c.dboyCommissionPercent);
-          if (c.maxCodLimit !== undefined) maxCodLimit = Number(c.maxCodLimit);
+          if (c.deliveryCharge !== undefined) deliveryChargeRate = sanitizeRateAmount(c.deliveryCharge, 30);
+          if (c.returnCharge !== undefined) returnChargeRate = sanitizeRateAmount(c.returnCharge, 20);
+          if (c.dboyCommissionPercent !== undefined) dboyCommissionPercent = Number(c.dboyCommissionPercent) || 0;
+          if (c.maxCodLimit !== undefined) maxCodLimit = Number(c.maxCodLimit) || 5000;
           updateRateBanner();
         }
       });
@@ -1024,6 +1054,7 @@
       dboy = {
         id, role: roleVal,
         dutyOn: true,
+        morningDutyStartTime: formatDateTimeNow(),
         localDeliveryAdded: roleVal === 'DELIVERY_BOY',
         name: document.getElementById('dboyName').value.trim(),
         fatherName: document.getElementById('dboyFatherName').value.trim(),
@@ -1138,6 +1169,14 @@
       const banner = document.getElementById('boyChargesBanner');
       if (banner) banner.innerHTML = `<span>🚚 Delivery Charge: <b>₹${stats.delRate}</b></span><span>🔄 Return Charge: <b>₹${stats.retRate}</b></span>`;
 
+      const diaryEl = document.getElementById('boyDailyDiaryCard');
+      if (diaryEl) {
+        diaryEl.innerHTML = `
+          <b>📒 ಇವತ್ತಿನ ಡೈರಿ</b> • 🌅 ಹೊರಟ ಸಮಯ: <b>${stats.morningStart}</b><br>
+          ಒಟ್ಟು: <b>${stats.assignedCount}</b> | ⏳ ಪೆಂಡಿಂಗ್: <b>${stats.pendingCount}</b> | ✅ ಡೆಲಿವರಿ: <b>${stats.deliveredCount}</b> | ❌ ಕ್ಯಾನ್ಸಲ್: <b>${stats.cancelledCount}</b> | 🔄 ರಿಟರ್ನ್: <b>${stats.returnCount}</b>
+        `;
+      }
+
       const myOrders = latestOrdersSnapshot.filter(o => {
         if (isCancelledOrder(o)) return false;
         const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
@@ -1148,6 +1187,10 @@
         const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         return isActiveReturn && (String(o.returnDboyId) === String(dboy.id) || String(o.assignedDboyId) === String(dboy.id));
       });
+      const myDoneOrders = latestOrdersSnapshot.filter(o =>
+        (String(o.assignedDboyId) === String(dboy.id) || String(o.deliveryBoyId) === String(dboy.id) || String(o.deliveredByDboyId) === String(dboy.id)) &&
+        (isCancelledOrder(o) || ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status))
+      );
 
       const pendingReq = boyPaymentRequests.find(r => r.status === 'PENDING');
       const managerOkReq = boyPaymentRequests.find(r => r.status === 'PENDING_BOY_OK');
@@ -1157,7 +1200,13 @@
       document.getElementById('boyPaymentAmt').innerText = `₹${stats.payable}`;
       document.getElementById('boyCommAmt').innerText = `₹${stats.payable}`;
 
-      document.getElementById('boySectionOrders').innerHTML = myOrders.length ? myOrders.map(o => {
+      const doneListHtml = myDoneOrders.length ? `
+        <div style="margin-top:10px; border-top:2px solid #4caf50; padding-top:8px;">
+          <div style="font-size:0.78rem; font-weight:800; color:#1b5e20; margin-bottom:6px;">✅ ಮುಗಿದ / ಕ್ಯಾನ್ಸಲ್ ಆರ್ಡರ್‌ಗಳು (${myDoneOrders.length})</div>
+          ${myDoneOrders.map(o => `<div class="order-item" style="border-left-color:${isCancelledOrder(o) ? 'var(--danger)' : 'var(--success)'};"><b>${o.productName || ''}</b> (${o.orderId || ''}) • <b>${o.status}</b> ${o.deliveredDateLabel ? `(${o.deliveredDateLabel})` : ''}</div>`).join('')}
+        </div>` : '';
+
+      document.getElementById('boySectionOrders').innerHTML = (myOrders.length ? myOrders.map(o => {
         const expectedCancelOtp = o.cancelOtp || o.customerCancelOtp || '';
         const isPickupDone = Boolean(o.pickupCompleted || o.pickupOtpVerified || o.isPickedUp);
         const isTomorrow = isTomorrowScheduled(o);
@@ -1172,7 +1221,7 @@
             <div class="otp-row"><input type="tel" maxlength="4" id="boyCancelOtp_${o.docId}" placeholder="Customer Cancel OTP" class="otp-input"><button class="btn btn-danger" style="width:auto; padding:8px 10px; font-size:0.76rem;" onclick="cancelOrderWithOtp('${o.docId}','${expectedCancelOtp}')">${t('cancelBtn')}</button></div>
             <div style="display:flex; gap:6px; margin-top:6px;"><button type="button" class="btn-tomorrow" onclick="markOrderForTomorrow('${o.docId}')">${t('tomorrowBtn')}</button></div>
           </div>`;
-      }).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
+      }).join('') : '<p style="font-size:0.8rem; color:#777;">ಪೆಂಡಿಂಗ್ ಆರ್ಡರ್ ಇಲ್ಲ.</p>') + doneListHtml;
 
       document.getElementById('boySectionReturns').innerHTML = myReturns.length ? myReturns.map(o => `<div class="order-item" style="border-left-color:var(--danger);"><b>${o.productName || ''}</b> (${o.orderId || ''})${renderShopBoxForBoy(o)}${renderCustomerCard(o)}<div class="otp-row"><input type="tel" maxlength="4" id="boyRetOtp_${o.docId}" placeholder="Shop Return OTP" class="otp-input"><button class="btn-deliver" onclick="verifyReturnShopDelivery('${o.docId}','${o.returnDeliveryOtp || o.returnOtp || ''}')">✔ ರಿಟರ್ನ್ OK</button></div></div>`).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
 
@@ -1239,11 +1288,11 @@
       const talukVal = document.getElementById('newBoyTaluk').value.trim() || dboy.taluk;
       const distVal = document.getElementById('newBoyDistrict').value.trim() || dboy.district;
       const [tTri, dTri] = await Promise.all([getTriScriptText(talukVal), getTriScriptText(distVal)]);
-      const delRate = Number(document.getElementById('newBoyRate').value || deliveryChargeRate || 30);
-      const retRate = Number(document.getElementById('newBoyReturnRate').value || returnChargeRate || 20);
+      const delRate = sanitizeRateAmount(document.getElementById('newBoyRate').value, deliveryChargeRate || 30);
+      const retRate = sanitizeRateAmount(document.getElementById('newBoyReturnRate').value, returnChargeRate || 20);
       await window.setDoc(window.doc(window.db, "delivery_boys", id), {
         id, role: 'DELIVERY_BOY', hubLeaderId: dboy.id,
-        localDeliveryAdded: true, isLocalDelivery: true, addedByHub: true, dutyOn: true,
+        localDeliveryAdded: true, isLocalDelivery: true, addedByHub: true, dutyOn: true, morningDutyStartTime: formatDateTimeNow(),
         name: document.getElementById('newBoyName').value.trim(), phone: document.getElementById('newBoyPhone').value.trim(),
         fatherName: document.getElementById('newBoyFather').value.trim(), district: distVal, districtTri: dTri, taluk: talukVal, talukTri: tTri, assignedTaluk: talukVal,
         village: document.getElementById('newBoyVillage').value.trim(), upiId: document.getElementById('newBoyUpi').value.trim(),
@@ -1268,7 +1317,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
               <div onclick="selectBoyAndOpenOrders('${bid}','${(b.name || '').replace(/'/g, '')}')" style="cursor:pointer; flex:1;">
                 <b>${b.name}</b> • <span style="background:#fff; color:#1565c0; padding:1px 6px; border-radius:4px; font-weight:800;">ID: ${bid}</span><br>
-                <span style="font-size:0.72rem;">${formatBilingualPlace(b.taluk, b.district)} • ${b.phone}</span>
+                <span style="font-size:0.72rem;">${formatBilingualPlace(b.taluk, b.district)} • ${b.phone} • 🌅 ${s.morningStart}</span>
               </div>
               <button type="button" class="btn btn-danger" style="width:auto; padding:5px 8px; font-size:0.7rem;" onclick="deleteTeamBoyFull('${bid}','${(b.name || '').replace(/'/g, '')}')">🗑️</button>
             </div>
@@ -1318,10 +1367,10 @@
             if (sentToMe || returnSentToMe) {
               history.push(o);
               if (o.status === 'DELIVERED' && !o.paymentSettled) {
-                delCount++; totalEarnings += Number(o.deliveryCharge ?? deliveryChargeRate ?? 0);
+                delCount++; totalEarnings += sanitizeRateAmount(o.deliveryCharge, deliveryChargeRate || 30);
                 if (!isOnlinePaidOrder(o) && !isExchangeOrder(o)) codInHand += Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
               }
-              if (o.status === 'RETURN_COMPLETED' && !o.paymentSettled) { retCount++; totalEarnings += Number(o.returnCharge ?? returnChargeRate ?? 0); }
+              if (o.status === 'RETURN_COMPLETED' && !o.paymentSettled) { retCount++; totalEarnings += sanitizeRateAmount(o.returnCharge, returnChargeRate || 20); }
             }
           } else if (sentToMe) { tasks.push(o); }
         });
@@ -1493,6 +1542,7 @@
         deliveryBoySent: true, outForDelivery: true, isOutForDeliveryToday: true,
         tomorrowDelivery: false, tomorrowBlocked: false,
         legStage: 'LOCAL_DELIVERY',
+        dispatchedAtMs: Date.now(),
         customerMapsUrl: cust.mapUrl,
         localDeliveryStatus: `${member?.name || boyId} (${dateStr})`,
         shopOwnerStatusNote: `🚚 ಡೆಲಿವರಿ ಬಾಯ್ ${member?.name || boyId} (📞 ${member?.phone || ''}) ಡೆಲಿವರಿಗೆ ಹೊರಟಿದ್ದಾರೆ`
@@ -1524,7 +1574,7 @@
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
       const dateStr = formatDateTimeNow(); const snap = await window.getDoc(window.doc(window.db, "orders", docId)); const cur = snap.exists() ? snap.data() : {};
       const lastHubId = String(dboy.id); const lastTaluk = dboy.taluk || cur.customer?.taluk || ''; const lastDistrict = dboy.district || cur.customer?.district || '';
-      const delCharge = Number(dboy.customRate ?? dboy.deliveryCharge ?? deliveryChargeRate ?? 30);
+      const delCharge = sanitizeRateAmount(dboy.customRate ?? dboy.deliveryCharge, deliveryChargeRate || 30);
       await window.updateDoc(window.doc(window.db, "orders", docId), {
         status: 'DELIVERED', isDelivered: true, deliverySuccess: true,
         outForDelivery: false, isOutForDeliveryToday: false,
@@ -1535,6 +1585,7 @@
         deliveredAtMs: Date.now(), deliveredDateLabel: dateStr,
         shopOwnerStatusNote: `🎉 ಗ್ರಾಹಕರಿಗೆ ಡೆಲಿವರಿ ಆಗಿದೆ (${dateStr})`
       });
+      showAppPopup(`✅ ಡೆಲಿವರಿ ಕನ್ಫರ್ಮ್ (${dateStr})`);
     }
 
     function renderReturnTasks(returnTasks) {
@@ -1547,7 +1598,7 @@
       const v = (inputEl?.value || '').trim();
       if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
       const dateStr = formatDateTimeNow();
-      const retCharge = Number(dboy.customReturnRate ?? dboy.returnCharge ?? returnChargeRate ?? 20);
+      const retCharge = sanitizeRateAmount(dboy.customReturnRate ?? dboy.returnCharge, returnChargeRate || 20);
       await window.updateDoc(window.doc(window.db, "orders", docId), {
         status: 'RETURN_COMPLETED', isReturnCompleted: true, shopReturnReceived: true,
         returnCharge: retCharge, returnCompletedAtMs: Date.now(), returnCompletedDateLabel: dateStr,
@@ -1557,7 +1608,7 @@
     function renderHistory(history) {
       const el = document.getElementById('dboyHistoryList');
       if (!history.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
-      el.innerHTML = history.map(o => `<div class="order-item" style="border-left-color:${isCancelledOrder(o) ? 'var(--danger)' : 'var(--success)'};"><b>${o.productName || ''}</b> • ${o.status} ${o.lastHubId ? `• Hub:${o.lastHubId} (${formatBilingualPlace(o.lastHubTaluk, o.lastHubDistrict)})` : ''}</div>`).join('');
+      el.innerHTML = history.map(o => `<div class="order-item" style="border-left-color:${isCancelledOrder(o) ? 'var(--danger)' : 'var(--success)'};"><b>${o.productName || ''}</b> • ${o.status} ${o.deliveredByDboyName ? `• By: ${o.deliveredByDboyName} (${o.deliveredByDboyId || ''})` : ''} ${o.deliveredDateLabel ? `• ${o.deliveredDateLabel}` : ''}</div>`).join('');
     }
   </script>
 </body>
