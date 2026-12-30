@@ -106,6 +106,7 @@
     .due-today-badge { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #66bb6a; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
     .pay-badge-cod { display: inline-block; background: #ffebee; color: #b71c1c; border: 1px solid #ef5350; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
     .pay-badge-online { display: inline-block; background: #e8f5e9; color: #1b5e20; border: 1px solid #4caf50; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
+    .ret-step-badge { display: inline-block; background: #fce4ec; color: #880e4f; border: 1px solid #f48fb1; padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-top: 4px; }
     .team-card { background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .team-card.selected-boy { border: 2px solid #1565c0; background: #bbdefb; }
     .boy-id-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
@@ -433,7 +434,7 @@
       <div style="background:#f9f9f9; border-radius:8px; padding:10px; text-align:left; margin-bottom:10px;">
         <div class="ledger-row"><span data-i18n="statComm">ಕಮಿಷನ್</span><b id="modalCommissionEarned" style="color:var(--success);">₹0</b></div>
         <div class="ledger-row"><span>COD</span><b id="modalCodCollected" style="color:#d32f2f;">₹0</b></div>
-        <div class="ledger-row" style="border-bottom:none;"><span data-i18n="dueLabel">ಬಾಕಿ</span><b id="modalNetPayToMaster" style="color:var(--primary);">₹0</b></div>
+        <div class="ledger-row" style="border-bottom:none;"><span data-i18n="dueLabel">ಮಾಸ್ಟರ್‌ಗೆ ಪಾವತಿ (COD − Comm)</span><b id="modalNetPayToMaster" style="color:var(--primary);">₹0</b></div>
       </div>
       <p id="paymentBreakdownText" style="font-size:0.75rem; margin-bottom:8px;"></p>
       <p id="companyUpiIdDisplay" style="font-weight:bold; margin-bottom:6px;">UPI: -</p>
@@ -461,7 +462,7 @@
         statOrder: "ಆರ್ಡರ್", statReturn: "ರಿಟರ್ನ್", statComm: "ಕಮಿಷನ್", tabOrders: "ಆರ್ಡರ್", tabReturns: "ರಿಟರ್ನ್", tabTeam: "ಟೀಮ್", tabHistory: "ಹಿಸ್ಟರಿ",
         tasksHeading: "📦 ಪ್ಯಾಕಿಂಗ್ ಆದ ಪಿಕಪ್ / ಡೆಲಿವರಿ ಆರ್ಡರ್‌ಗಳು", masterFeedLabel: "🚚 ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್‌ಗಳು", returnsHeading: "🔄 ರಿಟರ್ನ್ ಪಿಕಪ್",
         teamHeading: "👥 ತಾಲೂಕು ಹಬ್ ಟೀಮ್ (ID, ಕಮಿಷನ್, ಡೆಲಿವರಿ & ರಿಟರ್ನ್ ಚಾರ್ಜ್)", addBoyBtn: "+ ಬಾಯ್ ಸೇರಿಸಿ", historyHeading: "📜 ಹಿಸ್ಟರಿ (Delivered / Cancelled / Returned)",
-        settleTitle: "💰 ಸೆಟ್ಲ್‌ಮೆಂಟ್", dueLabel: "ಬಾಕಿ", settleReqBtn: "💸 ಸೆಟ್ಲ್ ರಿಕ್ವೆಸ್ಟ್", notFoundMsg: "ಖಾತೆ ಸಿಕ್ಕಿಲ್ಲ.", enter4Digit: "4-ಅಂಕಿ ID ಹಾಕಿ.",
+        settleTitle: "💰 ಸೆಟ್ಲ್‌ಮೆಂಟ್", dueLabel: "ಮಾಸ್ಟರ್‌ಗೆ ಪಾವತಿ (COD − Comm)", settleReqBtn: "💸 ಸೆಟ್ಲ್ ರಿಕ್ವೆಸ್ಟ್", notFoundMsg: "ಖಾತೆ ಸಿಕ್ಕಿಲ್ಲ.", enter4Digit: "4-ಅಂಕಿ ID ಹಾಕಿ.",
         pickupOkMsg: "✅ ಪಿಕಪ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ (ಹಬ್‌ನಲ್ಲಿದೆ)", invalidOtpMsg: "❌ ತಪ್ಪಾದ OTP!", sentOkMsg: "✅ ಲೋಕಲ್ ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!",
         confirmRelogin: "ಮರು ಲಾಗಿನ್ ಮಾಡಬೇಕೇ?", confirmDelete: "ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?", noHubMsg: "❌ ಹಬ್ ಸಿಕ್ಕಿಲ್ಲ.",
         pickupAlertBanner: "🔔 ಅಂಗಡಿ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಪಿಕಪ್ ಮಾಡಿ!", optLocalDelivery: "🏠 ಲೋಕಲ್ ಡೆಲಿವರಿ", optNextHub: "🔁 ಮುಂದಿನ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ",
@@ -472,7 +473,8 @@
         dutyOnBtn: "🟢 ಡ್ಯೂಟಿ ಆನ್", dutyOffBtn: "🔴 ಡ್ಯೂಟಿ ಆಫ್", managerIdLabel: "ಮ್ಯಾನೇಜರ್ ಐಡಿ", boyIdLabel: "ಡೆಲಿವರಿ ಬಾಯ್ ಐಡಿ",
         shopLabel: "ಅಂಗಡಿ", customerLabel: "ಗ್ರಾಹಕ", villageShort: "ಊರು", talukShort: "ತಾಲೂಕು", districtShort: "ಜಿಲ್ಲೆ", pinShort: "PIN",
         callShopBtn: "📞 ಅಂಗಡಿ ಕಾಲ್", mapShopBtn: "🗺️ ಅಂಗಡಿ ಮ್ಯಾಪ್", callCustBtn: "📞 ಕಸ್ಟಮರ್ ಕಾಲ್", mapCustBtn: "🗺️ GPS ರೋಡ್ ಮ್ಯಾಪ್",
-        onlinePaidTag: "✅ ONLINE PAID (ಹಣ ಪಡೆಯಬೇಡಿ)", codTag: "💵 COD (ಗ್ರಾಹಕರಿಂದ ಪಡೆಯಿರಿ)"
+        onlinePaidTag: "✅ ONLINE PAID (ಹಣ ಪಡೆಯಬೇಡಿ)", codTag: "💵 COD (ಗ್ರಾಹಕರಿಂದ ಪಡೆಯಿರಿ)",
+        retStep1Ok: "✅ ಗ್ರಾಹಕರಿಂದ ರಿಟರ್ನ್ ಪಿಕಪ್ ಆಗಿದೆ!", retStep2Ok: "✅ ಹಬ್‌ಗೆ ರಿಟರ್ನ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ!", retSentShopHub: "🔁 ಅಂಗಡಿಯ ಹಬ್‌ಗೆ ರಿಟರ್ನ್ ಕಳುಹಿಸಲಾಗಿದೆ!", retStep4Ok: "✅ ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ ರಿಟರ್ನ್ ತಲುಪಿದೆ!"
       },
       en: {
         brandTitle: "🚚 Poonam Delivery Partner App", headerTitle: "Poonam Delivery Partner App", headerSub: "Poonam Delivery Partner App",
@@ -490,7 +492,7 @@
         statOrder: "Orders", statReturn: "Return", statComm: "Commission", tabOrders: "Orders", tabReturns: "Return", tabTeam: "Team", tabHistory: "History",
         tasksHeading: "📦 Packed Pickup / Delivery Orders", masterFeedLabel: "🚚 Local Delivery Boys", returnsHeading: "🔄 Return Pickup",
         teamHeading: "👥 Taluk Hub Team", addBoyBtn: "+ Add Boy", historyHeading: "📜 History",
-        settleTitle: "💰 Settlement", dueLabel: "Due", settleReqBtn: "💸 Request Settle", notFoundMsg: "Not found.", enter4Digit: "Enter 4-digit ID.",
+        settleTitle: "💰 Settlement", dueLabel: "Pay to Master (COD − Comm)", settleReqBtn: "💸 Request Settle", notFoundMsg: "Not found.", enter4Digit: "Enter 4-digit ID.",
         pickupOkMsg: "✅ Pickup Confirmed (At Hub)", invalidOtpMsg: "❌ Invalid OTP!", sentOkMsg: "✅ Sent to Local Delivery Boy!",
         confirmRelogin: "Re-login now?", confirmDelete: "Delete?", noHubMsg: "❌ No hub found.",
         pickupAlertBanner: "🔔 Shop Packed — Please Pickup!", optLocalDelivery: "🏠 Local Delivery", optNextHub: "🔁 Send to Next Taluk Hub",
@@ -501,7 +503,8 @@
         dutyOnBtn: "🟢 Duty ON", dutyOffBtn: "🔴 Duty OFF", managerIdLabel: "Manager ID", boyIdLabel: "Delivery Boy ID",
         shopLabel: "Shop", customerLabel: "Customer", villageShort: "Village", talukShort: "Taluk", districtShort: "District", pinShort: "PIN",
         callShopBtn: "📞 Call Shop", mapShopBtn: "🗺️ Shop Map", callCustBtn: "📞 Call Customer", mapCustBtn: "🗺️ GPS Route Map",
-        onlinePaidTag: "✅ ONLINE PAID (Do Not Collect)", codTag: "💵 COD (Collect from Customer)"
+        onlinePaidTag: "✅ ONLINE PAID (Do Not Collect)", codTag: "💵 COD (Collect from Customer)",
+        retStep1Ok: "✅ Return picked up from customer!", retStep2Ok: "✅ Return received at Hub!", retSentShopHub: "🔁 Return sent to Shop Hub!", retStep4Ok: "✅ Return delivered to Shop!"
       },
       hi: {
         brandTitle: "🚚 पूनम डिलीवरी पार्टनर ऐप", headerTitle: "पूनम डिलीवरी पार्टनर ऐप", headerSub: "Poonam Delivery Partner App",
@@ -519,7 +522,7 @@
         statOrder: "ऑर्डर", statReturn: "रिटर्न", statComm: "कमीशन", tabOrders: "ऑर्डर", tabReturns: "रिटर्न", tabTeam: "टीम", tabHistory: "हिस्ट्री",
         tasksHeading: "📦 पैक्ड ऑर्डर", masterFeedLabel: "🚚 लोकल डिलीवरी बॉय", returnsHeading: "🔄 रिटर्न पिकअप",
         teamHeading: "👥 टीम", addBoyBtn: "+ बॉय जोड़ें", historyHeading: "📜 हिस्ट्री",
-        settleTitle: "💰 सेटलमेंट", dueLabel: "बकाया", settleReqBtn: "💸 सेट अनुरोध", notFoundMsg: "नहीं मिला।", enter4Digit: "4-अंक ID डालें।",
+        settleTitle: "💰 सेटलमेंट", dueLabel: "मास्टर को भुगतान (COD − Comm)", settleReqBtn: "💸 सेट अनुरोध", notFoundMsg: "नहीं मिला।", enter4Digit: "4-अंक ID डालें।",
         pickupOkMsg: "✅ पिकअप कन्फर्म (हब में)", invalidOtpMsg: "❌ गलत OTP!", sentOkMsg: "✅ बॉय को भेजा गया!",
         confirmRelogin: "री-लॉगिन करें?", confirmDelete: "हटाएं?", noHubMsg: "❌ हब नहीं मिला।",
         pickupAlertBanner: "🔔 दुकान पैकिंग तैयार — पिकअप करें!", optLocalDelivery: "🏠 लोकल डिलीवरी", optNextHub: "🔁 अगले तालुका हब भेजें",
@@ -530,7 +533,8 @@
         dutyOnBtn: "🟢 ड्यूटी ऑन", dutyOffBtn: "🔴 ड्यूटी ऑफ", managerIdLabel: "मैनेजर ID", boyIdLabel: "डिलीवरी बॉय ID",
         shopLabel: "दुकान", customerLabel: "ग्राहक", villageShort: "गाँव", talukShort: "तालुका", districtShort: "ज़िला", pinShort: "PIN",
         callShopBtn: "📞 दुकान कॉल", mapShopBtn: "🗺️ दुकान मैप", callCustBtn: "📞 ग्राहक कॉल", mapCustBtn: "🗺️ GPS मैप",
-        onlinePaidTag: "✅ ONLINE PAID (पैसे न लें)", codTag: "💵 COD (ग्राहक से लें)"
+        onlinePaidTag: "✅ ONLINE PAID (पैसे न लें)", codTag: "💵 COD (ग्राहक से लें)",
+        retStep1Ok: "✅ ग्राहक से रिटर्न पिकअप हुआ!", retStep2Ok: "✅ हब में रिटर्न प्राप्त!", retSentShopHub: "🔁 दुकान के हब भेजा गया!", retStep4Ok: "✅ दुकानदार को रिटर्न दिया गया!"
       }
     };
 
@@ -783,35 +787,36 @@
       return true;
     }
 
+    // Safe Ledger: Only count orders AFTER payout.clearedAtMs
     function getBoyStats(boyObj) {
       const bid = String(boyObj.id);
+      const payout = hubBoyPayouts[bid];
+      const clearedAtMs = (payout && payout.status === 'PAID_OK') ? Number(payout.clearedAtMs || 0) : 0;
+
       const allBoyOrders = latestOrdersSnapshot.filter(o =>
         String(o.assignedDboyId) === bid ||
         String(o.deliveryBoyId) === bid ||
         String(o.deliveredByDboyId) === bid ||
         String(o.returnDboyId) === bid
       );
-      const delivered = allBoyOrders.filter(o => !isCancelledOrder(o) && o.status === 'DELIVERED');
-      const returns = allBoyOrders.filter(o => !isCancelledOrder(o) && (o.status === 'RETURN_COMPLETED' || o.isReturned || o.isReturnRequested || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED'].includes(o.status)));
+
+      const deliveredAll = allBoyOrders.filter(o => !isCancelledOrder(o) && o.status === 'DELIVERED');
+      const returnsAll = allBoyOrders.filter(o => !isCancelledOrder(o) && (o.status === 'RETURN_COMPLETED' || o.isReturned || o.isReturnRequested || ['RETURN_REQUESTED', 'RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB', 'RETURNED', 'EXCHANGE_REQUESTED'].includes(o.status)));
       const cancelled = allBoyOrders.filter(o => isCancelledOrder(o));
-      const pending = allBoyOrders.filter(o => !isCancelledOrder(o) && !['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status) && !returns.includes(o));
+      const pending = allBoyOrders.filter(o => !isCancelledOrder(o) && !['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status) && !returnsAll.includes(o));
+
+      const unsettledDelivered = deliveredAll.filter(o => !o.paymentSettled && Number(o.deliveredAtMs || 0) > clearedAtMs);
+      const unsettledReturns = returnsAll.filter(o => o.status === 'RETURN_COMPLETED' && !o.paymentSettled && Number(o.returnCompletedAtMs || 0) > clearedAtMs);
 
       const delRate = sanitizeRateAmount(boyObj.customRate ?? boyObj.deliveryCharge, deliveryChargeRate || 30);
       const retRate = sanitizeRateAmount(boyObj.customReturnRate ?? boyObj.returnCharge, returnChargeRate || 20);
 
       let cod = 0;
-      delivered.forEach(o => {
+      unsettledDelivered.forEach(o => {
         if (!isOnlinePaidOrder(o) && !isExchangeOrder(o)) cod += Number(o.totalPrice || o.basePrice || o.itemPrice || 0);
       });
 
-      const commission = (delivered.length * delRate) + (returns.length * retRate);
-      let payable = commission;
-      const payout = hubBoyPayouts[bid];
-      if (payout && payout.status === 'PAID_OK') {
-        cod = Math.max(0, cod - Number(payout.clearedCodAmt || 0));
-        payable = Math.max(0, payable - Number(payout.clearedCommAmt || payout.clearedUpToAmt || 0));
-      }
-
+      const commission = (unsettledDelivered.length * delRate) + (unsettledReturns.length * retRate);
       const earliestDispatch = allBoyOrders
         .map(o => o.dispatchedAtMs || o.pickedUpAtMs || 0)
         .filter(ms => ms > 0)
@@ -820,11 +825,11 @@
 
       return {
         assignedCount: allBoyOrders.length,
-        deliveredCount: delivered.length,
-        returnCount: returns.length,
+        deliveredCount: deliveredAll.length,
+        returnCount: returnsAll.length,
         pendingCount: pending.length,
         cancelledCount: cancelled.length,
-        delRate, retRate, cod, commission, payable, morningStart
+        delRate, retRate, cod, commission, payable: commission, morningStart
       };
     }
 
@@ -902,7 +907,7 @@
     function isReturnSentToMeByMaster(orderObj, boyObj) {
       if (!boyObj?.id) return false;
       const myId = String(boyObj.id).trim();
-      const retIds = [orderObj.returnDboyId, orderObj.masterReturnDboyId, orderObj.returnDeliveryBoyId, orderObj.finalDeliveryHubId].map(v => String(v || '').trim()).filter(Boolean);
+      const retIds = [orderObj.returnDboyId, orderObj.masterReturnDboyId, orderObj.returnDeliveryBoyId, orderObj.finalDeliveryHubId, orderObj.originalShopHubId, orderObj.returnCurrentHubId].map(v => String(v || '').trim()).filter(Boolean);
       return retIds.includes(myId) || (boyObj.role === 'TALUK_FRANCHISE' && isOrderSentToMeByMaster(orderObj, boyObj));
     }
     function isExchangeOrder(o) { const r = String(o.returnReason || o.reason || o.note || '').toLowerCase(); return Boolean(o.isExchange === true || o.paymentMode === 'EXCHANGE' || o.returnType === 'EXCHANGE' || r.includes('exchange') || r.includes('ಎಕ್ಸ್ಚೇಂಜ್')); }
@@ -1254,12 +1259,12 @@
 
       const myOrders = latestOrdersSnapshot.filter(o => {
         if (isCancelledOrder(o)) return false;
-        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
+        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
         return !isActiveReturn && !isDone && (String(o.assignedDboyId) === String(dboy.id) || String(o.deliveryBoyId) === String(dboy.id));
       });
       const myReturns = latestOrdersSnapshot.filter(o => {
-        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
+        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         return isActiveReturn && (String(o.returnDboyId) === String(dboy.id) || String(o.assignedDboyId) === String(dboy.id));
       });
       const myDoneOrders = latestOrdersSnapshot.filter(o =>
@@ -1298,7 +1303,26 @@
           </div>`;
       }).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>') + doneListHtml;
 
-      document.getElementById('boySectionReturns').innerHTML = myReturns.length ? myReturns.map(o => `<div class="order-item" style="border-left-color:var(--danger);"><b>${orderLocalizedText(o, 'productName', '')}</b> (${o.orderId || ''})${renderShopBoxForBoy(o)}${renderCustomerCard(o)}<div class="otp-row"><input type="tel" maxlength="4" id="boyRetOtp_${o.docId}" placeholder="Return OTP" class="otp-input"><button class="btn-deliver" onclick="verifyReturnShopDelivery('${o.docId}','${o.returnDeliveryOtp || o.returnOtp || ''}')">✔ OK</button></div></div>`).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
+      document.getElementById('boySectionReturns').innerHTML = myReturns.length ? myReturns.map(o => {
+        const st = String(o.status || '');
+        const isPicked = Boolean(o.returnPickedUpFromCustomer || ['RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB'].includes(st));
+        return `<div class="order-item" style="border-left-color:var(--danger);">
+          <b>${orderLocalizedText(o, 'productName', '')}</b> (${o.orderId || ''})
+          <br><span class="ret-step-badge">Status: ${st}</span>
+          ${renderShopBoxForBoy(o)}
+          ${renderCustomerCard(o)}
+          ${!isPicked ? `
+            <div class="otp-row">
+              <input type="tel" maxlength="4" id="boyRetCustOtp_${o.docId}" placeholder="Customer Return OTP" class="otp-input">
+              <button class="btn-pickup" onclick="verifyReturnCustomerPickup('${o.docId}','${o.returnOtp || o.pickupOtp || ''}')">1️⃣ Pickup OK</button>
+            </div>` : `
+            <div class="paid-ok-badge" style="margin-top:5px;">${t('retStep1Ok')}</div>
+            <div class="otp-row">
+              <input type="tel" maxlength="4" id="boyRetOtp_${o.docId}" placeholder="Shop Return OTP" class="otp-input">
+              <button class="btn-deliver" onclick="verifyReturnShopDelivery('${o.docId}','${o.shopReturnOtp || o.returnDeliveryOtp || o.returnOtp || ''}')">4️⃣ Shop OK</button>
+            </div>`}
+        </div>`;
+      }).join('') : '<p style="font-size:0.8rem; color:#777;">—</p>';
 
       const managerId = dboy.hubLeaderId || '';
       document.getElementById('boySectionPayment').innerHTML = `
@@ -1327,6 +1351,7 @@
         pickupStatus: 'PICKED_UP', shopPickupConfirmed: true,
         pickedUpByDboyId: String(dboy.id), pickedUpByDboyName: dboy.name,
         pickedUpAtMs: Date.now(), pickedUpDateLabel: dateStr,
+        originalShopHubId: dboy.hubLeaderId || String(dboy.id),
         outForDelivery: true, isOutForDeliveryToday: true
       });
       showAppPopup(t('pickupOkMsg'));
@@ -1436,7 +1461,7 @@
             return;
           }
           const sentToMe = isOrderSentToMeByMaster(o, dboy); const returnSentToMe = isReturnSentToMeByMaster(o, dboy);
-          const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
+          const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
           const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
           if (isActiveReturn) { if (returnSentToMe) returnTasks.push(o); }
           else if (isDone) {
@@ -1450,7 +1475,11 @@
             }
           } else if (sentToMe) { tasks.push(o); }
         });
-        currentTotalEarnings = totalEarnings; currentCodInHand = codInHand; currentNetToMaster = codInHand; currentPaymentBreakdown = `${delCount} / ${retCount}`;
+        currentTotalEarnings = totalEarnings;
+        currentCodInHand = codInHand;
+        // Exact DTDC/Ekart calculation: Net Payable to Master = COD Collected - Commission Earned
+        currentNetToMaster = Math.max(0, codInHand - totalEarnings);
+        currentPaymentBreakdown = `Delivered: ${delCount} | Returned: ${retCount} | COD ₹${codInHand} − Comm ₹${totalEarnings}`;
         document.getElementById('taskCount').innerText = tasks.length; document.getElementById('returnTaskCount').innerText = returnTasks.length;
         document.getElementById('statTodayCount').innerText = tasks.length; document.getElementById('statReturnCount').innerText = returnTasks.length;
         document.getElementById('statPendingPayment').innerText = `₹${totalEarnings}`; document.getElementById('statCodInHand').innerText = `₹${codInHand}`;
@@ -1462,7 +1491,7 @@
     function renderTasksFiltered() {
       const tasks = latestOrdersSnapshot.filter(o => {
         if (isCancelledOrder(o)) return false;
-        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
+        const isActiveReturn = (o.isReturned || o.isReturnRequested || o.isExchange || ['RETURN_REQUESTED', 'RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB', 'RETURNED', 'EXCHANGE_REQUESTED', 'AWAITING_SHOP_RETURN_APPROVAL'].includes(o.status)) && o.status !== 'RETURN_COMPLETED';
         const isDone = ['DELIVERED', 'STEP_4', 'RETURN_COMPLETED'].includes(o.status);
         if (isActiveReturn || isDone || !isOrderSentToMeByMaster(o, dboy)) return false;
         if (selectedBoyFilterId && String(o.assignedDboyId) !== String(selectedBoyFilterId)) return false;
@@ -1633,6 +1662,7 @@
         status: 'PICKED_UP', isPickedUp: true, pickupCompleted: true, pickupOtpVerified: true,
         pickupStatus: 'PICKED_UP', shopPickupConfirmed: true,
         pickedUpByDboyId: String(dboy.id), pickedUpByDboyName: dboy.name,
+        originalShopHubId: String(dboy.id),
         pickupPhoto: pickupPhotoDrafts[docId] || '',
         pickedUpAtMs: Date.now(), pickedUpDateLabel: dateStr,
         currentHubId: dboy.id, deliveryBoyId: dboy.id, legStage: 'AT_HUB',
@@ -1660,11 +1690,88 @@
       showAppPopup(`✅ (${dateStr})`);
     }
 
+    // 4-Step Reverse Logistics (DTDC/Ekart Return Flow)
     function renderReturnTasks(returnTasks) {
       const el = document.getElementById('dboyReturnTasksList');
       if (!returnTasks.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
-      el.innerHTML = returnTasks.map(o => `<div class="order-item" style="border-left-color:var(--danger);"><b>${orderLocalizedText(o, 'productName', '')}</b> (${o.orderId || ''})${renderShopBoxForBoy(o)}${renderCustomerCard(o)}<div class="otp-row"><input type="tel" maxlength="4" id="retDeliverOtp_${o.docId}" placeholder="Return OTP" class="otp-input"><button onclick="verifyReturnShopDelivery('${o.docId}', '${o.returnDeliveryOtp || o.returnOtp || ''}')" class="btn-deliver">✔ OK</button></div></div>`).join('');
+      el.innerHTML = returnTasks.map(o => {
+        const st = String(o.status || '');
+        const isPicked = Boolean(o.returnPickedUpFromCustomer || ['RETURN_PICKED_UP', 'RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB'].includes(st));
+        const isAtHub = Boolean(o.returnAtLocalHub || ['RETURN_AT_LOCAL_HUB', 'RETURN_IN_TRANSIT_TO_SHOP_HUB'].includes(st));
+        const shopHubId = o.originalShopHubId || o.pickupHubId || '';
+
+        return `<div class="order-item" style="border-left-color:var(--danger);">
+          <b>${orderLocalizedText(o, 'productName', '')}</b> (${o.orderId || ''})
+          <br><span class="ret-step-badge">Status: ${st}</span>
+          ${shopHubId ? `<div style="font-size:0.71rem; color:#6a1b9a; margin-top:3px;">🔁 Shop Hub ID: <b>${shopHubId}</b></div>` : ''}
+          ${renderShopBoxForBoy(o)}
+          ${renderCustomerCard(o)}
+
+          ${!isPicked ? `
+            <div class="otp-row">
+              <input type="tel" maxlength="4" id="retCustOtp_${o.docId}" placeholder="Customer Return OTP" class="otp-input">
+              <button onclick="verifyReturnCustomerPickup('${o.docId}', '${o.returnOtp || o.pickupOtp || ''}')" class="btn-pickup">1️⃣ Cust Pickup</button>
+            </div>` : ''}
+
+          ${isPicked && !isAtHub ? `
+            <div class="otp-row">
+              <button onclick="verifyReturnHubReceive('${o.docId}')" class="btn btn-warning" style="padding:8px;">2️⃣ Receive at Hub (ಹಬ್‌ಗೆ ತಲುಪಿದೆ)</button>
+            </div>` : ''}
+
+          ${isAtHub && shopHubId && String(shopHubId) !== String(dboy.id) ? `
+            <div class="otp-row">
+              <button onclick="sendReturnToShopHub('${o.docId}', '${shopHubId}')" class="btn btn-pickup-purple" style="padding:8px;">3️⃣ Send to Shop Hub (ID: ${shopHubId})</button>
+            </div>` : ''}
+
+          ${isAtHub ? `
+            <div class="otp-row">
+              <input type="tel" maxlength="4" id="retDeliverOtp_${o.docId}" placeholder="Shop Return OTP" class="otp-input">
+              <button onclick="verifyReturnShopDelivery('${o.docId}', '${o.shopReturnOtp || o.returnDeliveryOtp || o.returnOtp || ''}')" class="btn-deliver">4️⃣ Shop OK</button>
+            </div>` : ''}
+        </div>`;
+      }).join('');
     }
+
+    async function verifyReturnCustomerPickup(docId, correctOtp) {
+      const inputEl = document.getElementById(`boyRetCustOtp_${docId}`) || document.getElementById(`retCustOtp_${docId}`);
+      const v = (inputEl?.value || '').trim();
+      if (!v || (correctOtp && v !== String(correctOtp))) return showAppPopup(t('invalidOtpMsg'));
+      const dateStr = formatDateTimeNow();
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'RETURN_PICKED_UP',
+        returnPickedUpFromCustomer: true,
+        returnPickedUpByDboyId: String(dboy.id),
+        returnPickedUpAtMs: Date.now(),
+        returnPickedUpDateLabel: dateStr,
+        returnPaymentStatus: 'REFUND_INITIATED'
+      });
+      showAppPopup(t('retStep1Ok'));
+    }
+
+    async function verifyReturnHubReceive(docId) {
+      const dateStr = formatDateTimeNow();
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'RETURN_AT_LOCAL_HUB',
+        returnAtLocalHub: true,
+        returnCurrentHubId: String(dboy.id),
+        returnHubReceivedAtMs: Date.now(),
+        returnHubReceivedDateLabel: dateStr
+      });
+      showAppPopup(t('retStep2Ok'));
+    }
+
+    async function sendReturnToShopHub(docId, shopHubId) {
+      const dateStr = formatDateTimeNow();
+      await window.updateDoc(window.doc(window.db, "orders", docId), {
+        status: 'RETURN_IN_TRANSIT_TO_SHOP_HUB',
+        returnCurrentHubId: String(shopHubId),
+        returnRelayedOutByHubId: String(dboy.id),
+        returnRelayedAtMs: Date.now(),
+        returnRelayedDateLabel: dateStr
+      });
+      showAppPopup(t('retSentShopHub'));
+    }
+
     async function verifyReturnShopDelivery(docId, correctOtp) {
       const inputEl = document.getElementById(`boyRetOtp_${docId}`) || document.getElementById(`retDeliverOtp_${docId}`);
       const v = (inputEl?.value || '').trim();
@@ -1673,9 +1780,13 @@
       const retCharge = sanitizeRateAmount(dboy.customReturnRate ?? dboy.returnCharge, returnChargeRate || 20);
       await window.updateDoc(window.doc(window.db, "orders", docId), {
         status: 'RETURN_COMPLETED', isReturnCompleted: true, shopReturnReceived: true,
-        returnCharge: retCharge, returnCompletedAtMs: Date.now(), returnCompletedDateLabel: dateStr
+        returnCharge: retCharge, returnCompletedByDboyId: String(dboy.id),
+        returnCompletedAtMs: Date.now(), returnCompletedDateLabel: dateStr,
+        returnPaymentStatus: 'SUCCESS'
       });
+      showAppPopup(t('retStep4Ok'));
     }
+
     function renderHistory(history) {
       const el = document.getElementById('dboyHistoryList');
       if (!history.length) { el.innerHTML = '<p style="font-size:0.8rem; color:#777;">—</p>'; return; }
